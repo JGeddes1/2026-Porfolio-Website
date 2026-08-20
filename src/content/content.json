@@ -4,13 +4,13 @@
     "handle": "jamie",
     "host": "jamiegeddes",
     "role": "Systems Administrator / Programmer",
-    "tagline": "TODO: one line, under ~90 chars. What you keep running, and why it stays up.",
+    "tagline": "Systems officer. I keep a national archaeology archive online, and its backups honest.",
     "location": "York, England",
     "availability": {
       "status": "open",
       "note": "Open to work"
     },
-    "about": "TODO: 3-4 paragraphs, blank line between each. First person. See content/WRITING.md.",
+    "about": "I am a systems officer at the Archaeology Data Service in York, where I look after the servers behind a national digital archive. That covers the unglamorous half of infrastructure — patching, TLS, backups, disaster recovery, edge rules — and the half I enjoy more, which is finding the manual routine nobody has questioned in years and replacing it with something that runs on its own.\n\nI came into IT sideways. I finished a masters in a different field first, which made getting a foot in the door harder than it should have been, so I took an archives role and used it to prove I could write the tooling the team needed. The Python tools I built for archiving digital assets are what turned a data-entry job into a systems one.\n\nBefore that I spent a year in the University of York's Digital Education Team, taking academic departments through the migration to Blackboard Ultra. Running workshops and drop-ins for staff who did not choose the change taught me more about explaining technical decisions than any amount of documentation would have. That work was recognised with a Making the Difference award.\n\nDigital preservation turns out to be good training for infrastructure work. Both are about the same question: will this still be here, and still be readable, long after the person who set it up has gone.",
     "contact": {
       "email": "jamiegeddes32@gmail.com",
       "github": "https://github.com/JGeddes1",
@@ -33,14 +33,79 @@
         "role": "System Officer",
         "start": "2025-05-01",
         "end": null,
-        "summary": "TODO",
-        "stack": [],
+        "summary": "Responsible for the VPS estate behind a national archaeology archive: patching, TLS, backups, disaster recovery and edge security. Most of what was manual when I arrived now runs on its own.",
+        "stack": [
+          "Linux",
+          "Bash",
+          "Python",
+          "PostgreSQL",
+          "MySQL",
+          "Oracle",
+          "Cloudflare",
+          "Lucee",
+          "AWS S3",
+          "Windows"
+        ],
         "logLines": [
           {
             "ts": "2025-05-01T09:00:00",
             "level": "INFO",
             "event": "promoted",
             "msg": "role=\"System Officer\" org=\"Archaeology Data Service\""
+          },
+          {
+            "ts": "2025-06-11T10:15:00",
+            "level": "WARN",
+            "event": "incident",
+            "msg": "database backups for every Oracle, PostgreSQL and MySQL instance were being run by hand"
+          },
+          {
+            "ts": "2025-07-03T16:20:00",
+            "level": "OK",
+            "event": "automated",
+            "msg": "scripted backups across all three engines — no manual step left in the routine"
+          },
+          {
+            "ts": "2025-08-05T11:40:00",
+            "level": "INFO",
+            "event": "hardened",
+            "msg": "TLS certificate renewal and configuration taken over across public-facing services"
+          },
+          {
+            "ts": "2025-09-16T08:05:00",
+            "level": "WARN",
+            "event": "incident",
+            "msg": "memory leak overloading the web server under normal traffic"
+          },
+          {
+            "ts": "2025-09-19T17:30:00",
+            "level": "OK",
+            "event": "resolved",
+            "msg": "traced through the Lucee logs and stabilised; broken routes given redirects"
+          },
+          {
+            "ts": "2025-11-04T14:00:00",
+            "level": "INFO",
+            "event": "hardened",
+            "msg": "wrote the disaster recovery plan; Cloudflare rules tightened against hostile traffic"
+          },
+          {
+            "ts": "2026-02-10T13:25:00",
+            "level": "INFO",
+            "event": "shipped",
+            "msg": "Python service moving partner datasets into AWS S3, deployed and scheduled on our own servers"
+          },
+          {
+            "ts": "2026-04-22T09:45:00",
+            "level": "INFO",
+            "event": "migrated",
+            "msg": "staff estate moved to Windows 11 ahead of the Windows 10 end-of-support deadline"
+          },
+          {
+            "ts": "2026-06-08T15:10:00",
+            "level": "INFO",
+            "event": "automated",
+            "msg": "Google Apps Script and Qualtrics tooling built for research teams collecting survey data"
           }
         ]
       },
@@ -50,14 +115,42 @@
         "role": "Digital Archives Assistant",
         "start": "2024-04-01",
         "end": "2025-05-01",
-        "summary": "TODO",
-        "stack": [],
+        "summary": "Archive ingest and preservation work, increasingly automated. Building tooling in this role is what led to the System Officer post.",
+        "stack": [
+          "Python",
+          "SQL",
+          "Windows"
+        ],
         "logLines": [
           {
             "ts": "2024-04-01T09:00:00",
             "level": "INFO",
             "event": "hired",
             "msg": "role=\"Digital Archives Assistant\" org=\"Archaeology Data Service\""
+          },
+          {
+            "ts": "2024-07-15T11:20:00",
+            "level": "WARN",
+            "event": "incident",
+            "msg": "archiving a digital asset meant repeating the same manual steps on every deposit"
+          },
+          {
+            "ts": "2024-09-02T16:45:00",
+            "level": "OK",
+            "event": "automated",
+            "msg": "built a set of Python executables collapsing those steps into a single run"
+          },
+          {
+            "ts": "2024-11-19T10:30:00",
+            "level": "INFO",
+            "event": "tested",
+            "msg": "test cycles for the new Depositing Ingest tool, defects fed back to the developers"
+          },
+          {
+            "ts": "2025-02-06T14:15:00",
+            "level": "INFO",
+            "event": "resolved",
+            "msg": "workstation hardware faults diagnosed and repaired in house"
           }
         ]
       },
@@ -67,14 +160,50 @@
         "role": "VLE Support Officer",
         "start": "2023-05-01",
         "end": "2024-04-01",
-        "summary": "TODO",
-        "stack": [],
+        "summary": "Took departments across the university through the migration to Blackboard Ultra — training, documentation and at-desk support. Heavily public-facing, and the role where I learned to explain technical change to people who did not ask for it.",
+        "stack": [
+          "Blackboard Ultra",
+          "MkDocs",
+          "Git",
+          "GitHub",
+          "Camtasia"
+        ],
         "logLines": [
           {
             "ts": "2023-05-01T09:00:00",
             "level": "INFO",
             "event": "hired",
             "msg": "role=\"VLE Support Officer\" org=\"University of York, Digital Education Team\""
+          },
+          {
+            "ts": "2023-07-24T13:00:00",
+            "level": "INFO",
+            "event": "onboarded",
+            "msg": "weekly workshops and drop-ins teaching staff to build modules in Blackboard Ultra"
+          },
+          {
+            "ts": "2023-09-11T10:40:00",
+            "level": "INFO",
+            "event": "shipped",
+            "msg": "video guides written and edited in Camtasia for the Ultra transition"
+          },
+          {
+            "ts": "2023-10-30T15:20:00",
+            "level": "INFO",
+            "event": "migrated",
+            "msg": "VLE support documentation rebuilt in MkDocs, maintained through git and GitHub"
+          },
+          {
+            "ts": "2024-01-15T11:05:00",
+            "level": "INFO",
+            "event": "liaised",
+            "msg": "point of contact between academic departments and the VLE Transformation Project team"
+          },
+          {
+            "ts": "2024-03-04T12:00:00",
+            "level": "OK",
+            "event": "awarded",
+            "msg": "Making the Difference award, Student and Academic Services — customer service excellence, continuous improvement, student experience"
           }
         ]
       },
@@ -84,14 +213,35 @@
         "role": "Digital Archives Assistant",
         "start": "2021-03-01",
         "end": "2023-05-01",
-        "summary": "TODO",
-        "stack": [],
+        "summary": "Day-to-day curation of a national archaeology archive. Where I learned SQL properly, and where preservation formats stopped being an abstraction.",
+        "stack": [
+          "SQL",
+          "OpenRefine"
+        ],
         "logLines": [
           {
             "ts": "2021-03-01T09:00:00",
             "level": "INFO",
             "event": "hired",
             "msg": "role=\"Digital Archives Assistant\" org=\"Archaeology Data Service\""
+          },
+          {
+            "ts": "2021-05-12T10:25:00",
+            "level": "INFO",
+            "event": "queried",
+            "msg": "daily SQL against the archive database to correct and update collection metadata"
+          },
+          {
+            "ts": "2021-09-08T14:50:00",
+            "level": "INFO",
+            "event": "migrated",
+            "msg": "format assessment work — lossy against lossless, and what survives long-term storage"
+          },
+          {
+            "ts": "2022-06-15T11:30:00",
+            "level": "INFO",
+            "event": "catalogued",
+            "msg": "collection records maintained at volume, accuracy checked against deposited material"
           }
         ]
       },
@@ -101,14 +251,34 @@
         "role": "Placement Student",
         "start": "2020-04-01",
         "end": "2020-07-01",
-        "summary": "TODO",
-        "stack": [],
+        "summary": "First contact with the archive, and with the idea that cataloguing at scale is a data problem.",
+        "stack": [
+          "OpenRefine"
+        ],
         "logLines": [
           {
             "ts": "2020-04-01T09:00:00",
             "level": "INFO",
             "event": "hired",
             "msg": "role=\"Placement Student\" org=\"Archaeology Data Service\""
+          },
+          {
+            "ts": "2020-05-20T13:10:00",
+            "level": "INFO",
+            "event": "catalogued",
+            "msg": "Derbyshire archaeological journals catalogued; subject terms consolidated for retrieval"
+          },
+          {
+            "ts": "2020-06-24T15:35:00",
+            "level": "INFO",
+            "event": "shipped",
+            "msg": "monograph volumes added and edited for the Oxford University School of Archaeology series"
+          },
+          {
+            "ts": "2020-07-01T16:00:00",
+            "level": "OK",
+            "event": "left",
+            "msg": "placement complete; OpenRefine used throughout to reconcile catalogue data"
           }
         ]
       }
@@ -116,74 +286,116 @@
   },
   "skills": [
     {
-      "name": "bash",
-      "category": "systems",
-      "level": 90,
-      "lastUsed": "2026-08-19",
-      "blurb": "TODO one line"
-    },
-    {
       "name": "linux",
       "category": "systems",
-      "level": 90,
+      "level": 75,
       "lastUsed": "2026-08-19",
-      "blurb": "TODO"
+      "blurb": "VPS estate maintenance, patching, service configuration"
+    },
+    {
+      "name": "bash",
+      "category": "systems",
+      "level": 75,
+      "lastUsed": "2026-08-19",
+      "blurb": "Backup automation and the glue holding scheduled work together"
     },
     {
       "name": "python",
       "category": "lang",
-      "level": 75,
-      "lastUsed": "2026-08-01",
-      "blurb": "TODO"
-    },
-    {
-      "name": "ansible",
-      "category": "config",
       "level": 70,
-      "lastUsed": "2026-07-10",
-      "blurb": "TODO"
+      "lastUsed": "2026-06-08",
+      "blurb": "Archive tooling, partner data transfer to S3, general automation"
     },
     {
-      "name": "docker",
-      "category": "platform",
-      "level": 70,
-      "lastUsed": "2026-08-12",
-      "blurb": "TODO"
-    },
-    {
-      "name": "nginx",
-      "category": "platform",
-      "level": 65,
-      "lastUsed": "2026-06-01",
-      "blurb": "TODO"
-    },
-    {
-      "name": "postgres",
+      "name": "sql",
       "category": "data",
-      "level": 60,
-      "lastUsed": "2026-05-20",
-      "blurb": "TODO"
-    },
-    {
-      "name": "powershell",
-      "category": "lang",
-      "level": 60,
-      "lastUsed": "2026-04-02",
-      "blurb": "TODO"
+      "level": 70,
+      "lastUsed": "2026-05-14",
+      "blurb": "Years of daily metadata work against a live archive database"
     },
     {
       "name": "git",
       "category": "tooling",
-      "level": 80,
+      "level": 65,
       "lastUsed": "2026-08-20",
-      "blurb": "TODO"
+      "blurb": "Version control and collaborative work, including documentation sites"
     },
     {
-      "name": "networking",
+      "name": "windows",
       "category": "systems",
-      "level": 70,
+      "level": 65,
+      "lastUsed": "2026-04-22",
+      "blurb": "Estate support, hardware repair, Windows 11 migration"
+    },
+    {
+      "name": "postgresql",
+      "category": "data",
+      "level": 55,
       "lastUsed": "2026-07-01",
-      "blurb": "TODO"
+      "blurb": "Backup automation and routine administration"
+    },
+    {
+      "name": "mysql",
+      "category": "data",
+      "level": 55,
+      "lastUsed": "2026-07-01",
+      "blurb": "Backup automation and routine administration"
+    },
+    {
+      "name": "cloudflare",
+      "category": "platform",
+      "level": 55,
+      "lastUsed": "2026-03-30",
+      "blurb": "WAF rules and edge protection for public services"
+    },
+    {
+      "name": "tls",
+      "category": "systems",
+      "level": 55,
+      "lastUsed": "2026-06-15",
+      "blurb": "Certificate lifecycle and configuration across public-facing services"
+    },
+    {
+      "name": "mkdocs",
+      "category": "tooling",
+      "level": 50,
+      "lastUsed": "2024-03-20",
+      "blurb": "Documentation sites built and maintained through git"
+    },
+    {
+      "name": "oracle",
+      "category": "data",
+      "level": 45,
+      "lastUsed": "2026-07-01",
+      "blurb": "Backup automation against existing instances"
+    },
+    {
+      "name": "openrefine",
+      "category": "data",
+      "level": 45,
+      "lastUsed": "2023-04-10",
+      "blurb": "Reconciling and cleaning catalogue data at volume"
+    },
+    {
+      "name": "apps-script",
+      "category": "lang",
+      "level": 40,
+      "lastUsed": "2026-06-08",
+      "blurb": "Spreadsheet and survey automation for research teams"
+    },
+    {
+      "name": "aws",
+      "category": "platform",
+      "level": 35,
+      "lastUsed": "2026-02-10",
+      "blurb": "S3 transfer pipeline for an external partner project"
+    },
+    {
+      "name": "lucee",
+      "category": "platform",
+      "level": 30,
+      "lastUsed": "2025-09-19",
+      "blurb": "Enough to read the logs and find what is leaking"
     }
   ],
   "projects": [

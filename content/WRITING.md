@@ -43,7 +43,8 @@ and then fixed is far more convincing than a capability you claim.
 
 Lowercase, one word, reused across jobs so `grep` is useful:
 `hired` `promoted` `shipped` `migrated` `resolved` `incident` `automated`
-`certified` `onboarded` `decommissioned` `left`
+`hardened` `tested` `queried` `catalogued` `onboarded` `liaised` `awarded`
+`certified` `decommissioned` `left`
 
 Reusing them is the point — `grep automated /var/log/career/*` should return
 your automation work across every employer.
