@@ -58,18 +58,21 @@ export const neofetch: Command = {
     ]
     const width = Math.max(...rows.map(([k]) => k.length))
 
+    // Fixed-width rows: every art line is padded to the same visual width or
+    // the label column ragged-edges against the longest line.
     const art = [
-      '   ,~~.   ',
-      '  (  6 )-_,',
-      ' (\\___/)  ',
-      '  \\_ _/   ',
-      '   ॐ ॐ    ',
-      '          ',
-      '          ',
+      '  ┌────────┐ ',
+      '  │ ▪▪▪▪▪▪ │ ',
+      '  ├────────┤ ',
+      '  │ ▪▪▪▪▪▪ │ ',
+      '  ├────────┤ ',
+      '  │ ▪▪▪▪▪▪ │ ',
+      '  └────────┘ ',
     ]
+    const artWidth = Math.max(...art.map(a => a.length))
 
     return ok(rows.map(([key, value], i) => line(
-      seg(art[i] ?? '          ', 'text-accent'),
+      seg((art[i] ?? '').padEnd(artWidth), 'text-accent'),
       seg(key.padEnd(width) + ' : ', 'text-accent-2'),
       seg(value),
     )))

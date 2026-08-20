@@ -3,23 +3,23 @@
   "handle": "jamie",
   "host": "jamiegeddes",
   "role": "Systems Administrator / Programmer",
-  "tagline": "TODO: one line. What you keep running, and why it stays up.",
-  "location": "TODO",
+  "tagline": "TODO: one line, under ~90 chars. What you keep running, and why it stays up.",
+  "location": "York, England",
   "availability": {
     "status": "open",
-    "note": "TODO: open to work / not looking / open to contract"
+    "note": "Open to work"
   },
-  "about": "TODO: 3-4 paragraphs. Written as prose, rendered by `cat about.txt` and by the GUI About page.",
+  "about": "TODO: 3-4 paragraphs, blank line between each. First person. See content/WRITING.md.",
   "contact": {
     "email": "jamiegeddes32@gmail.com",
-    "github": "TODO",
-    "linkedin": "TODO",
-    "website": "TODO"
+    "github": "https://github.com/JGeddes1",
+    "linkedin": "https://linkedin.com/in/jamie-geddes1",
+    "website": ""
   },
   "system": {
     "os": "PortfolioOS 2026.1",
     "kernel": "6.x-jamie",
     "shell": "bash 5.2",
-    "uptimeSince": "TODO: YYYY-MM-DD — first day in the industry, drives the neofetch uptime line"
+    "uptimeSince": "2025-04-01"
   }
 }

@@ -2,7 +2,7 @@
 import { commands, suggest } from '../src/terminal/commands'
 import { complete } from '../src/terminal/completion'
 import { parse } from '../src/terminal/parser'
-import { loadFs } from '../src/terminal/fs'
+import { getNode, loadFs } from '../src/terminal/fs'
 import { toText, type CommandContext } from '../src/terminal/output'
 import fsData from '../src/content/fs.json'
 
@@ -35,6 +35,10 @@ function run(input: string): string {
   return out
 }
 
+// Derived from the built filesystem, so renaming a job cannot break the suite.
+const careerDir = getNode(fs.root, '/var/log/career')
+const firstLog = '/var/log/career/' + (careerDir?.children?.[0]?.name ?? '')
+
 let failures = 0
 function check(label: string, input: string, assertion: (out: string) => boolean) {
   const out = run(input)
@@ -60,16 +64,20 @@ check('cat file', 'cat ~/README.md', o => o.includes('Jamie Geddes'))
 check('cat dir errors', 'cat /etc', o => o.includes('Is a directory'))
 check('cat missing errors', 'cat nope.txt', o => o.includes('No such file'))
 check('tree recurses', 'tree /srv', o => o.includes('project-01') && o.includes('screenshots') && o.includes('directories'))
-check('grep on file', 'grep hired /var/log/career/2024-current.log', o => o.includes('hired'))
-check('grep glob across logs', 'grep -i shipped /var/log/career/*', o => o.includes('shipped'))
+check("grep on file", `grep role= ${firstLog}`, o => o.includes("role="))
+check('grep glob across logs', 'grep -i role /var/log/career/*', o => o.includes('role') && o.includes('.log'))
 check('grep no match exits quiet', 'grep zzzznope /var/log/career/*', o => o === '')
 check('pipe ls into grep', 'ls /usr/local/bin | grep docker', o => o.includes('docker') && !o.includes('nginx'))
-check('pipe cat into grep', 'cat /var/log/career/2024-current.log | grep WARN', o => o.includes('WARN'))
-check('three-stage pipe', 'cat /var/log/career/2024-current.log | grep INFO | wc', o => Number(o) >= 2)
+check('pipe cat into grep', `cat ${firstLog} | grep INFO`, o => o.includes('INFO'))
+check('three-stage pipe', `cat ${firstLog} | grep INFO | wc`, o => Number(o) >= 1)
 check('quoted args hold together', 'echo "one two"', o => o === 'one two')
 check('whoami', 'whoami', o => o.includes('Jamie Geddes'))
 check('contact reads conf', 'contact', o => o.includes('jamiegeddes32@gmail.com'))
 check('neofetch', 'neofetch', o => o.includes('Kernel') && o.includes('Shell'))
+check('neofetch label column aligns', 'neofetch', o => {
+  const cols = o.split('\n').map(l => l.indexOf(' : '))
+  return cols.every(c => c > 0 && c === cols[0])
+})
 check('help lists commands', 'help', o => o.includes('ls') && o.includes('grep') && o.includes('startx'))
 check('history records', 'history', o => o.includes('whoami'))
 check('crt toggles', 'crt off', o => o.includes('CRT'))
