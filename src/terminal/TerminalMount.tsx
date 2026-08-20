@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react'
 import { defaultMode, setMode, type Mode } from '../lib/mode'
+import { loadFs } from './fs'
+import Shell from './Shell'
 import fsData from '../content/fs.json'
 
+const fs = loadFs(fsData)
+
 /**
- * P1 placeholder. P2 replaces the body with the real shell:
- * tokenizer, filesystem walker, command registry, history ring, completion trie.
- * The mount/overlay contract and the mode switch stay as they are here.
+ * Decides whether the terminal takes over, and owns the overlay. The shell
+ * itself knows nothing about modes (DESIGN.md §2).
  */
 export default function TerminalMount() {
   const [mode, setModeState] = useState<Mode>('gui')
@@ -17,39 +20,23 @@ export default function TerminalMount() {
     return () => { document.body.style.overflow = '' }
   }, [mode])
 
-  function toGui() {
+  if (mode !== 'tty') return null
+
+  function exitToGui() {
     setMode('gui')
     setModeState('gui')
   }
 
-  if (mode !== 'tty') return null
-
   return (
-    <div className="fixed inset-0 z-40 overflow-auto bg-bg p-6 font-mono text-sm leading-relaxed">
+    <div className="fixed inset-0 z-40 overflow-y-auto bg-bg font-mono text-fg">
       <button
-        onClick={toGui}
-        className="fixed top-4 right-4 z-10 rounded border border-fg-faint px-3 py-1.5 text-xs text-fg-dim transition-colors hover:border-accent hover:text-accent"
+        onClick={exitToGui}
+        className="fixed top-3 right-3 z-10 rounded border border-fg-faint bg-bg/90 px-3 py-1.5 text-xs text-fg-dim backdrop-blur transition-colors hover:border-accent hover:text-accent"
       >
         startx — normal site
       </button>
 
-      <pre className="text-accent glow">{`  PortfolioOS 2026.1  —  terminal shell lands in P2`}</pre>
-      <p className="mt-4 text-fg-dim">
-        filesystem loaded: <span className="text-accent-2">{countNodes(fsData.root)}</span> nodes,
-        mounted at <span className="text-accent-2">{fsData.home}</span>
-      </p>
-      <p className="mt-6">
-        <span className="text-accent">{fsData.user}@{fsData.host}</span>
-        <span className="text-fg-dim">:</span>
-        <span className="text-accent-2">~</span>
-        <span className="text-fg-dim">$ </span>
-        <span className="inline-block h-4 w-2 translate-y-0.5 bg-fg animate-blink" />
-      </p>
+      <Shell fs={fs} onExitToGui={exitToGui} />
     </div>
   )
-}
-
-function countNodes(node: { type: string, children?: unknown[] }): number {
-  if (node.type !== 'dir') return 1
-  return 1 + ((node.children ?? []) as typeof node[]).reduce((a, c) => a + countNodes(c), 0)
 }

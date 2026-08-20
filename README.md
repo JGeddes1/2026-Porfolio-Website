@@ -39,3 +39,13 @@ Project images go in `public/media/projects/<slug>/` and are referenced from
 the `images:` frontmatter list.
 
 Run `npm run content` after editing (`dev` and `build` do it automatically).
+
+## Testing the shell
+
+```bash
+npm test
+```
+
+Runs `scripts/smoke.ts` — exercises the filesystem walker, parser, every
+command and tab completion headlessly, with no browser. Add a check there when
+you add a command.

@@ -139,6 +139,11 @@ Achievements become log lines. `grep` over them actually works. This is the demo
 **Tier 1 — must work, MVP**
 `help` `ls` `cd` `pwd` `cat` `clear` `whoami` `tree` `tour` `startx` `exit` `contact` `history`
 
+> **P2 status:** all of Tier 1 is live, plus `grep` (pulled forward from Tier 2 —
+> a pipeline with nothing to pipe into cannot be tested) and hidden `echo`/`wc`.
+> `tour` and the hint bar shipped early too: the shell is hostile without them.
+> 35 headless checks cover it — `npm test`.
+
 **Tier 2 — the sysadmin flex**
 `grep` (over career logs — the killer demo) · `find` · `man <topic>` · `neofetch` · `ps aux` (running "projects" as processes) · `top` · `uname -a` · `uptime` · `df -h` (skills as disk usage %) · `cat /proc/status` · `curl <endpoint>` (fake API returning JSON resume) · `wget resume.pdf`
 
@@ -277,7 +282,7 @@ public/media/           # project images (user-supplied)
 ```
 
 **Budget:** LCP < 1.5s, JS < 150KB gzipped, Lighthouse >= 95 on GUI routes.
-Measured at P1 scaffold: **JS 76.8 KB gzip, CSS 4.4 KB gzip, dist 728 KB total.** Headroom for the shell.
+Measured at P2: **JS 82.1 KB gzip, CSS 4.6 KB gzip.** The whole shell cost 5.3 KB.
 Font note: import `@fontsource/jetbrains-mono/latin-*.css`, never the unprefixed files — those pull Cyrillic/Greek/Vietnamese subsets and cost 20 KB gzip of dead `@font-face`.
 
 **Accessibility:** terminal output region `aria-live="polite"`; input is a real `<input>`; keyboard operation inherent; GUI mode is the screen-reader path, WCAG AA contrast minimum.
@@ -313,7 +318,7 @@ Net: the site ships with **zero generated media**. Everything is code or real wo
 
 - **P0 — assets:** Jamie collects project screenshots into `public/media/projects/<slug>/`. No external deadline.
 - **P1 — skeleton:** DONE 2026-08-20. repo, stack, palette, fonts, content JSON schema, fs.json builder.
-- **P2 — shell core:** input loop, history, tab completion, Tier 1 commands, filesystem walk. Ugly but functional.
+- **P2 — shell core:** DONE 2026-08-20. input loop, history, tab completion, Tier 1 commands, filesystem walk. Ugly but functional.
 - **P3 — content:** real bio, career logs, skills, 3-5 projects written up.
 - **P4 — boot + polish:** boot sequence, matrix rain, typewriter, CRT layer, clickable output.
 - **P5 — GUI mode:** static routes, cards, timeline, `startx` transition, mobile default.
@@ -330,7 +335,7 @@ Net: the site ships with **zero generated media**. Everything is code or real wo
 | 1 | ~~Framework~~ | **LOCKED: React + Vite + TS + Tailwind + `vite-react-ssg`** |
 | 2 | Accent hue: green / amber / cyan | Muted green `#4ADE80` |
 | 3 | Real employer names + dates? | Yes, if NDA-safe |
-| 4 | Pipe support depth | Real mini-tokenizer |
+| 4 | ~~Pipe support depth~~ | **DONE: real tokenizer, quotes + n-stage pipelines** |
 | 5 | CRT curvature | Cut |
 | 6 | Idle matrix screensaver | Keep, 90s |
 | 7 | Project count + slugs | Needed to scaffold `/srv/projects` |
