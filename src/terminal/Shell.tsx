@@ -4,8 +4,9 @@ import { commands, suggest } from './commands'
 import { complete } from './completion'
 import { displayPath } from './fs'
 import { parse } from './parser'
-import { line, seg, toText, type CommandContext, type Line } from './output'
+import { line, seg, text, toText, type CommandContext, type Line } from './output'
 import { tourOutro, tourSteps } from './tour'
+import MatrixRain from './MatrixRain'
 import content from '../content/content.json'
 
 interface Props {
@@ -14,32 +15,86 @@ interface Props {
 }
 
 const HINTS = ['ls', 'cat ~/about.txt', 'grep incident /var/log/career/*', 'tour', 'startx']
+const IDLE_MS = 90_000
+const CRT_KEY = 'portfolio.crt'
 
 export default function Shell({ fs, onExitToGui }: Props) {
   const [lines, setLines] = useState<Line[]>(() => motd())
+  const [pending, setPending] = useState<Line[]>([])
+  const [revealed, setRevealed] = useState(0)
   const [input, setInput] = useState('')
   const [cwd, setCwd] = useState(fs.home)
   const [prevCwd, setPrevCwd] = useState(fs.home)
   const [history, setHistory] = useState<string[]>([])
   const [historyIndex, setHistoryIndex] = useState<number | null>(null)
   const [tourStep, setTourStep] = useState<number | null>(null)
+  const [crt, setCrt] = useState(true)
+  const [overlay, setOverlay] = useState<'none' | 'matrix' | 'idle'>('none')
 
   const inputRef = useRef<HTMLInputElement>(null)
   const endRef = useRef<HTMLDivElement>(null)
-  // Kept in refs so the command context always sees current values without
-  // rebuilding every callback on each keystroke.
+  // Refs mirror state so the command context always reads current values
+  // without rebuilding every callback on each keystroke.
   const cwdRef = useRef(cwd)
   const prevCwdRef = useRef(prevCwd)
   const historyRef = useRef(history)
+  const revealedRef = useRef(0)
+  const crtRef = useRef(crt)
   cwdRef.current = cwd
   prevCwdRef.current = prevCwd
   historyRef.current = history
+  crtRef.current = crt
 
-  useEffect(() => { endRef.current?.scrollIntoView({ block: 'end' }) }, [lines])
+  useEffect(() => {
+    const stored = window.localStorage.getItem(CRT_KEY)
+    if (stored !== null) setCrt(stored === '1')
+  }, [])
 
-  const write = useCallback((newLines: Line[]) => {
+  useEffect(() => { endRef.current?.scrollIntoView({ block: 'end' }) }, [lines, pending, revealed])
+
+  const commit = useCallback((newLines: Line[]) => {
     setLines(prev => [...prev, ...newLines])
   }, [])
+
+  /** Queue output for typewriter reveal (DESIGN.md §8). */
+  const reveal = useCallback((newLines: Line[], instant: boolean) => {
+    if (instant || newLines.length === 0) { commit(newLines); return }
+    setPending(prev => [...prev, ...newLines])
+  }, [commit])
+
+  const flush = useCallback(() => {
+    setPending(prev => {
+      if (prev.length > 0) setLines(l => [...l, ...prev])
+      return []
+    })
+    setRevealed(0)
+    revealedRef.current = 0
+  }, [])
+
+  // Reveal animation. Short output runs at ~1200 chars/sec; long output is
+  // capped near 500ms so a big `tree` never holds the reader hostage.
+  useEffect(() => {
+    if (pending.length === 0) return
+    const total = pending.reduce((n, l) => n + text(l).length + 1, 0)
+    const step = Math.max(20, Math.ceil(total / 30))
+    let current = revealedRef.current
+
+    const id = window.setInterval(() => {
+      current += step
+      if (current >= total) {
+        window.clearInterval(id)
+        setLines(prev => [...prev, ...pending])
+        setPending([])
+        setRevealed(0)
+        revealedRef.current = 0
+      } else {
+        setRevealed(current)
+        revealedRef.current = current
+      }
+    }, 16)
+
+    return () => window.clearInterval(id)
+  }, [pending])
 
   const execute = useCallback((raw: string) => {
     const trimmed = raw.trim()
@@ -51,9 +106,14 @@ export default function Shell({ fs, onExitToGui }: Props) {
       return
     }
 
-    write([promptLine(cwdRef.current, fs, trimmed)])
+    // The visitor's own line echoes instantly — only output is animated.
+    commit([promptLine(cwdRef.current, fs, trimmed)])
 
     if (trimmed === '') return
+
+    const repeat = historyRef.current.includes(trimmed)
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const instant = repeat || reduced
 
     setHistory(prev => (prev[prev.length - 1] === trimmed ? prev : [...prev, trimmed]))
     setHistoryIndex(null)
@@ -66,7 +126,7 @@ export default function Shell({ fs, onExitToGui }: Props) {
 
       if (!command) {
         const guess = suggest(stage.name)
-        write([
+        commit([
           line(seg(`bash: ${stage.name}: command not found`, 'text-error')),
           guess
             ? line(seg('Did you mean ', 'text-fg-dim'), { text: guess, run: guess, cls: 'text-accent-2 underline' }, seg('?', 'text-fg-dim'))
@@ -88,48 +148,83 @@ export default function Shell({ fs, onExitToGui }: Props) {
           cwdRef.current = path
           setCwd(path)
         },
-        clear: () => setLines([]),
+        clear: () => { setLines([]); setPending([]); setRevealed(0); revealedRef.current = 0 },
         exitToGui: onExitToGui,
         startTour: () => setTourStep(0),
         run: execute,
+        toggleCrt: (on) => {
+          const next = on ?? !crtRef.current
+          crtRef.current = next
+          setCrt(next)
+          window.localStorage.setItem(CRT_KEY, next ? '1' : '0')
+          return next
+        },
+        playMatrix: () => {
+          setOverlay('matrix')
+          window.setTimeout(() => setOverlay(current => (current === 'matrix' ? 'none' : current)), 4000)
+        },
       }
 
       const result = command.run(stage.args, ctx)
       const last = index === pipeline.length - 1
 
-      if (last) write(result.lines)
+      if (last) reveal(result.lines, instant)
       else stdin = toText(result.lines)
     }
-  }, [fs, onExitToGui, write])
+  }, [fs, onExitToGui, commit, reveal])
 
-  /** Run the current tour step, then queue the next. */
   const runTourStep = useCallback((step: number) => {
     const current = tourSteps[step]
     if (!current) return
 
-    write([
+    commit([
       line(''),
       line(seg(`[${step + 1}/${tourSteps.length}] `, 'text-accent'), seg(current.caption, 'text-fg')),
     ])
     execute(current.command)
-    write([line(seg('Press Enter to continue, or q to quit the tour.', 'text-fg-dim'))])
-  }, [execute, write])
+    commit([line(seg('Press Enter to continue, or q to quit the tour.', 'text-fg-dim'))])
+  }, [execute, commit])
 
   useEffect(() => {
     if (tourStep === null) return
     runTourStep(tourStep)
-    // runTourStep is stable per render of execute; stepping is driven by tourStep only.
+    // Stepping is driven by tourStep alone; re-running on callback identity
+    // would replay the current step.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tourStep])
 
+  // Idle screensaver — DESIGN.md §3. Reset by any interaction.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    let timer = window.setTimeout(() => setOverlay('idle'), IDLE_MS)
+    const wake = () => {
+      setOverlay(current => (current === 'idle' ? 'none' : current))
+      window.clearTimeout(timer)
+      timer = window.setTimeout(() => setOverlay('idle'), IDLE_MS)
+    }
+
+    window.addEventListener('keydown', wake)
+    window.addEventListener('mousedown', wake)
+    window.addEventListener('touchstart', wake)
+    return () => {
+      window.clearTimeout(timer)
+      window.removeEventListener('keydown', wake)
+      window.removeEventListener('mousedown', wake)
+      window.removeEventListener('touchstart', wake)
+    }
+  }, [])
+
   function onKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
-    // While the tour is running, Enter advances and q quits.
+    // A keypress during reveal finishes it immediately, as impatient people expect.
+    if (pending.length > 0 && event.key !== 'Tab') flush()
+
     if (tourStep !== null) {
       if (event.key === 'Enter') {
         event.preventDefault()
         const next = tourStep + 1
         if (next >= tourSteps.length) {
-          write([line(''), line(seg(tourOutro, 'text-accent'))])
+          commit([line(''), line(seg(tourOutro, 'text-accent'))])
           setTourStep(null)
         } else {
           setTourStep(next)
@@ -139,7 +234,7 @@ export default function Shell({ fs, onExitToGui }: Props) {
       if (event.key === 'q' || event.key === 'Escape') {
         event.preventDefault()
         setTourStep(null)
-        write([line(seg('Tour stopped.', 'text-fg-dim'))])
+        commit([line(seg('Tour stopped.', 'text-fg-dim'))])
         return
       }
     }
@@ -155,7 +250,7 @@ export default function Shell({ fs, onExitToGui }: Props) {
       const result = complete(input, cwd, fs)
       setInput(result.value)
       if (result.candidates.length > 1) {
-        write([
+        commit([
           promptLine(cwd, fs, input),
           result.candidates.flatMap((candidate, i) => [
             seg(candidate, candidate.endsWith('/') ? 'text-accent-2' : ''),
@@ -189,23 +284,26 @@ export default function Shell({ fs, onExitToGui }: Props) {
     if (event.ctrlKey && event.key === 'u') { event.preventDefault(); setInput(''); return }
     if (event.ctrlKey && event.key === 'c') {
       event.preventDefault()
-      write([promptLine(cwd, fs, input + '^C')])
+      commit([promptLine(cwd, fs, input + '^C')])
       setInput('')
     }
   }
+
+  const visiblePending = sliceLines(pending, revealed)
 
   return (
     <div
       className="min-h-dvh cursor-text px-4 py-6 sm:px-6"
       onClick={e => {
-        // Let clicks on output links through; otherwise return focus to the prompt.
         if ((e.target as HTMLElement).closest('[data-run]')) return
+        if (pending.length > 0) flush()
         inputRef.current?.focus()
       }}
     >
       <div className="mx-auto max-w-4xl text-sm leading-relaxed">
         <output aria-live="polite" className="block">
           {lines.map((l, i) => <LineView key={i} line={l} onRun={execute} />)}
+          {visiblePending.map((l, i) => <LineView key={`p${i}`} line={l} onRun={execute} />)}
         </output>
 
         <div className="flex items-baseline">
@@ -239,8 +337,44 @@ export default function Shell({ fs, onExitToGui }: Props) {
           ))}
         </p>
       </div>
+
+      {crt && <div className="crt-overlay" />}
+
+      {overlay !== 'none' && (
+        <div
+          className="pointer-events-none fixed inset-0 z-40"
+          style={{ opacity: overlay === 'idle' ? 0.55 : 0.8 }}
+        >
+          <MatrixRain variant={overlay === 'idle' ? 'ambient' : 'wipe'} />
+        </div>
+      )}
     </div>
   )
+}
+
+/** Reveal only the first `budget` characters across a block of lines. */
+function sliceLines(lines: Line[], budget: number): Line[] {
+  const out: Line[] = []
+  let left = budget
+
+  for (const l of lines) {
+    if (left <= 0) break
+    const length = text(l).length
+
+    if (length <= left) { out.push(l); left -= length + 1; continue }
+
+    const partial: Line = []
+    let remaining = left
+    for (const s of l) {
+      if (remaining <= 0) break
+      if (s.text.length <= remaining) { partial.push(s); remaining -= s.text.length }
+      else { partial.push({ ...s, text: s.text.slice(0, remaining) }); remaining = 0 }
+    }
+    out.push(partial)
+    left = 0
+  }
+
+  return out
 }
 
 function Prompt({ cwd, fs }: { cwd: string, fs: FsRoot }) {
@@ -267,7 +401,7 @@ function promptLine(cwd: string, fs: FsRoot, command: string): Line {
 function LineView({ line: l, onRun }: { line: Line, onRun: (command: string) => void }) {
   return (
     <div className="whitespace-pre-wrap break-words">
-      {l.length === 0 ? ' ' : l.map((s, i) =>
+      {l.length === 0 ? ' ' : l.map((s, i) =>
         s.run
           ? (
               <button

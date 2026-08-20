@@ -3,6 +3,7 @@ import { line, link, ok, seg } from '../output'
 import { cat, cd, ls, pwd, tree } from './filesystem'
 import { clear, contact, exit, history, neofetch, startx, tour, whoami } from './info'
 import { echo, grep, wc } from './text'
+import { crt, matrix } from './effects'
 
 const help: Command = {
   name: 'help',
@@ -35,7 +36,7 @@ const help: Command = {
 const list: Command[] = [
   help, ls, cd, pwd, cat, tree, grep,
   whoami, contact, neofetch, history, clear,
-  tour, startx, exit, echo, wc,
+  tour, startx, exit, crt, matrix, echo, wc,
 ]
 
 export const commands = new Map(list.map(c => [c.name, c]))

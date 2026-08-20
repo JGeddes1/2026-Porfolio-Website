@@ -26,6 +26,7 @@ function run(input: string): string {
       piped: i < pipeline.length - 1,
       setCwd: (p) => { prevCwd = cwd; cwd = p },
       clear: () => {}, exitToGui: () => {}, startTour: () => {}, run: () => {},
+      toggleCrt: () => true, playMatrix: () => {},
     }
     const result = command.run(stage.args, ctx)
     if (i === pipeline.length - 1) out = toText(result.lines)
@@ -71,6 +72,8 @@ check('contact reads conf', 'contact', o => o.includes('jamiegeddes32@gmail.com'
 check('neofetch', 'neofetch', o => o.includes('Kernel') && o.includes('Shell'))
 check('help lists commands', 'help', o => o.includes('ls') && o.includes('grep') && o.includes('startx'))
 check('history records', 'history', o => o.includes('whoami'))
+check('crt toggles', 'crt off', o => o.includes('CRT'))
+check('matrix replays', 'matrix', o => o.includes('Neo'))
 check('unknown suggests', 'sl', o => o.includes('command not found'))
 check('typo suggests neighbour', 'clera', o => o.includes('clear'))
 

@@ -52,10 +52,13 @@ Runs once per browser session (`sessionStorage.booted`). Skippable at all times 
 
 Total budget: **under 3.5 seconds**. A portfolio that makes a recruiter wait loses.
 
+> **P4 note:** the matrix canvas reads `--color-accent` from the live theme at
+> runtime, so the rain can never drift from the palette when the accent changes.
+
 **Matrix rain rules:**
 - Canvas 2D, katakana + `01` + hex glyphs, single accent hue, low opacity.
 - `prefers-reduced-motion: reduce` → static single frame, no cascade.
-- Never runs behind readable text at full opacity. Idle screensaver after 90s inactivity is optional (`DECISION: keep or cut`).
+- Never runs behind readable text at full opacity. Idle screensaver after 90s inactivity: **shipped**, `ambient` variant at 55% opacity, dismissed by any interaction.
 
 **Landing MOTD:**
 ```
@@ -220,6 +223,7 @@ Adding a job = editing one JSON file. Both modes update. No duplicated content, 
 - Optional 0.4px CRT curvature on the container. `DECISION: ship or cut` — leaning cut, it hurts readability on 4K.
 
 **Motion:** typewriter reveal for command output at ~1200 chars/sec (fast enough not to annoy, slow enough to feel alive). Instant on repeat commands. All animation respects `prefers-reduced-motion`.
+Shipped with two extra guards: total reveal is capped near 500ms so a large `tree` never holds the reader hostage, and any keypress or click finishes the reveal immediately. The visitor's own echoed input is never animated — only output is.
 
 **GUI mode look:** same palette, spacious grid, large type, project cards with hover states, career timeline rail, skill bars styled as `df -h` gauges. Terminal DNA without the terminal.
 
@@ -282,7 +286,7 @@ public/media/           # project images (user-supplied)
 ```
 
 **Budget:** LCP < 1.5s, JS < 150KB gzipped, Lighthouse >= 95 on GUI routes.
-Measured at P2: **JS 82.1 KB gzip, CSS 4.6 KB gzip.** The whole shell cost 5.3 KB.
+Measured at P4: **JS 84.6 KB gzip, CSS 4.7 KB gzip.** Shell cost 5.3 KB; boot, matrix and CRT cost 2.5 KB.
 Font note: import `@fontsource/jetbrains-mono/latin-*.css`, never the unprefixed files — those pull Cyrillic/Greek/Vietnamese subsets and cost 20 KB gzip of dead `@font-face`.
 
 **Accessibility:** terminal output region `aria-live="polite"`; input is a real `<input>`; keyboard operation inherent; GUI mode is the screen-reader path, WCAG AA contrast minimum.
@@ -320,7 +324,7 @@ Net: the site ships with **zero generated media**. Everything is code or real wo
 - **P1 — skeleton:** DONE 2026-08-20. repo, stack, palette, fonts, content JSON schema, fs.json builder.
 - **P2 — shell core:** DONE 2026-08-20. input loop, history, tab completion, Tier 1 commands, filesystem walk. Ugly but functional.
 - **P3 — content:** real bio, career logs, skills, 3-5 projects written up.
-- **P4 — boot + polish:** boot sequence, matrix rain, typewriter, CRT layer, clickable output.
+- **P4 — boot + polish:** DONE 2026-08-20. boot sequence, matrix rain, typewriter, CRT layer, clickable output.
 - **P5 — GUI mode:** static routes, cards, timeline, `startx` transition, mobile default.
 - **P6 — onboarding:** hint bar, `tour`, first-visit overlay, idle nudge.
 - **P7 — Tier 2/3 commands, easter eggs, `grep` demo.**
@@ -336,8 +340,8 @@ Net: the site ships with **zero generated media**. Everything is code or real wo
 | 2 | Accent hue: green / amber / cyan | Muted green `#4ADE80` |
 | 3 | Real employer names + dates? | Yes, if NDA-safe |
 | 4 | ~~Pipe support depth~~ | **DONE: real tokenizer, quotes + n-stage pipelines** |
-| 5 | CRT curvature | Cut |
-| 6 | Idle matrix screensaver | Keep, 90s |
+| 5 | ~~CRT curvature~~ | **Cut. Scanlines + vignette shipped, toggled by `crt on\|off`** |
+| 6 | ~~Idle matrix screensaver~~ | **DONE: 90s, ambient variant** |
 | 7 | Project count + slugs | Needed to scaffold `/srv/projects` |
 | 8 | Domain name | TBD |
 | 9 | Analytics (Plausible / none) | Plausible, self-host |

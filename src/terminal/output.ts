@@ -48,6 +48,10 @@ export interface CommandContext {
   exitToGui: () => void
   startTour: () => void
   run: (input: string) => void
+  /** Toggle the scanline/vignette layer. Returns the resulting state. */
+  toggleCrt: (on?: boolean) => boolean
+  /** Replay the matrix cascade as a temporary overlay. */
+  playMatrix: () => void
 }
 
 export interface Command {
