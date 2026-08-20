@@ -49,3 +49,15 @@ npm test
 Runs `scripts/smoke.ts` — exercises the filesystem walker, parser, every
 command and tab completion headlessly, with no browser. Add a check there when
 you add a command.
+
+## Checking content
+
+```bash
+npm run content:check
+```
+
+Reports every placeholder, invalid date, broken image reference and missing
+asset. Runs automatically on `npm run build`. Use `content:check:strict` in CI
+to fail the build while anything is unwritten.
+
+Writing guidance, with worked examples: [content/WRITING.md](./content/WRITING.md).
