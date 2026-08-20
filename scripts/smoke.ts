@@ -38,6 +38,9 @@ function run(input: string): string {
 // Derived from the built filesystem, so renaming a job cannot break the suite.
 const careerDir = getNode(fs.root, '/var/log/career')
 const firstLog = '/var/log/career/' + (careerDir?.children?.[0]?.name ?? '')
+const binDir = getNode(fs.root, '/usr/local/bin')
+const someSkill = binDir?.children?.[0]?.name ?? ''
+const otherSkill = binDir?.children?.[1]?.name ?? ''
 
 let failures = 0
 function check(label: string, input: string, assertion: (out: string) => boolean) {
@@ -67,7 +70,7 @@ check('tree recurses', 'tree /srv', o => o.includes('project-01') && o.includes(
 check("grep on file", `grep role= ${firstLog}`, o => o.includes("role="))
 check('grep glob across logs', 'grep -i role /var/log/career/*', o => o.includes('role') && o.includes('.log'))
 check('grep no match exits quiet', 'grep zzzznope /var/log/career/*', o => o === '')
-check('pipe ls into grep', 'ls /usr/local/bin | grep docker', o => o.includes('docker') && !o.includes('nginx'))
+check('pipe ls into grep', `ls /usr/local/bin | grep ${someSkill}`, o => o.includes(someSkill) && !o.includes(otherSkill))
 check('pipe cat into grep', `cat ${firstLog} | grep INFO`, o => o.includes('INFO'))
 check('three-stage pipe', `cat ${firstLog} | grep INFO | wc`, o => Number(o) >= 1)
 check('quoted args hold together', 'echo "one two"', o => o === 'one two')
