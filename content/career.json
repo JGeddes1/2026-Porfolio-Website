@@ -1,0 +1,32 @@
+{
+  "$comment": "Employment history. Each job renders as a log file at /var/log/career/<slug>.log and as a timeline entry in GUI mode. logLines are greppable — this is the demo moment (DESIGN.md §4).",
+  "jobs": [
+    {
+      "slug": "2024-current",
+      "org": "TODO Company",
+      "role": "Systems Administrator",
+      "start": "2024-03-11",
+      "end": null,
+      "summary": "TODO: two sentences of prose for the GUI timeline.",
+      "stack": ["Linux", "Ansible", "Bash"],
+      "logLines": [
+        { "ts": "2024-03-11T09:00:00", "level": "INFO", "event": "hired", "msg": "role=\"Systems Administrator\" org=\"TODO Company\"" },
+        { "ts": "2024-06-02T14:22:10", "level": "WARN", "event": "incident", "msg": "TODO: a real problem you found" },
+        { "ts": "2024-06-04T17:40:00", "level": "OK", "event": "resolved", "msg": "TODO: what you did about it, with the tool names" },
+        { "ts": "2025-01-20T11:05:00", "level": "INFO", "event": "shipped", "msg": "TODO: something you built, with a number in it" }
+      ]
+    },
+    {
+      "slug": "2021-2024",
+      "org": "TODO Previous Company",
+      "role": "TODO",
+      "start": "2021-01-01",
+      "end": "2024-03-08",
+      "summary": "TODO",
+      "stack": [],
+      "logLines": [
+        { "ts": "2021-01-04T09:00:00", "level": "INFO", "event": "hired", "msg": "role=\"TODO\" org=\"TODO Previous Company\"" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$comment": "Skills render as executables in /usr/local/bin. `level` (0-100) drives the reported file size and the df -h gauge; `lastUsed` drives mtime. Keep levels honest — a sysadmin audience will read them.",
+  "skills": [
+    { "name": "bash",      "category": "systems",  "level": 90, "lastUsed": "2026-08-19", "blurb": "TODO one line" },
+    { "name": "linux",     "category": "systems",  "level": 90, "lastUsed": "2026-08-19", "blurb": "TODO" },
+    { "name": "python",    "category": "lang",     "level": 75, "lastUsed": "2026-08-01", "blurb": "TODO" },
+    { "name": "ansible",   "category": "config",   "level": 70, "lastUsed": "2026-07-10", "blurb": "TODO" },
+    { "name": "docker",    "category": "platform", "level": 70, "lastUsed": "2026-08-12", "blurb": "TODO" },
+    { "name": "nginx",     "category": "platform", "level": 65, "lastUsed": "2026-06-01", "blurb": "TODO" },
+    { "name": "postgres",  "category": "data",     "level": 60, "lastUsed": "2026-05-20", "blurb": "TODO" },
+    { "name": "powershell","category": "lang",     "level": 60, "lastUsed": "2026-04-02", "blurb": "TODO" },
+    { "name": "git",       "category": "tooling",  "level": 80, "lastUsed": "2026-08-20", "blurb": "TODO" },
+    { "name": "networking","category": "systems",  "level": 70, "lastUsed": "2026-07-01", "blurb": "TODO" }
+  ]
+}

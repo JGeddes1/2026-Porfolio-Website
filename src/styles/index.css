@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@import "@fontsource/jetbrains-mono/latin-400.css";
+@import "@fontsource/jetbrains-mono/latin-500.css";
+@import "@fontsource/jetbrains-mono/latin-700.css";
+
+/* Palette — DESIGN.md §8. Single accent hue, near-black base with a faint blue cast. */
+@theme {
+  --color-bg: #0b0e14;
+  --color-bg-panel: #121721;
+  --color-bg-raised: #1a2130;
+  --color-fg: #c8d3e0;
+  --color-fg-dim: #6b7a90;
+  --color-fg-faint: #3d4757;
+  --color-accent: #4ade80;
+  --color-accent-2: #7aa2f7;
+  --color-warn: #e5c07b;
+  --color-error: #f07188;
+  --color-ok: #4ade80;
+
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --animate-blink: blink 1.06s steps(1) infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-bg);
+  }
+  body {
+    font-family: var(--font-mono);
+    /* Terminal-ish tracking. Mono at default tracking reads cramped on dark. */
+    letter-spacing: 0.01em;
+  }
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Scanline + vignette overlay. Toggled by `crt on|off` (DESIGN.md §8). */
+  .crt-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      0deg,
+      rgb(0 0 0 / 0.03) 0px,
+      rgb(0 0 0 / 0.03) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+  }
+  .crt-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.35) 100%);
+  }
+  /* Accent text glow — 1px, low alpha. No bloom. */
+  .glow {
+    text-shadow: 0 0 1px color-mix(in srgb, currentColor 55%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

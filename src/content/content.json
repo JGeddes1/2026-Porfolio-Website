@@ -1,0 +1,392 @@
+{
+  "profile": {
+    "name": "Jamie Geddes",
+    "handle": "jamie",
+    "host": "jamiegeddes",
+    "role": "Systems Administrator / Programmer",
+    "tagline": "TODO: one line. What you keep running, and why it stays up.",
+    "location": "TODO",
+    "availability": {
+      "status": "open",
+      "note": "TODO: open to work / not looking / open to contract"
+    },
+    "about": "TODO: 3-4 paragraphs. Written as prose, rendered by `cat about.txt` and by the GUI About page.",
+    "contact": {
+      "email": "jamiegeddes32@gmail.com",
+      "github": "TODO",
+      "linkedin": "TODO",
+      "website": "TODO"
+    },
+    "system": {
+      "os": "PortfolioOS 2026.1",
+      "kernel": "6.x-jamie",
+      "shell": "bash 5.2",
+      "uptimeSince": "TODO: YYYY-MM-DD — first day in the industry, drives the neofetch uptime line"
+    }
+  },
+  "career": {
+    "$comment": "Employment history. Each job renders as a log file at /var/log/career/<slug>.log and as a timeline entry in GUI mode. logLines are greppable — this is the demo moment (DESIGN.md §4).",
+    "jobs": [
+      {
+        "slug": "2024-current",
+        "org": "TODO Company",
+        "role": "Systems Administrator",
+        "start": "2024-03-11",
+        "end": null,
+        "summary": "TODO: two sentences of prose for the GUI timeline.",
+        "stack": [
+          "Linux",
+          "Ansible",
+          "Bash"
+        ],
+        "logLines": [
+          {
+            "ts": "2024-03-11T09:00:00",
+            "level": "INFO",
+            "event": "hired",
+            "msg": "role=\"Systems Administrator\" org=\"TODO Company\""
+          },
+          {
+            "ts": "2024-06-02T14:22:10",
+            "level": "WARN",
+            "event": "incident",
+            "msg": "TODO: a real problem you found"
+          },
+          {
+            "ts": "2024-06-04T17:40:00",
+            "level": "OK",
+            "event": "resolved",
+            "msg": "TODO: what you did about it, with the tool names"
+          },
+          {
+            "ts": "2025-01-20T11:05:00",
+            "level": "INFO",
+            "event": "shipped",
+            "msg": "TODO: something you built, with a number in it"
+          }
+        ]
+      },
+      {
+        "slug": "2021-2024",
+        "org": "TODO Previous Company",
+        "role": "TODO",
+        "start": "2021-01-01",
+        "end": "2024-03-08",
+        "summary": "TODO",
+        "stack": [],
+        "logLines": [
+          {
+            "ts": "2021-01-04T09:00:00",
+            "level": "INFO",
+            "event": "hired",
+            "msg": "role=\"TODO\" org=\"TODO Previous Company\""
+          }
+        ]
+      }
+    ]
+  },
+  "skills": [
+    {
+      "name": "bash",
+      "category": "systems",
+      "level": 90,
+      "lastUsed": "2026-08-19",
+      "blurb": "TODO one line"
+    },
+    {
+      "name": "linux",
+      "category": "systems",
+      "level": 90,
+      "lastUsed": "2026-08-19",
+      "blurb": "TODO"
+    },
+    {
+      "name": "python",
+      "category": "lang",
+      "level": 75,
+      "lastUsed": "2026-08-01",
+      "blurb": "TODO"
+    },
+    {
+      "name": "ansible",
+      "category": "config",
+      "level": 70,
+      "lastUsed": "2026-07-10",
+      "blurb": "TODO"
+    },
+    {
+      "name": "docker",
+      "category": "platform",
+      "level": 70,
+      "lastUsed": "2026-08-12",
+      "blurb": "TODO"
+    },
+    {
+      "name": "nginx",
+      "category": "platform",
+      "level": 65,
+      "lastUsed": "2026-06-01",
+      "blurb": "TODO"
+    },
+    {
+      "name": "postgres",
+      "category": "data",
+      "level": 60,
+      "lastUsed": "2026-05-20",
+      "blurb": "TODO"
+    },
+    {
+      "name": "powershell",
+      "category": "lang",
+      "level": 60,
+      "lastUsed": "2026-04-02",
+      "blurb": "TODO"
+    },
+    {
+      "name": "git",
+      "category": "tooling",
+      "level": 80,
+      "lastUsed": "2026-08-20",
+      "blurb": "TODO"
+    },
+    {
+      "name": "networking",
+      "category": "systems",
+      "level": 70,
+      "lastUsed": "2026-07-01",
+      "blurb": "TODO"
+    }
+  ],
+  "projects": [
+    {
+      "title": "TODO Project 01",
+      "slug": "project-01",
+      "year": 2025,
+      "role": "TODO — what you owned",
+      "status": "shipped",
+      "featured": true,
+      "order": 1,
+      "summary": "TODO — one sentence. The problem, not the tech.",
+      "stack": [
+        "TODO",
+        "TODO"
+      ],
+      "repo": null,
+      "url": null,
+      "images": [
+        {
+          "src": "/media/projects/project-01/01.png",
+          "alt": "TODO describe the screenshot"
+        }
+      ],
+      "body": "## Problem\n\nTODO — what was broken, slow, manual, or on fire.\n\n## Approach\n\nTODO — what you built and why that shape.\n\n## Outcome\n\nTODO — a number if you have one. Hours saved, uptime, hosts covered, tickets deflected."
+    },
+    {
+      "title": "TODO Project 02",
+      "slug": "project-02",
+      "year": 2025,
+      "role": "TODO — what you owned",
+      "status": "shipped",
+      "featured": true,
+      "order": 2,
+      "summary": "TODO — one sentence. The problem, not the tech.",
+      "stack": [
+        "TODO",
+        "TODO"
+      ],
+      "repo": null,
+      "url": null,
+      "images": [
+        {
+          "src": "/media/projects/project-02/01.png",
+          "alt": "TODO describe the screenshot"
+        }
+      ],
+      "body": "## Problem\n\nTODO — what was broken, slow, manual, or on fire.\n\n## Approach\n\nTODO — what you built and why that shape.\n\n## Outcome\n\nTODO — a number if you have one. Hours saved, uptime, hosts covered, tickets deflected."
+    },
+    {
+      "title": "TODO Project 03",
+      "slug": "project-03",
+      "year": 2025,
+      "role": "TODO — what you owned",
+      "status": "shipped",
+      "featured": true,
+      "order": 3,
+      "summary": "TODO — one sentence. The problem, not the tech.",
+      "stack": [
+        "TODO",
+        "TODO"
+      ],
+      "repo": null,
+      "url": null,
+      "images": [
+        {
+          "src": "/media/projects/project-03/01.png",
+          "alt": "TODO describe the screenshot"
+        }
+      ],
+      "body": "## Problem\n\nTODO — what was broken, slow, manual, or on fire.\n\n## Approach\n\nTODO — what you built and why that shape.\n\n## Outcome\n\nTODO — a number if you have one. Hours saved, uptime, hosts covered, tickets deflected."
+    },
+    {
+      "title": "TODO Project 04",
+      "slug": "project-04",
+      "year": 2025,
+      "role": "TODO — what you owned",
+      "status": "shipped",
+      "featured": false,
+      "order": 4,
+      "summary": "TODO — one sentence. The problem, not the tech.",
+      "stack": [
+        "TODO",
+        "TODO"
+      ],
+      "repo": null,
+      "url": null,
+      "images": [
+        {
+          "src": "/media/projects/project-04/01.png",
+          "alt": "TODO describe the screenshot"
+        }
+      ],
+      "body": "## Problem\n\nTODO — what was broken, slow, manual, or on fire.\n\n## Approach\n\nTODO — what you built and why that shape.\n\n## Outcome\n\nTODO — a number if you have one. Hours saved, uptime, hosts covered, tickets deflected."
+    },
+    {
+      "title": "TODO Project 05",
+      "slug": "project-05",
+      "year": 2025,
+      "role": "TODO — what you owned",
+      "status": "shipped",
+      "featured": false,
+      "order": 5,
+      "summary": "TODO — one sentence. The problem, not the tech.",
+      "stack": [
+        "TODO",
+        "TODO"
+      ],
+      "repo": null,
+      "url": null,
+      "images": [
+        {
+          "src": "/media/projects/project-05/01.png",
+          "alt": "TODO describe the screenshot"
+        }
+      ],
+      "body": "## Problem\n\nTODO — what was broken, slow, manual, or on fire.\n\n## Approach\n\nTODO — what you built and why that shape.\n\n## Outcome\n\nTODO — a number if you have one. Hours saved, uptime, hosts covered, tickets deflected."
+    },
+    {
+      "title": "TODO Project 06",
+      "slug": "project-06",
+      "year": 2025,
+      "role": "TODO — what you owned",
+      "status": "shipped",
+      "featured": false,
+      "order": 6,
+      "summary": "TODO — one sentence. The problem, not the tech.",
+      "stack": [
+        "TODO",
+        "TODO"
+      ],
+      "repo": null,
+      "url": null,
+      "images": [
+        {
+          "src": "/media/projects/project-06/01.png",
+          "alt": "TODO describe the screenshot"
+        }
+      ],
+      "body": "## Problem\n\nTODO — what was broken, slow, manual, or on fire.\n\n## Approach\n\nTODO — what you built and why that shape.\n\n## Outcome\n\nTODO — a number if you have one. Hours saved, uptime, hosts covered, tickets deflected."
+    },
+    {
+      "title": "TODO Project 07",
+      "slug": "project-07",
+      "year": 2025,
+      "role": "TODO — what you owned",
+      "status": "shipped",
+      "featured": false,
+      "order": 7,
+      "summary": "TODO — one sentence. The problem, not the tech.",
+      "stack": [
+        "TODO",
+        "TODO"
+      ],
+      "repo": null,
+      "url": null,
+      "images": [
+        {
+          "src": "/media/projects/project-07/01.png",
+          "alt": "TODO describe the screenshot"
+        }
+      ],
+      "body": "## Problem\n\nTODO — what was broken, slow, manual, or on fire.\n\n## Approach\n\nTODO — what you built and why that shape.\n\n## Outcome\n\nTODO — a number if you have one. Hours saved, uptime, hosts covered, tickets deflected."
+    },
+    {
+      "title": "TODO Project 08",
+      "slug": "project-08",
+      "year": 2025,
+      "role": "TODO — what you owned",
+      "status": "shipped",
+      "featured": false,
+      "order": 8,
+      "summary": "TODO — one sentence. The problem, not the tech.",
+      "stack": [
+        "TODO",
+        "TODO"
+      ],
+      "repo": null,
+      "url": null,
+      "images": [
+        {
+          "src": "/media/projects/project-08/01.png",
+          "alt": "TODO describe the screenshot"
+        }
+      ],
+      "body": "## Problem\n\nTODO — what was broken, slow, manual, or on fire.\n\n## Approach\n\nTODO — what you built and why that shape.\n\n## Outcome\n\nTODO — a number if you have one. Hours saved, uptime, hosts covered, tickets deflected."
+    },
+    {
+      "title": "TODO Project 09",
+      "slug": "project-09",
+      "year": 2025,
+      "role": "TODO — what you owned",
+      "status": "shipped",
+      "featured": false,
+      "order": 9,
+      "summary": "TODO — one sentence. The problem, not the tech.",
+      "stack": [
+        "TODO",
+        "TODO"
+      ],
+      "repo": null,
+      "url": null,
+      "images": [
+        {
+          "src": "/media/projects/project-09/01.png",
+          "alt": "TODO describe the screenshot"
+        }
+      ],
+      "body": "## Problem\n\nTODO — what was broken, slow, manual, or on fire.\n\n## Approach\n\nTODO — what you built and why that shape.\n\n## Outcome\n\nTODO — a number if you have one. Hours saved, uptime, hosts covered, tickets deflected."
+    },
+    {
+      "title": "TODO Project 10",
+      "slug": "project-10",
+      "year": 2025,
+      "role": "TODO — what you owned",
+      "status": "shipped",
+      "featured": false,
+      "order": 10,
+      "summary": "TODO — one sentence. The problem, not the tech.",
+      "stack": [
+        "TODO",
+        "TODO"
+      ],
+      "repo": null,
+      "url": null,
+      "images": [
+        {
+          "src": "/media/projects/project-10/01.png",
+          "alt": "TODO describe the screenshot"
+        }
+      ],
+      "body": "## Problem\n\nTODO — what was broken, slow, manual, or on fire.\n\n## Approach\n\nTODO — what you built and why that shape.\n\n## Outcome\n\nTODO — a number if you have one. Hours saved, uptime, hosts covered, tickets deflected."
+    }
+  ]
+}

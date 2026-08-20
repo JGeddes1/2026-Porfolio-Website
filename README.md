@@ -1,0 +1,41 @@
+# Portfolio — Linux VPS
+
+Portfolio site that presents itself as an SSH session into a personal VPS.
+Career history lives in `/var/log/career`, skills are executables in
+`/usr/local/bin`, projects live in `/srv/projects`.
+
+Full spec: [DESIGN.md](./DESIGN.md).
+
+## Develop
+
+```bash
+npm install
+npm run dev
+```
+
+## Build
+
+```bash
+npm run build     # content -> client -> ssr -> prerender
+npm run preview
+```
+
+Output is a static `dist/` — deploy anywhere.
+
+## Editing content
+
+All content is authored in `/content` and compiled into two build artifacts by
+`scripts/build-fs.mjs`. Both the terminal and the GUI are projections of the
+same data, so a fact is never written twice.
+
+| File | Becomes |
+|---|---|
+| `content/profile.json` | `~/about.txt`, `/proc/status`, `/etc/contact.conf`, GUI home |
+| `content/career.json` | `/var/log/career/*.log`, GUI career timeline |
+| `content/skills.json` | `/usr/local/bin/*`, GUI skill gauges |
+| `content/projects/*.md` | `/srv/projects/<slug>/`, GUI project pages |
+
+Project images go in `public/media/projects/<slug>/` and are referenced from
+the `images:` frontmatter list.
+
+Run `npm run content` after editing (`dev` and `build` do it automatically).
