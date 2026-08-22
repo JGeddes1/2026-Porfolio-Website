@@ -97,13 +97,31 @@
             "ts": "2025-10-28T16:50:00",
             "level": "OK",
             "event": "resolved",
-            "msg": "deployed a Windows Server remote desktop inside the network; transfers now run local to the filestore with scratch space on the same physical host"
+            "msg": "specified and rolled out a Windows Server remote desktop with university ITS; transfers now run local to the filestore, ~15 staff phased on in stages"
           },
           {
             "ts": "2025-11-04T14:00:00",
             "level": "INFO",
             "event": "hardened",
             "msg": "wrote the disaster recovery plan; Cloudflare rules tightened against hostile traffic"
+          },
+          {
+            "ts": "2025-12-09T11:15:00",
+            "level": "WARN",
+            "event": "incident",
+            "msg": "remote desktop crawling under concurrent transfers — the ceiling was scratch disk I/O saturation, not CPU"
+          },
+          {
+            "ts": "2025-12-16T15:40:00",
+            "level": "OK",
+            "event": "resolved",
+            "msg": "second physical drive added and users split across both; original sizing had come from watching real laptop workloads in Task Manager"
+          },
+          {
+            "ts": "2026-01-15T09:50:00",
+            "level": "INFO",
+            "event": "adopted",
+            "msg": "sole ownership of the remote desktop server — accounts, software updates and capacity planning"
           },
           {
             "ts": "2026-02-10T13:25:00",
@@ -121,7 +139,7 @@
             "ts": "2026-05-19T14:05:00",
             "level": "INFO",
             "event": "shipped",
-            "msg": "Tabby SFTP plugin written for a colleague who needed a dark-mode transfer client — FileZilla and WinSCP offer none"
+            "msg": "Tabby SFTP plugin built to an accessibility requirement — dark-mode transfer client with copy/paste and edit-in-place saving straight back to the server"
           },
           {
             "ts": "2026-06-08T15:10:00",
@@ -133,7 +151,7 @@
             "ts": "2026-07-21T10:20:00",
             "level": "INFO",
             "event": "shipped",
-            "msg": "Tabby server health plugin surfacing CPU, memory load and uptime at the terminal"
+            "msg": "Tabby server health plugin polling top for CPU, memory load and uptime at the terminal"
           }
         ]
       },
@@ -452,6 +470,13 @@
       "level": 55,
       "lastUsed": "2025-10-28",
       "blurb": "VPN paths, routing and where the latency actually comes from"
+    },
+    {
+      "name": "typescript",
+      "category": "lang",
+      "level": 35,
+      "lastUsed": "2026-07-21",
+      "blurb": "Enough to build and ship Tabby plugins; still the language I reach for least confidently"
     }
   ],
   "projects": [

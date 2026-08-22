@@ -4,3 +4,6 @@ dist
 .DS_Store
 *.local
 src/content/fs.json
+
+# Internal working documents — never published, never committed
+private/
