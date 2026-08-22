@@ -1,47 +1,107 @@
 import { Link, useParams } from 'react-router'
-import content from '../../content/content.json'
+import { projects } from '../../lib/content'
+import Markdown from '../components/Markdown'
 
 export default function ProjectDetail() {
   const { slug } = useParams()
-  const project = content.projects.find(p => p.slug === slug)
+  const index = projects.findIndex(p => p.slug === slug)
+  const project = projects[index]
 
   if (!project) {
     return (
       <p className="text-fg-dim">
-        No such project. <Link to="/projects" className="text-accent-2 hover:underline">Back to /srv/projects</Link>
+        No such project.{' '}
+        <Link to="/projects" className="text-accent-2 hover:underline">Back to /srv/projects</Link>
       </p>
     )
   }
 
+  const previous = projects[index - 1]
+  const next = projects[index + 1]
+
   return (
-    <article className="space-y-8">
+    <article className="space-y-12">
       <header>
-        <Link to="/projects" className="text-sm text-fg-dim hover:text-accent">← projects</Link>
-        <h1 className="mt-4 text-3xl font-bold tracking-tight">{project.title}</h1>
-        <p className="mt-2 text-sm text-fg-dim">{project.year} · {project.role} · {project.status}</p>
-        <p className="mt-4 max-w-2xl text-lg text-fg-dim">{project.summary}</p>
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {project.stack.map(s => (
-            <li key={s} className="rounded border border-fg-faint/50 px-2 py-0.5 text-xs text-fg-dim">{s}</li>
+        <Link to="/projects" className="font-mono text-xs text-fg-dim transition-colors hover:text-accent">
+          ← /srv/projects
+        </Link>
+
+        <h1 className="mt-5 text-3xl font-semibold tracking-tight">{project.title}</h1>
+
+        <dl className="mt-4 flex flex-wrap gap-x-6 gap-y-1 font-mono text-xs text-fg-faint">
+          <div className="flex gap-2"><dt className="sr-only">Year</dt><dd>{project.year}</dd></div>
+          <div className="flex gap-2"><dt className="sr-only">Role</dt><dd>{project.role}</dd></div>
+          <div className="flex gap-2">
+            <dt className="sr-only">Status</dt>
+            <dd className={project.status === 'live' ? 'text-ok' : 'text-fg-faint'}>{project.status}</dd>
+          </div>
+        </dl>
+
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-fg-dim">{project.summary}</p>
+
+        <ul className="mt-6 flex flex-wrap gap-1.5">
+          {project.stack.map(item => (
+            <li key={item} className="rounded border border-fg-faint/30 px-2 py-0.5 font-mono text-[11px] text-fg-dim">
+              {item}
+            </li>
           ))}
         </ul>
+
+        {(project.repo || project.url) && (
+          <div className="mt-6 flex gap-5 text-sm">
+            {project.repo && (
+              <a href={project.repo} target="_blank" rel="noopener noreferrer"
+                 className="text-accent-2 underline underline-offset-2 hover:text-accent">Repository</a>
+            )}
+            {project.url && (
+              <a href={project.url} target="_blank" rel="noopener noreferrer"
+                 className="text-accent-2 underline underline-offset-2 hover:text-accent">Live</a>
+            )}
+          </div>
+        )}
       </header>
 
-      {/* P5 swaps this for the markdown renderer + lightbox (DESIGN.md §10). */}
-      <div className="max-w-2xl whitespace-pre-wrap text-sm leading-relaxed text-fg-dim">
-        {project.body}
+      <div className="max-w-2xl">
+        <Markdown>{project.body}</Markdown>
       </div>
 
-      {project.images?.map(img => (
-        <img
-          key={img.src}
-          src={img.src}
-          alt={img.alt}
-          loading="lazy"
-          decoding="async"
-          className="w-full rounded border border-fg-faint/40 saturate-75 transition hover:saturate-100"
-        />
-      ))}
+      {project.images && project.images.length > 0 && (
+        <ul className="space-y-6">
+          {project.images.map(image => (
+            <li key={image.src}>
+              <figure>
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full rounded-lg border border-fg-faint/25 saturate-[0.85] transition hover:saturate-100"
+                />
+                <figcaption className="mt-2 font-mono text-xs text-fg-faint">{image.alt}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <nav className="flex flex-col gap-4 border-t border-fg-faint/25 pt-8 sm:flex-row">
+        {previous && (
+          <Link to={`/projects/${previous.slug}`} className="group text-sm">
+            <span className="font-mono text-xs text-fg-faint">← previous</span>
+            <span className="mt-1 block text-fg-dim transition-colors group-hover:text-accent">
+              {previous.title}
+            </span>
+          </Link>
+        )}
+        {next && (
+          <Link to={`/projects/${next.slug}`} className="group text-sm sm:ml-auto sm:text-right">
+            <span className="font-mono text-xs text-fg-faint">next →</span>
+            <span className="mt-1 block text-fg-dim transition-colors group-hover:text-accent">
+              {next.title}
+            </span>
+          </Link>
+        )}
+      </nav>
     </article>
   )
 }

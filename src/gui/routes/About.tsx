@@ -1,36 +1,60 @@
-import content from '../../content/content.json'
+import { profile, skillsByCategory } from '../../lib/content'
+import SectionHeading from '../components/SectionHeading'
+
+const categoryLabel: Record<string, string> = {
+  systems: 'Systems', lang: 'Languages', data: 'Data',
+  platform: 'Platforms', tooling: 'Tooling', config: 'Configuration',
+}
 
 export default function About() {
-  const { profile, skills } = content
-  const byCategory = skills.reduce<Record<string, typeof skills>>((acc, s) => {
-    (acc[s.category] ??= []).push(s)
-    return acc
-  }, {})
+  const categories = Object.entries(skillsByCategory)
+    .map(([key, list]) => [key, [...list].sort((a, b) => b.level - a.level)] as const)
+    .sort((a, b) => b[1][0]!.level - a[1][0]!.level)
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-20">
       <section>
-        <h1 className="text-3xl font-bold tracking-tight">about</h1>
-        <div className="mt-5 max-w-2xl space-y-4 text-fg-dim">
-          {profile.about.split('\n\n').map((para, i) => <p key={i}>{para}</p>)}
+        <p className="font-mono text-xs text-accent">~/about.txt</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight">About</h1>
+        <div className="mt-8 max-w-2xl space-y-5">
+          {profile.about.split('\n\n').map((para, i) => (
+            <p key={i} className="leading-relaxed text-fg-dim">{para}</p>
+          ))}
         </div>
       </section>
 
       <section>
-        <h2 className="text-sm text-fg-dim">skills — /usr/local/bin</h2>
-        <div className="mt-5 space-y-8">
-          {Object.entries(byCategory).map(([cat, list]) => (
-            <div key={cat}>
-              <h3 className="text-xs uppercase tracking-widest text-fg-faint">{cat}</h3>
-              <ul className="mt-3 space-y-2">
-                {list.map(s => (
-                  <li key={s.name} className="flex items-center gap-4 text-sm">
-                    <span className="w-28 shrink-0">{s.name}</span>
+        <SectionHeading path="/usr/local/bin">Skills</SectionHeading>
+        <p className="mb-8 max-w-2xl text-sm text-fg-dim">
+          Levels are self-assessed and deliberately uneven — the low numbers are
+          as informative as the high ones.
+        </p>
+
+        <div className="space-y-10">
+          {categories.map(([category, list]) => (
+            <div key={category}>
+              <h3 className="font-mono text-xs uppercase tracking-widest text-fg-faint">
+                {categoryLabel[category] ?? category}
+              </h3>
+              <ul className="mt-4 space-y-4">
+                {list.map(skill => (
+                  <li key={skill.name}>
+                    <div className="flex items-baseline gap-3">
+                      <span className="font-mono text-sm text-fg">{skill.name}</span>
+                      <span className="ml-auto font-mono text-xs text-fg-faint">{skill.level}%</span>
+                    </div>
                     {/* df -h style gauge — DESIGN.md §8 */}
-                    <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-bg-raised">
-                      <span className="block h-full bg-accent" style={{ width: `${s.level}%` }} />
-                    </span>
-                    <span className="w-10 shrink-0 text-right text-xs text-fg-dim">{s.level}%</span>
+                    <div
+                      role="meter"
+                      aria-valuenow={skill.level}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-label={`${skill.name} proficiency`}
+                      className="mt-1.5 h-1 overflow-hidden rounded-full bg-bg-raised"
+                    >
+                      <div className="h-full rounded-full bg-accent" style={{ width: `${skill.level}%` }} />
+                    </div>
+                    <p className="mt-1.5 text-sm text-fg-dim">{skill.blurb}</p>
                   </li>
                 ))}
               </ul>

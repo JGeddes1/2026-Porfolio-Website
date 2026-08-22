@@ -16,6 +16,7 @@ export default function TerminalMount() {
   const [mode, setModeState] = useState<Mode>('gui')
   const [booting, setBooting] = useState(false)
   const [ready, setReady] = useState(false)
+  const [closing, setClosing] = useState(false)
 
   useEffect(() => {
     const next = defaultMode()
@@ -31,9 +32,15 @@ export default function TerminalMount() {
 
   if (mode !== 'tty') return null
 
+  /** Wipe the terminal away rather than cutting, then hand over to the GUI. */
   function exitToGui() {
     setMode('gui')
-    setModeState('gui')
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setModeState('gui')
+      return
+    }
+    setClosing(true)
+    window.setTimeout(() => setModeState('gui'), 420)
   }
 
   function finishBoot() {
@@ -43,7 +50,9 @@ export default function TerminalMount() {
   }
 
   return (
-    <div className="fixed inset-0 z-40 overflow-y-auto bg-bg font-mono text-fg">
+    <div
+      className={`fixed inset-0 z-40 overflow-y-auto bg-bg font-mono text-fg ${closing ? 'animate-[screenClose_420ms_ease-in_forwards]' : ''}`}
+    >
       {booting && <Boot onDone={finishBoot} />}
 
       {ready && (

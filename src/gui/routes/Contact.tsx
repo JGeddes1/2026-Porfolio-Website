@@ -1,36 +1,44 @@
-import content from '../../content/content.json'
+import { profile } from '../../lib/content'
+import Availability from '../components/Availability'
+
+const labels: Record<string, string> = {
+  email: 'Email', github: 'GitHub', linkedin: 'LinkedIn', website: 'Website',
+}
 
 export default function Contact() {
-  const { contact, availability } = content.profile
-  const entries = Object.entries(contact).filter(([, v]) => v && v !== 'TODO')
+  const entries = Object.entries(profile.contact).filter(([, v]) => v && v !== 'TODO')
 
   return (
-    <div className="space-y-8">
+    <div className="max-w-2xl space-y-10">
       <header>
-        <h1 className="text-3xl font-bold tracking-tight">contact</h1>
-        <p className="mt-2 text-sm text-fg-dim">/etc/contact.conf</p>
+        <p className="font-mono text-xs text-accent">/etc/contact.conf</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight">Contact</h1>
+        <div className="mt-4"><Availability /></div>
       </header>
 
-      <p className="text-sm">
-        <span className={availability.status === 'open' ? 'text-ok' : 'text-warn'}>●</span>{' '}
-        <span className="text-fg-dim">{availability.note}</span>
-      </p>
-
-      <dl className="space-y-3 text-sm">
+      <ul className="divide-y divide-fg-faint/20 border-y border-fg-faint/20">
         {entries.map(([key, value]) => (
-          <div key={key} className="flex gap-4">
-            <dt className="w-24 shrink-0 text-fg-dim">{key}</dt>
-            <dd>
-              <a
-                href={key === 'email' ? `mailto:${value}` : String(value)}
-                className="text-accent-2 hover:underline"
-              >
-                {value}
-              </a>
-            </dd>
-          </div>
+          <li key={key}>
+            <a
+              href={key === 'email' ? `mailto:${value}` : String(value)}
+              target={key === 'email' ? undefined : '_blank'}
+              rel={key === 'email' ? undefined : 'noopener noreferrer'}
+              className="group flex items-baseline gap-4 py-4 transition-colors"
+            >
+              <span className="w-24 shrink-0 font-mono text-xs text-fg-faint">{labels[key] ?? key}</span>
+              <span className="break-all text-fg-dim transition-colors group-hover:text-accent">
+                {String(value).replace(/^https?:\/\//, '')}
+              </span>
+              <span aria-hidden className="ml-auto text-fg-faint transition-colors group-hover:text-accent">→</span>
+            </a>
+          </li>
         ))}
-      </dl>
+      </ul>
+
+      <p className="text-sm leading-relaxed text-fg-dim">
+        Based in {profile.location}. Happy to talk about infrastructure, digital
+        preservation, or why a backup nobody has restored from is not a backup.
+      </p>
     </div>
   )
 }

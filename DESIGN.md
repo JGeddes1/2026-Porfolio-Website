@@ -226,6 +226,9 @@ Adding a job = editing one JSON file. Both modes update. No duplicated content, 
 Shipped with two extra guards: total reveal is capped near 500ms so a large `tree` never holds the reader hostage, and any keypress or click finishes the reveal immediately. The visitor's own echoed input is never animated — only output is.
 
 **GUI mode look:** same palette, spacious grid, large type, project cards with hover states, career timeline rail, skill bars styled as `df -h` gauges. Terminal DNA without the terminal.
+Shipped at P5: Inter for prose, JetBrains Mono retained for every label, path, timestamp and log line — so the two modes read as one system. Section headings are filesystem paths (`/srv/projects`, `/var/log/career`), which is what ties the GUI back to the shell without imitating it.
+Project bodies render through a ~90-line markdown subset renderer rather than a library: the content is ours and uses a known subset, so a full parser would be ~30KB of dependency to render text we control.
+`startx` no longer cuts — the terminal collapses to a scanline and blinks out like a CRT losing signal, 420ms, skipped under reduced-motion.
 
 ---
 
@@ -286,7 +289,8 @@ public/media/           # project images (user-supplied)
 ```
 
 **Budget:** LCP < 1.5s, JS < 150KB gzipped, Lighthouse >= 95 on GUI routes.
-Measured at P4: **JS 84.6 KB gzip, CSS 4.7 KB gzip.** Shell cost 5.3 KB; boot, matrix and CRT cost 2.5 KB.
+Measured at P5: **JS 109.9 KB gzip, CSS 6.0 KB gzip.** Shell 5.3 KB; boot/matrix/CRT 2.5 KB; the rest is content, which now dominates.
+**Watch item:** `content.json` ships in full on first load. Past ~130 KB, split project bodies out so they load per route.
 Font note: import `@fontsource/jetbrains-mono/latin-*.css`, never the unprefixed files — those pull Cyrillic/Greek/Vietnamese subsets and cost 20 KB gzip of dead `@font-face`.
 
 **Accessibility:** terminal output region `aria-live="polite"`; input is a real `<input>`; keyboard operation inherent; GUI mode is the screen-reader path, WCAG AA contrast minimum.
@@ -325,7 +329,7 @@ Net: the site ships with **zero generated media**. Everything is code or real wo
 - **P2 — shell core:** DONE 2026-08-20. input loop, history, tab completion, Tier 1 commands, filesystem walk. Ugly but functional.
 - **P3 — content:** real bio, career logs, skills, 3-5 projects written up.
 - **P4 — boot + polish:** DONE 2026-08-20. boot sequence, matrix rain, typewriter, CRT layer, clickable output.
-- **P5 — GUI mode:** static routes, cards, timeline, `startx` transition, mobile default.
+- **P5 — GUI mode:** DONE 2026-08-22. static routes, cards, timeline, `startx` transition, mobile default.
 - **P6 — onboarding:** hint bar, `tour`, first-visit overlay, idle nudge.
 - **P7 — Tier 2/3 commands, easter eggs, `grep` demo.**
 - **P8 — perf, a11y audit, SEO meta, analytics, domain, ship.**
