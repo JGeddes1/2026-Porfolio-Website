@@ -123,9 +123,9 @@
     {
       "name": "aws",
       "category": "platform",
-      "level": 35,
-      "lastUsed": "2026-02-10",
-      "blurb": "S3 transfer pipeline for an external partner project"
+      "level": 50,
+      "lastUsed": "2026-08-01",
+      "blurb": "S3 mirror of a 20 TB archive, with scheduled transfer and daily reconciliation"
     },
     {
       "name": "lucee",

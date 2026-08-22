@@ -6,8 +6,8 @@ role: Co-developer and technical contact
 status: live
 featured: true
 order: 1
-summary: A bearer-authenticated API that lets an external research partner search a national archaeology archive and pull collections into their own virtual research environment.
-stack: [PHP, Symfony, API Platform, Docker, SQLite, AWS S3]
+summary: A bearer-authenticated API and a 20 TB S3 mirror that let an external research partner search a national archaeology archive and pull collections into their own virtual research environment.
+stack: [PHP, Symfony, API Platform, Docker, SQLite, Python, AWS S3, cron]
 repo:
 url:
 ---
@@ -15,7 +15,9 @@ url:
 ## Problem
 
 The STFC Hartree Centre needed programmatic access to Archaeology Data Service
-holdings for a virtual research environment they were building. Researchers
+holdings for a virtual research environment they were building, as part of HSDS
+— which ADS operates within, so this is partner work rather than an outside
+request. Researchers
 using that VRE need to find a collection, see what is in it, and load the actual
 files into a working environment where they can be manipulated — none of which
 is possible against a website designed for human browsing.
@@ -49,9 +51,31 @@ Tokens are issued once through a secrets link, and the whole service is
 restricted to a static IP allowlist. Two independent controls, so a leaked token
 alone is not enough.
 
-Bulk file delivery is deliberately not the API's job. Files are mirrored to an
-AWS S3 bucket on the partner's side and pulled from there, which keeps large
-transfers off the metadata service.
+Bulk file delivery is deliberately not the API's job. Serving tens of terabytes
+through a metadata service would have been the wrong shape, so files are
+mirrored to an AWS S3 bucket on the partner's side and pulled from there.
+
+## The mirror
+
+The second half of the project, and the part that runs unattended.
+
+A Python service using the AWS SDK pushes archive files into the partner's S3
+bucket, scheduled with cron to run at weekends when there is capacity for it.
+**Over 20 TB has been transferred.**
+
+Two things keep it from becoming a one-off migration that quietly rots:
+
+- **New archives enrol themselves.** Rather than maintaining a list, the job
+  reads a database field marking an archive as designated for transfer, and
+  picks up anything new on its next run. Adding an archive to the mirror is a
+  data change, not a code change.
+- **A daily reconciliation job checks the mirror against the archive** and
+  reports any archive whose files are missing on the far side, alongside log
+  checks on the transfer itself.
+
+That second job is the one that matters. A copy you never verify is not a
+mirror, it is an assumption — and at 20 TB, nobody is going to notice a gap by
+looking.
 
 ## Outcome
 

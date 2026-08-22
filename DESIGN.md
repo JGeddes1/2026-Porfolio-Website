@@ -346,6 +346,8 @@ Net: the site ships with **zero generated media**. Everything is code or real wo
 | 8 | Domain name | TBD |
 | 9 | Analytics (Plausible / none) | Plausible, self-host |
 | 10 | Blog / `/var/log/thoughts`? | Phase 2, post-launch |
+| 11 | **Backup retention: did we extend it?** Docs show snapshots 1mo / tape 3mo; recoverable history was ~3 years. Jamie believes the policy was changed — needs confirming before it goes on the DR page. | Unverified, deliberately omitted |
+| 12 | Free 10th project slot after merging S3 into the API project | Open |
 
 ---
 

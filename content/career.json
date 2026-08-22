@@ -137,7 +137,13 @@
           "ts": "2026-02-10T13:25:00",
           "level": "INFO",
           "event": "shipped",
-          "msg": "Python service moving partner datasets into AWS S3, deployed and scheduled on our own servers"
+          "msg": "Python service mirroring archive files into partner S3 storage, cron-scheduled at weekends — over 20 TB transferred"
+        },
+        {
+          "ts": "2026-02-24T09:15:00",
+          "level": "OK",
+          "event": "automated",
+          "msg": "daily reconciliation job comparing the S3 mirror against the archive and reporting any missing files"
         },
         {
           "ts": "2026-03-17T11:00:00",

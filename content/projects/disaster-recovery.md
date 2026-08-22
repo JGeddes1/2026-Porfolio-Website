@@ -33,6 +33,12 @@ to work with under pressure. The gap between the assumed recovery position and
 the real one was the single most valuable output of the exercise, and it is the
 reason DR plans are worth writing even when nothing is broken.
 
+The plan documents the tiers that protect production data, run jointly with the
+University of York's IT Services and off-site partners: daily snapshots of the
+main production server retained for a month, tape backups retained for three
+months, an off-site NFS copy held in another country, and a further copy on the
+university campus.
+
 Alongside the plan, tightened the Cloudflare rules protecting public services
 against hostile traffic, and took over TLS certificate renewal and configuration
 across the estate so it is a maintained process rather than a recurring

@@ -163,7 +163,13 @@
             "ts": "2026-02-10T13:25:00",
             "level": "INFO",
             "event": "shipped",
-            "msg": "Python service moving partner datasets into AWS S3, deployed and scheduled on our own servers"
+            "msg": "Python service mirroring archive files into partner S3 storage, cron-scheduled at weekends — over 20 TB transferred"
+          },
+          {
+            "ts": "2026-02-24T09:15:00",
+            "level": "OK",
+            "event": "automated",
+            "msg": "daily reconciliation job comparing the S3 mirror against the archive and reporting any missing files"
           },
           {
             "ts": "2026-03-17T11:00:00",
@@ -495,9 +501,9 @@
     {
       "name": "aws",
       "category": "platform",
-      "level": 35,
-      "lastUsed": "2026-02-10",
-      "blurb": "S3 transfer pipeline for an external partner project"
+      "level": 50,
+      "lastUsed": "2026-08-01",
+      "blurb": "S3 mirror of a 20 TB archive, with scheduled transfer and daily reconciliation"
     },
     {
       "name": "lucee",
@@ -558,18 +564,20 @@
       "status": "live",
       "featured": true,
       "order": 1,
-      "summary": "A bearer-authenticated API that lets an external research partner search a national archaeology archive and pull collections into their own virtual research environment.",
+      "summary": "A bearer-authenticated API and a 20 TB S3 mirror that let an external research partner search a national archaeology archive and pull collections into their own virtual research environment.",
       "stack": [
         "PHP",
         "Symfony",
         "API Platform",
         "Docker",
         "SQLite",
-        "AWS S3"
+        "Python",
+        "AWS S3",
+        "cron"
       ],
       "repo": null,
       "url": null,
-      "body": "## Problem\n\nThe STFC Hartree Centre needed programmatic access to Archaeology Data Service\nholdings for a virtual research environment they were building. Researchers\nusing that VRE need to find a collection, see what is in it, and load the actual\nfiles into a working environment where they can be manipulated — none of which\nis possible against a website designed for human browsing.\n\nThe data also had to stay under our control. Handing over a database dump would\nhave been simpler and completely wrong: no access control, no revocation, no\nrecord of what left.\n\n## Approach\n\nBuilt with one other senior developer, who did the larger share of the work. I\nown it as the technical contact for the API and for questions about ADS data.\n\nThe service is API Platform on Symfony, containerised with Docker in both\ndevelopment and production. Around ten endpoints model the archive the way it\nactually works — three resources rather than one flat export:\n\n- **Collections** — searchable, so the partner can find material by subject\n- **Objects** — paginated within a collection, since collections get large\n- **Representations** — the file versions of an object, both the original\n  preservation copy and the dissemination copy\n\nAlmost everything is a `GET`. A single `PUT` endpoint exists so the partner can\nrequest several specific objects in one call rather than issuing a request per\nitem. Nothing writes back into the archive.\n\nAccess is bearer token. Users are provisioned through a Doctrine console\ncommand into a small SQLite store — there are four of them, which is the right\nnumber, and a full user database would have been architecture for its own sake.\nTokens are issued once through a secrets link, and the whole service is\nrestricted to a static IP allowlist. Two independent controls, so a leaked token\nalone is not enough.\n\nBulk file delivery is deliberately not the API's job. Files are mirrored to an\nAWS S3 bucket on the partner's side and pulled from there, which keeps large\ntransfers off the metadata service.\n\n## Outcome\n\nLive and in use. The partner's VRE presents researchers with a desktop\nenvironment holding the files they selected, ready for scientific work.\n\nWeekly meetings with the partner team have run since June 2025. Beyond the\nimplementation, a lot of my contribution has been advising on how the front end\nshould present archaeological data types, and shaping endpoints so that\npresentation is straightforward on their side — decisions that are much cheaper\nto get right in the API than to work around in a client."
+      "body": "## Problem\n\nThe STFC Hartree Centre needed programmatic access to Archaeology Data Service\nholdings for a virtual research environment they were building, as part of HSDS\n— which ADS operates within, so this is partner work rather than an outside\nrequest. Researchers\nusing that VRE need to find a collection, see what is in it, and load the actual\nfiles into a working environment where they can be manipulated — none of which\nis possible against a website designed for human browsing.\n\nThe data also had to stay under our control. Handing over a database dump would\nhave been simpler and completely wrong: no access control, no revocation, no\nrecord of what left.\n\n## Approach\n\nBuilt with one other senior developer, who did the larger share of the work. I\nown it as the technical contact for the API and for questions about ADS data.\n\nThe service is API Platform on Symfony, containerised with Docker in both\ndevelopment and production. Around ten endpoints model the archive the way it\nactually works — three resources rather than one flat export:\n\n- **Collections** — searchable, so the partner can find material by subject\n- **Objects** — paginated within a collection, since collections get large\n- **Representations** — the file versions of an object, both the original\n  preservation copy and the dissemination copy\n\nAlmost everything is a `GET`. A single `PUT` endpoint exists so the partner can\nrequest several specific objects in one call rather than issuing a request per\nitem. Nothing writes back into the archive.\n\nAccess is bearer token. Users are provisioned through a Doctrine console\ncommand into a small SQLite store — there are four of them, which is the right\nnumber, and a full user database would have been architecture for its own sake.\nTokens are issued once through a secrets link, and the whole service is\nrestricted to a static IP allowlist. Two independent controls, so a leaked token\nalone is not enough.\n\nBulk file delivery is deliberately not the API's job. Serving tens of terabytes\nthrough a metadata service would have been the wrong shape, so files are\nmirrored to an AWS S3 bucket on the partner's side and pulled from there.\n\n## The mirror\n\nThe second half of the project, and the part that runs unattended.\n\nA Python service using the AWS SDK pushes archive files into the partner's S3\nbucket, scheduled with cron to run at weekends when there is capacity for it.\n**Over 20 TB has been transferred.**\n\nTwo things keep it from becoming a one-off migration that quietly rots:\n\n- **New archives enrol themselves.** Rather than maintaining a list, the job\n  reads a database field marking an archive as designated for transfer, and\n  picks up anything new on its next run. Adding an archive to the mirror is a\n  data change, not a code change.\n- **A daily reconciliation job checks the mirror against the archive** and\n  reports any archive whose files are missing on the far side, alongside log\n  checks on the transfer itself.\n\nThat second job is the one that matters. A copy you never verify is not a\nmirror, it is an assumption — and at 20 TB, nobody is going to notice a gap by\nlooking.\n\n## Outcome\n\nLive and in use. The partner's VRE presents researchers with a desktop\nenvironment holding the files they selected, ready for scientific work.\n\nWeekly meetings with the partner team have run since June 2025. Beyond the\nimplementation, a lot of my contribution has been advising on how the front end\nshould present archaeological data types, and shaping endpoints so that\npresentation is straightforward on their side — decisions that are much cheaper\nto get right in the API than to work around in a client."
     },
     {
       "title": "Metrics Dashboard",
@@ -707,25 +715,7 @@
       ],
       "repo": null,
       "url": null,
-      "body": "## Problem\n\nThe organisation had no written disaster recovery plan. Backups existed and\nservices ran, but the question a DR plan actually answers — what do we do, in\nwhat order, and what can we get back — had not been written down.\n\nIts public services also sit on the open internet, as a national archive's have\nto, and were taking the traffic that implies.\n\n## Approach\n\nWrote the plan, which meant first establishing what was true rather than what\nwas assumed.\n\n**That investigation produced the important finding.** Working through what was\nactually recoverable showed that no stored data went back more than about three\nyears, and that anything older lived only on tape — slow to recover and awkward\nto work with under pressure. The gap between the assumed recovery position and\nthe real one was the single most valuable output of the exercise, and it is the\nreason DR plans are worth writing even when nothing is broken.\n\nAlongside the plan, tightened the Cloudflare rules protecting public services\nagainst hostile traffic, and took over TLS certificate renewal and configuration\nacross the estate so it is a maintained process rather than a recurring\nsurprise.\n\n## Outcome\n\nA written plan that reflects the real recovery position, not an optimistic one,\nand a documented account of where the gaps are — which is what makes them\nfixable rather than latent.\n\nThe retention and tape findings continue to inform how backups are structured.\nAn organisation that knows it can only reach back three years can decide whether\nthat is acceptable. One that assumes it can reach back further cannot."
-    },
-    {
-      "title": "Partner Data Transfer to S3",
-      "slug": "s3-partner-transfer",
-      "year": 2026,
-      "role": "TODO — what you owned",
-      "status": "live",
-      "featured": false,
-      "order": 9,
-      "summary": "A Python service that moves partner datasets into AWS S3 on a schedule, deployed on our own infrastructure.",
-      "stack": [
-        "Python",
-        "AWS S3",
-        "Linux"
-      ],
-      "repo": null,
-      "url": null,
-      "body": "## Problem\n\nTODO — what was broken, slow, manual, or on fire before this existed.\n\n## Approach\n\nTODO — what you built and why that shape. See the questions in the chat for\nwhat would make this page land.\n\n## Outcome\n\nTODO — what changed. A number if you have one."
+      "body": "## Problem\n\nThe organisation had no written disaster recovery plan. Backups existed and\nservices ran, but the question a DR plan actually answers — what do we do, in\nwhat order, and what can we get back — had not been written down.\n\nIts public services also sit on the open internet, as a national archive's have\nto, and were taking the traffic that implies.\n\n## Approach\n\nWrote the plan, which meant first establishing what was true rather than what\nwas assumed.\n\n**That investigation produced the important finding.** Working through what was\nactually recoverable showed that no stored data went back more than about three\nyears, and that anything older lived only on tape — slow to recover and awkward\nto work with under pressure. The gap between the assumed recovery position and\nthe real one was the single most valuable output of the exercise, and it is the\nreason DR plans are worth writing even when nothing is broken.\n\nThe plan documents the tiers that protect production data, run jointly with the\nUniversity of York's IT Services and off-site partners: daily snapshots of the\nmain production server retained for a month, tape backups retained for three\nmonths, an off-site NFS copy held in another country, and a further copy on the\nuniversity campus.\n\nAlongside the plan, tightened the Cloudflare rules protecting public services\nagainst hostile traffic, and took over TLS certificate renewal and configuration\nacross the estate so it is a maintained process rather than a recurring\nsurprise.\n\n## Outcome\n\nA written plan that reflects the real recovery position, not an optimistic one,\nand a documented account of where the gaps are — which is what makes them\nfixable rather than latent.\n\nThe retention and tape findings continue to inform how backups are structured.\nAn organisation that knows it can only reach back three years can decide whether\nthat is acceptable. One that assumes it can reach back further cannot."
     },
     {
       "title": "This Site",
