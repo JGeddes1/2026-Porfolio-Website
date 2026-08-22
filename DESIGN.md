@@ -172,9 +172,9 @@ The single biggest risk: a recruiter opens the site, sees a black box, and leave
 2. **`tour` command** — guided auto-play. Types commands itself at readable speed with a caption strip explaining each step; visitor presses Enter to advance, `q` to quit. Covers: about → career → skills → projects → contact. ~60 seconds.
 3. **Clickable everything.** Every path, filename, and command in output is a link that runs the command. Terminal purists ignore it; everyone else survives. Hover shows underline + pointer.
 4. **`startx` prompt escape hatch** advertised in MOTD, in the hint bar, and in a top-right button from second one.
-5. **First-visit overlay** (once, dismissible, `localStorage`): three-line card — "This is an interactive terminal. Type or click. Prefer a normal site? [Switch to GUI]".
-6. **Mobile defaults to GUI.** Typing on a phone keyboard into a fake shell is hostile. Terminal available on mobile via button, with a tap-command palette instead of raw typing.
-7. **Idle nudge:** 20s at prompt with zero input → hint bar pulses and appends `stuck? type 'tour'`.
+5. **First-visit overlay** — **shipped**. Once ever, not once per session (`localStorage`). Names what the site is, points at the `grep`-able career log, and offers three exits: guided tour, normal site, or explore. Escape dismisses; focus lands on the first button.
+6. **Mobile defaults to GUI.** Typing on a phone keyboard into a fake shell is hostile. Terminal available on mobile via button, with a tap-command palette instead of raw typing — **shipped**: on coarse pointers, ten common commands render as labelled buttons below the prompt. The input stays available for anyone who wants it.
+7. **Idle nudge** — **shipped**. 20s with zero input pulses the hint bar and appends `stuck? type 'tour'`. Fires only while the visitor has run *nothing at all*; someone already using the shell is not nagged. Distinct from the 90s matrix screensaver.
 
 ---
 
@@ -289,7 +289,7 @@ public/media/           # project images (user-supplied)
 ```
 
 **Budget:** LCP < 1.5s, JS < 150KB gzipped, Lighthouse >= 95 on GUI routes.
-Measured at P5: **JS 109.9 KB gzip, CSS 6.0 KB gzip.** Shell 5.3 KB; boot/matrix/CRT 2.5 KB; the rest is content, which now dominates.
+Measured at P6: **JS 111.0 KB gzip, CSS 6.0 KB gzip.** Shell 5.3 KB; boot/matrix/CRT 2.5 KB; the rest is content, which now dominates.
 **Watch item:** `content.json` ships in full on first load. Past ~130 KB, split project bodies out so they load per route.
 Font note: import `@fontsource/jetbrains-mono/latin-*.css`, never the unprefixed files — those pull Cyrillic/Greek/Vietnamese subsets and cost 20 KB gzip of dead `@font-face`.
 
@@ -330,7 +330,7 @@ Net: the site ships with **zero generated media**. Everything is code or real wo
 - **P3 — content:** real bio, career logs, skills, 3-5 projects written up.
 - **P4 — boot + polish:** DONE 2026-08-20. boot sequence, matrix rain, typewriter, CRT layer, clickable output.
 - **P5 — GUI mode:** DONE 2026-08-22. static routes, cards, timeline, `startx` transition, mobile default.
-- **P6 — onboarding:** hint bar, `tour`, first-visit overlay, idle nudge.
+- **P6 — onboarding:** DONE 2026-08-22. hint bar, `tour`, first-visit overlay, idle nudge.
 - **P7 — Tier 2/3 commands, easter eggs, `grep` demo.**
 - **P8 — perf, a11y audit, SEO meta, analytics, domain, ship.**
 

@@ -35,3 +35,16 @@ export function hasBooted(): boolean {
 export function markBooted() {
   if (typeof window !== 'undefined') window.sessionStorage.setItem('portfolio.booted', '1')
 }
+
+/** The welcome card is shown once ever, not once per session. */
+export function hasBeenWelcomed(): boolean {
+  return typeof window !== 'undefined' && window.localStorage.getItem('portfolio.welcomed') === '1'
+}
+
+export function markWelcomed() {
+  if (typeof window !== 'undefined') window.localStorage.setItem('portfolio.welcomed', '1')
+}
+
+export function isTouch(): boolean {
+  return typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches
+}

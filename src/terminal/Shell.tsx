@@ -7,6 +7,9 @@ import { parse } from './parser'
 import { line, seg, text, toText, type CommandContext, type Line } from './output'
 import { tourOutro, tourSteps } from './tour'
 import MatrixRain from './MatrixRain'
+import Welcome from './Welcome'
+import CommandPalette from './CommandPalette'
+import { hasBeenWelcomed, isTouch, markWelcomed } from '../lib/mode'
 import content from '../content/content.json'
 
 interface Props {
@@ -16,6 +19,7 @@ interface Props {
 
 const HINTS = ['ls', 'cat ~/about.txt', 'grep incident /var/log/career/*', 'tour', 'startx']
 const IDLE_MS = 90_000
+const NUDGE_MS = 20_000
 const CRT_KEY = 'portfolio.crt'
 
 export default function Shell({ fs, onExitToGui }: Props) {
@@ -30,6 +34,9 @@ export default function Shell({ fs, onExitToGui }: Props) {
   const [tourStep, setTourStep] = useState<number | null>(null)
   const [crt, setCrt] = useState(true)
   const [overlay, setOverlay] = useState<'none' | 'matrix' | 'idle'>('none')
+  const [welcome, setWelcome] = useState(false)
+  const [nudge, setNudge] = useState(false)
+  const [touch, setTouch] = useState(false)
 
   const inputRef = useRef<HTMLInputElement>(null)
   const endRef = useRef<HTMLDivElement>(null)
@@ -48,7 +55,17 @@ export default function Shell({ fs, onExitToGui }: Props) {
   useEffect(() => {
     const stored = window.localStorage.getItem(CRT_KEY)
     if (stored !== null) setCrt(stored === '1')
+    setTouch(isTouch())
+    if (!hasBeenWelcomed()) setWelcome(true)
   }, [])
+
+  // Idle nudge — DESIGN.md §6.7. Only while the visitor has run nothing at
+  // all; someone already using the shell does not need prompting.
+  useEffect(() => {
+    if (welcome || history.length > 0) { setNudge(false); return }
+    const timer = window.setTimeout(() => setNudge(true), NUDGE_MS)
+    return () => window.clearTimeout(timer)
+  }, [welcome, history.length, input])
 
   useEffect(() => { endRef.current?.scrollIntoView({ block: 'end' }) }, [lines, pending, revealed])
 
@@ -325,7 +342,7 @@ export default function Shell({ fs, onExitToGui }: Props) {
 
         <div ref={endRef} />
 
-        <p className="mt-8 text-xs text-fg-dim">
+        <p className={`mt-8 text-xs text-fg-dim ${nudge ? 'animate-[pulseHint_1.6s_ease-in-out_infinite]' : ''}`}>
           try:{' '}
           {HINTS.map((hint, i) => (
             <span key={hint}>
@@ -335,8 +352,24 @@ export default function Shell({ fs, onExitToGui }: Props) {
               {i < HINTS.length - 1 && <span className="text-fg-faint"> · </span>}
             </span>
           ))}
+          {nudge && (
+            <span className="ml-2 text-accent">
+              — stuck? type{' '}
+              <button data-run className="underline" onClick={() => execute('tour')}>tour</button>
+            </span>
+          )}
         </p>
+
+        {touch && <CommandPalette onRun={execute} />}
       </div>
+
+      {welcome && (
+        <Welcome
+          onTour={() => { markWelcomed(); setWelcome(false); execute('tour') }}
+          onGui={() => { markWelcomed(); setWelcome(false); onExitToGui() }}
+          onDismiss={() => { markWelcomed(); setWelcome(false); inputRef.current?.focus() }}
+        />
+      )}
 
       {crt && <div className="crt-overlay" />}
 
