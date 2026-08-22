@@ -58,10 +58,28 @@
             "msg": "role=\"System Officer\" org=\"Archaeology Data Service\""
           },
           {
+            "ts": "2025-05-27T13:40:00",
+            "level": "WARN",
+            "event": "incident",
+            "msg": "every stakeholder metrics request answered by writing SQL by hand, worst at financial year end"
+          },
+          {
             "ts": "2025-06-11T10:15:00",
             "level": "WARN",
             "event": "incident",
             "msg": "database backups for every Oracle, PostgreSQL and MySQL instance were being run by hand"
+          },
+          {
+            "ts": "2025-06-23T10:00:00",
+            "level": "INFO",
+            "event": "shipped",
+            "msg": "API Platform service exposing collection, object and representation metadata to STFC Hartree, bearer authenticated and IP restricted"
+          },
+          {
+            "ts": "2025-06-30T11:30:00",
+            "level": "INFO",
+            "event": "liaised",
+            "msg": "technical contact for the partner API and for questions about ADS data; weekly meetings with the partner team"
           },
           {
             "ts": "2025-07-03T16:20:00",
@@ -74,6 +92,12 @@
             "level": "INFO",
             "event": "hardened",
             "msg": "TLS certificate renewal and configuration taken over across public-facing services"
+          },
+          {
+            "ts": "2025-08-19T16:10:00",
+            "level": "OK",
+            "event": "shipped",
+            "msg": "metrics dashboard on Node, Express and React — joins, date-range rollups and Matomo stats behind self-service endpoints"
           },
           {
             "ts": "2025-09-16T08:05:00",
@@ -477,238 +501,221 @@
       "level": 35,
       "lastUsed": "2026-07-21",
       "blurb": "Enough to build and ship Tabby plugins; still the language I reach for least confidently"
+    },
+    {
+      "name": "react",
+      "category": "lang",
+      "level": 50,
+      "lastUsed": "2026-08-20",
+      "blurb": "Front end for the metrics dashboard, and this site"
+    },
+    {
+      "name": "nodejs",
+      "category": "platform",
+      "level": 50,
+      "lastUsed": "2026-08-20",
+      "blurb": "Express APIs behind internal tooling"
+    },
+    {
+      "name": "sqlite",
+      "category": "data",
+      "level": 45,
+      "lastUsed": "2026-08-18",
+      "blurb": "Small, correct stores — user provisioning for the partner API"
     }
   ],
   "projects": [
     {
-      "title": "TODO Project 01",
-      "slug": "project-01",
+      "title": "Partner Data API",
+      "slug": "partner-data-api",
       "year": 2025,
-      "role": "TODO — what you owned",
-      "status": "shipped",
+      "role": "Co-developer and technical contact",
+      "status": "live",
       "featured": true,
       "order": 1,
-      "summary": "TODO — one sentence. The problem, not the tech.",
+      "summary": "A bearer-authenticated API that lets an external research partner search a national archaeology archive and pull collections into their own virtual research environment.",
       "stack": [
-        "TODO",
-        "TODO"
+        "PHP",
+        "Symfony",
+        "API Platform",
+        "Docker",
+        "SQLite",
+        "AWS S3"
       ],
       "repo": null,
       "url": null,
-      "images": [
-        {
-          "src": "/media/projects/project-01/01.png",
-          "alt": "TODO describe the screenshot"
-        }
-      ],
-      "body": "## Problem\n\nTODO — what was broken, slow, manual, or on fire.\n\n## Approach\n\nTODO — what you built and why that shape.\n\n## Outcome\n\nTODO — a number if you have one. Hours saved, uptime, hosts covered, tickets deflected."
+      "body": "## Problem\n\nThe STFC Hartree Centre needed programmatic access to Archaeology Data Service\nholdings for a virtual research environment they were building. Researchers\nusing that VRE need to find a collection, see what is in it, and load the actual\nfiles into a working environment where they can be manipulated — none of which\nis possible against a website designed for human browsing.\n\nThe data also had to stay under our control. Handing over a database dump would\nhave been simpler and completely wrong: no access control, no revocation, no\nrecord of what left.\n\n## Approach\n\nBuilt with one other senior developer, who did the larger share of the work. I\nown it as the technical contact for the API and for questions about ADS data.\n\nThe service is API Platform on Symfony, containerised with Docker in both\ndevelopment and production. Around ten endpoints model the archive the way it\nactually works — three resources rather than one flat export:\n\n- **Collections** — searchable, so the partner can find material by subject\n- **Objects** — paginated within a collection, since collections get large\n- **Representations** — the file versions of an object, both the original\n  preservation copy and the dissemination copy\n\nAlmost everything is a `GET`. A single `PUT` endpoint exists so the partner can\nrequest several specific objects in one call rather than issuing a request per\nitem. Nothing writes back into the archive.\n\nAccess is bearer token. Users are provisioned through a Doctrine console\ncommand into a small SQLite store — there are four of them, which is the right\nnumber, and a full user database would have been architecture for its own sake.\nTokens are issued once through a secrets link, and the whole service is\nrestricted to a static IP allowlist. Two independent controls, so a leaked token\nalone is not enough.\n\nBulk file delivery is deliberately not the API's job. Files are mirrored to an\nAWS S3 bucket on the partner's side and pulled from there, which keeps large\ntransfers off the metadata service.\n\n## Outcome\n\nLive and in use. The partner's VRE presents researchers with a desktop\nenvironment holding the files they selected, ready for scientific work.\n\nWeekly meetings with the partner team have run since June 2025. Beyond the\nimplementation, a lot of my contribution has been advising on how the front end\nshould present archaeological data types, and shaping endpoints so that\npresentation is straightforward on their side — decisions that are much cheaper\nto get right in the API than to work around in a client."
     },
     {
-      "title": "TODO Project 02",
-      "slug": "project-02",
+      "title": "Metrics Dashboard",
+      "slug": "metrics-dashboard",
       "year": 2025,
-      "role": "TODO — what you owned",
-      "status": "shipped",
+      "role": "Sole developer",
+      "status": "live",
       "featured": true,
       "order": 2,
-      "summary": "TODO — one sentence. The problem, not the tech.",
+      "summary": "An internal dashboard that turns the archive's reporting questions into one click, replacing SQL written by hand every time a stakeholder asked.",
       "stack": [
-        "TODO",
-        "TODO"
+        "Node.js",
+        "Express",
+        "React",
+        "Vite",
+        "Tailwind",
+        "SQL",
+        "Matomo"
       ],
       "repo": null,
       "url": null,
-      "images": [
-        {
-          "src": "/media/projects/project-02/01.png",
-          "alt": "TODO describe the screenshot"
-        }
-      ],
-      "body": "## Problem\n\nTODO — what was broken, slow, manual, or on fire.\n\n## Approach\n\nTODO — what you built and why that shape.\n\n## Outcome\n\nTODO — a number if you have one. Hours saved, uptime, hosts covered, tickets deflected."
+      "body": "## Problem\n\nStakeholders regularly want numbers out of the archive: how many archives were\ncompleted, how much data has been deposited in total, activity over a given\nperiod. Every one of those questions was answered by someone writing SQL by\nhand, running it, and formatting the result.\n\nThat is slow, it is repeated work, and it puts a technical gate in front of\nroutine questions. It also spikes badly at the end of the financial year, when\nreporting demand is highest and time is shortest.\n\n## Approach\n\nA small internal API with a React front end. Express serves endpoints that each\nown one reporting question; the React application renders the results.\n\nThe interesting part is behind the endpoints, not in front of them. The queries\njoin across tables and roll up over date ranges, and the dashboard also pulls\nfrom the Matomo API so web analytics sit alongside archive figures rather than\nin a separate tool. The complexity lives in the query layer so the interface\nstays a set of plain questions with plain answers.\n\nBuilt with Node, Express, React, Vite and Tailwind.\n\n## Outcome\n\nIn daily use, and heavily used at financial year end. Reporting questions that\nrequired someone to write and run a query are now self-service, which removes a\nrecurring interruption from technical staff and gets stakeholders answers\nwithout a queue.\n\nIt currently runs inside the network only, because it is not yet hardened for\nexternal exposure. Authentication is the work in progress — OAuth2 with\nShibboleth, so it can use existing institutional identity rather than growing a\nuser store of its own."
     },
     {
-      "title": "TODO Project 03",
-      "slug": "project-03",
+      "title": "Remote Desktop Server",
+      "slug": "remote-desktop",
       "year": 2025,
-      "role": "TODO — what you owned",
-      "status": "shipped",
+      "role": "Proposed, specified and now sole owner",
+      "status": "live",
       "featured": true,
       "order": 3,
-      "summary": "TODO — one sentence. The problem, not the tech.",
+      "summary": "Remote staff were dragging archive transfers back down the VPN across several network hops; moving the work inside the network removed the round trip entirely.",
       "stack": [
-        "TODO",
-        "TODO"
+        "Windows Server",
+        "NFS",
+        "VPN",
+        "Networking"
       ],
       "repo": null,
       "url": null,
-      "images": [
-        {
-          "src": "/media/projects/project-03/01.png",
-          "alt": "TODO describe the screenshot"
-        }
-      ],
-      "body": "## Problem\n\nTODO — what was broken, slow, manual, or on fire.\n\n## Approach\n\nTODO — what you built and why that shape.\n\n## Outcome\n\nTODO — a number if you have one. Hours saved, uptime, hosts covered, tickets deflected."
+      "body": "## Problem\n\nArchive work means moving large files — converting them, and copying between the\norganisation's NFS filestores. Staff working from home were doing this over the\nVPN, so every transfer left the network, came back in, and crossed several\nswitches and routers on the way. File conversions and downloads that are routine\nin the office were taking long enough to interfere with the working day.\n\nThe instinct in this situation is to ask for more bandwidth. That would not have\nhelped: the problem was the path, not the pipe.\n\n## Approach\n\nRather than move the data to the people, move the people to the data. I proposed\na Windows Server remote desktop sitting inside the network, so a user at home\nworks as though they are on site and transfers happen local to the filestore,\nwith scratch space on the same physical host.\n\nSpecified and rolled out with university ITS, who built it with me. I have since\ntaken sole ownership — accounts, software updates and capacity planning.\n\nSizing was done from evidence rather than guesswork: watching real user\nworkloads in Task Manager to see what CPU and GPU the work actually needed, then\nphasing people onto the server in stages to confirm it held under growing load.\nIt did, at every stage.\n\nAround fifteen staff use it.\n\n## Outcome\n\nTransfers that previously crossed the VPN now stay inside the network.\n\nThe interesting failure came after rollout. Under concurrent use the server\nslowed badly, and the obvious suspect — CPU — was not the cause. The scratch\ndrive was saturating on disk I/O; several users writing large files to one\nvolume had made the disk the ceiling. Adding a second physical drive and\nsplitting users across the two removed the contention.\n\nThat distinction is the part worth keeping: the symptom looked like an\nunderpowered machine, and the cause was one busy spindle."
     },
     {
-      "title": "TODO Project 04",
-      "slug": "project-04",
-      "year": 2025,
-      "role": "TODO — what you owned",
-      "status": "shipped",
+      "title": "Tabby SFTP Plugin",
+      "slug": "tabby-sftp-plugin",
+      "year": 2026,
+      "role": "Sole developer",
+      "status": "internal",
       "featured": false,
       "order": 4,
-      "summary": "TODO — one sentence. The problem, not the tech.",
+      "summary": "A colleague could not use the standard SFTP clients because none of them offer a dark mode; rather than tell them to cope, I built one that does.",
       "stack": [
-        "TODO",
-        "TODO"
+        "TypeScript",
+        "Tabby",
+        "SFTP"
       ],
       "repo": null,
       "url": null,
-      "images": [
-        {
-          "src": "/media/projects/project-04/01.png",
-          "alt": "TODO describe the screenshot"
-        }
-      ],
-      "body": "## Problem\n\nTODO — what was broken, slow, manual, or on fire.\n\n## Approach\n\nTODO — what you built and why that shape.\n\n## Outcome\n\nTODO — a number if you have one. Hours saved, uptime, hosts covered, tickets deflected."
+      "body": "## Problem\n\nA colleague needed a dark interface to work comfortably — an accessibility\nrequirement, not a preference. The usual SFTP clients do not accommodate it:\nneither FileZilla nor WinSCP ships a dark mode.\n\nThey also each have half of what the work needed. FileZilla has the two-pane\nlayout people are used to. WinSCP has copy and paste. Neither handles the case\nthat comes up constantly: opening a remote file, editing it, and saving it back\nwithout a manual re-upload.\n\n## Approach\n\nTabby is a terminal application with a plugin system, and it is themeable — so\nthe accessibility requirement was solved by the host application, leaving me to\nbuild the client itself.\n\nThe plugin is a full SFTP browser written in TypeScript, built to what the user\nactually asked for:\n\n- The two-pane FileZilla-style layout they already knew\n- Copy and paste, taken from WinSCP's behaviour rather than reinvented\n- **Open in editor with save-through** — edit a remote file locally, save, and\n  the change goes back to the server with no re-upload step\n\n## Outcome\n\nIn internal use. It may be released publicly later.\n\nThe requirement that drove it is worth restating, because it is easy to file as\na cosmetic request: someone could not do their job with the available tools, and\nthe fix was a few days of work rather than a workaround they would have carried\nindefinitely."
     },
     {
-      "title": "TODO Project 05",
-      "slug": "project-05",
+      "title": "Database Backup Automation",
+      "slug": "database-backup-automation",
       "year": 2025,
       "role": "TODO — what you owned",
-      "status": "shipped",
+      "status": "live",
       "featured": false,
       "order": 5,
-      "summary": "TODO — one sentence. The problem, not the tech.",
+      "summary": "Every Oracle, PostgreSQL and MySQL backup at the archive was run by hand; now none of them are.",
       "stack": [
-        "TODO",
-        "TODO"
+        "Bash",
+        "Python",
+        "Oracle",
+        "PostgreSQL",
+        "MySQL",
+        "cron"
       ],
       "repo": null,
       "url": null,
-      "images": [
-        {
-          "src": "/media/projects/project-05/01.png",
-          "alt": "TODO describe the screenshot"
-        }
-      ],
-      "body": "## Problem\n\nTODO — what was broken, slow, manual, or on fire.\n\n## Approach\n\nTODO — what you built and why that shape.\n\n## Outcome\n\nTODO — a number if you have one. Hours saved, uptime, hosts covered, tickets deflected."
+      "body": "## Problem\n\nTODO — what was broken, slow, manual, or on fire before this existed.\n\n## Approach\n\nTODO — what you built and why that shape. See the questions in the chat for\nwhat would make this page land.\n\n## Outcome\n\nTODO — what changed. A number if you have one."
     },
     {
-      "title": "TODO Project 06",
-      "slug": "project-06",
-      "year": 2025,
-      "role": "TODO — what you owned",
-      "status": "shipped",
+      "title": "Tabby Server Health Plugin",
+      "slug": "tabby-server-health",
+      "year": 2026,
+      "role": "Personal project",
+      "status": "internal",
       "featured": false,
       "order": 6,
-      "summary": "TODO — one sentence. The problem, not the tech.",
+      "summary": "A terminal panel showing CPU, memory load and uptime, so checking a server's state does not mean interrupting whatever is already on screen.",
       "stack": [
-        "TODO",
-        "TODO"
+        "TypeScript",
+        "Tabby",
+        "Linux"
       ],
       "repo": null,
       "url": null,
-      "images": [
-        {
-          "src": "/media/projects/project-06/01.png",
-          "alt": "TODO describe the screenshot"
-        }
-      ],
-      "body": "## Problem\n\nTODO — what was broken, slow, manual, or on fire.\n\n## Approach\n\nTODO — what you built and why that shape.\n\n## Outcome\n\nTODO — a number if you have one. Hours saved, uptime, hosts covered, tickets deflected."
+      "body": "## Problem\n\nChecking whether a server is healthy usually means running `top`, reading it,\nand quitting out — which takes over the terminal you were already working in.\nDoing that repeatedly while watching a machine under load is a small, constant\ninterruption.\n\n## Approach\n\nA Tabby plugin that polls `top` every few seconds and surfaces the parts worth\nglancing at: CPU, memory load and uptime.\n\nDeliberately a reader rather than an agent. It shells out to a tool that is\nalready on every machine, so there is nothing to install on the servers being\nwatched and nothing new to keep patched.\n\nWritten in TypeScript, for my own use.\n\n## Outcome\n\nPersonal tooling, used day to day. The pairing with the SFTP plugin is not an\naccident — once you have written one Tabby plugin, the terminal becomes a\nreasonable place to put small tools that would otherwise be another window."
     },
     {
-      "title": "TODO Project 07",
-      "slug": "project-07",
-      "year": 2025,
+      "title": "Archiving Toolkit",
+      "slug": "python-archiving-tools",
+      "year": 2024,
       "role": "TODO — what you owned",
-      "status": "shipped",
+      "status": "live",
       "featured": false,
       "order": 7,
-      "summary": "TODO — one sentence. The problem, not the tech.",
+      "summary": "A set of Python executables that collapsed the repeated manual steps of archiving a digital deposit into a single run.",
       "stack": [
-        "TODO",
-        "TODO"
+        "Python",
+        "Windows"
       ],
       "repo": null,
       "url": null,
-      "images": [
-        {
-          "src": "/media/projects/project-07/01.png",
-          "alt": "TODO describe the screenshot"
-        }
-      ],
-      "body": "## Problem\n\nTODO — what was broken, slow, manual, or on fire.\n\n## Approach\n\nTODO — what you built and why that shape.\n\n## Outcome\n\nTODO — a number if you have one. Hours saved, uptime, hosts covered, tickets deflected."
+      "body": "## Problem\n\nTODO — what was broken, slow, manual, or on fire before this existed.\n\n## Approach\n\nTODO — what you built and why that shape. See the questions in the chat for\nwhat would make this page land.\n\n## Outcome\n\nTODO — what changed. A number if you have one."
     },
     {
-      "title": "TODO Project 08",
-      "slug": "project-08",
+      "title": "Disaster Recovery and Edge Hardening",
+      "slug": "disaster-recovery",
       "year": 2025,
       "role": "TODO — what you owned",
-      "status": "shipped",
+      "status": "live",
       "featured": false,
       "order": 8,
-      "summary": "TODO — one sentence. The problem, not the tech.",
+      "summary": "Wrote the archive's disaster recovery plan and tightened the Cloudflare rules protecting its public services.",
       "stack": [
-        "TODO",
-        "TODO"
+        "Cloudflare",
+        "Linux",
+        "TLS"
       ],
       "repo": null,
       "url": null,
-      "images": [
-        {
-          "src": "/media/projects/project-08/01.png",
-          "alt": "TODO describe the screenshot"
-        }
-      ],
-      "body": "## Problem\n\nTODO — what was broken, slow, manual, or on fire.\n\n## Approach\n\nTODO — what you built and why that shape.\n\n## Outcome\n\nTODO — a number if you have one. Hours saved, uptime, hosts covered, tickets deflected."
+      "body": "## Problem\n\nTODO — what was broken, slow, manual, or on fire before this existed.\n\n## Approach\n\nTODO — what you built and why that shape. See the questions in the chat for\nwhat would make this page land.\n\n## Outcome\n\nTODO — what changed. A number if you have one."
     },
     {
-      "title": "TODO Project 09",
-      "slug": "project-09",
-      "year": 2025,
+      "title": "Partner Data Transfer to S3",
+      "slug": "s3-partner-transfer",
+      "year": 2026,
       "role": "TODO — what you owned",
-      "status": "shipped",
+      "status": "live",
       "featured": false,
       "order": 9,
-      "summary": "TODO — one sentence. The problem, not the tech.",
+      "summary": "A Python service that moves partner datasets into AWS S3 on a schedule, deployed on our own infrastructure.",
       "stack": [
-        "TODO",
-        "TODO"
+        "Python",
+        "AWS S3",
+        "Linux"
       ],
       "repo": null,
       "url": null,
-      "images": [
-        {
-          "src": "/media/projects/project-09/01.png",
-          "alt": "TODO describe the screenshot"
-        }
-      ],
-      "body": "## Problem\n\nTODO — what was broken, slow, manual, or on fire.\n\n## Approach\n\nTODO — what you built and why that shape.\n\n## Outcome\n\nTODO — a number if you have one. Hours saved, uptime, hosts covered, tickets deflected."
+      "body": "## Problem\n\nTODO — what was broken, slow, manual, or on fire before this existed.\n\n## Approach\n\nTODO — what you built and why that shape. See the questions in the chat for\nwhat would make this page land.\n\n## Outcome\n\nTODO — what changed. A number if you have one."
     },
     {
-      "title": "TODO Project 10",
-      "slug": "project-10",
-      "year": 2025,
-      "role": "TODO — what you owned",
-      "status": "shipped",
+      "title": "This Site",
+      "slug": "portfolio-site",
+      "year": 2026,
+      "role": "Sole developer",
+      "status": "live",
       "featured": false,
       "order": 10,
-      "summary": "TODO — one sentence. The problem, not the tech.",
+      "summary": "A portfolio you browse as a Linux filesystem — employment history lives in /var/log/career and is searchable with grep.",
       "stack": [
-        "TODO",
-        "TODO"
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind",
+        "Node.js"
       ],
-      "repo": null,
+      "repo": "https://github.com/JGeddes1",
       "url": null,
-      "images": [
-        {
-          "src": "/media/projects/project-10/01.png",
-          "alt": "TODO describe the screenshot"
-        }
-      ],
-      "body": "## Problem\n\nTODO — what was broken, slow, manual, or on fire.\n\n## Approach\n\nTODO — what you built and why that shape.\n\n## Outcome\n\nTODO — a number if you have one. Hours saved, uptime, hosts covered, tickets deflected."
+      "body": "## Problem\n\nEvery systems portfolio makes the same claim in the same bullet list, and none\nof them demonstrate anything. For a systems role, the site is a chance to show\nthe work rather than describe it.\n\n## Approach\n\nThe site presents itself as an SSH session into a VPS. Career history is written\nas log files under `/var/log/career`, skills are executables in\n`/usr/local/bin` where file size encodes proficiency and mtime is when it was\nlast used, and projects live in `/srv/projects`.\n\nThe shell is hand-rolled rather than `xterm.js`, which targets real terminals\nand would have blocked the requirement that mattered most: every path the shell\nprints is clickable, so a visitor who will not type can still reach everything.\nIt has a real tokenizer with quoting and pipelines, tab completion,\ncommand history and a filesystem walker, so `grep -i automated\n/var/log/career/*` genuinely searches every job at once.\n\nThe hard constraint was that the metaphor must never cost a visitor the\ninformation. There are two modes reading one content source: the terminal, and\na conventional site reached with `startx`. Mobile, reduced-motion and anything\nwithout JavaScript get the conventional site by default. Every route is\nprerendered to static HTML, so crawlers and CV scrapers see full text rather\nthan an empty shell.\n\nContent is authored once in `/content` and compiled into both a virtual\nfilesystem for the terminal and structured data for the GUI. A validator fails\nthe build on placeholder text, invalid dates and broken image references.\n\nReact, TypeScript, Vite and Tailwind, built to static files.\n\n## Outcome\n\nAround 85 KB of JavaScript gzipped, with the entire shell costing five of them.\nBoot sequence runs in 2.2 seconds and is skippable from the first frame."
     }
   ]
 }

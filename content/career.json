@@ -32,10 +32,28 @@
           "msg": "role=\"System Officer\" org=\"Archaeology Data Service\""
         },
         {
+          "ts": "2025-05-27T13:40:00",
+          "level": "WARN",
+          "event": "incident",
+          "msg": "every stakeholder metrics request answered by writing SQL by hand, worst at financial year end"
+        },
+        {
           "ts": "2025-06-11T10:15:00",
           "level": "WARN",
           "event": "incident",
           "msg": "database backups for every Oracle, PostgreSQL and MySQL instance were being run by hand"
+        },
+        {
+          "ts": "2025-06-23T10:00:00",
+          "level": "INFO",
+          "event": "shipped",
+          "msg": "API Platform service exposing collection, object and representation metadata to STFC Hartree, bearer authenticated and IP restricted"
+        },
+        {
+          "ts": "2025-06-30T11:30:00",
+          "level": "INFO",
+          "event": "liaised",
+          "msg": "technical contact for the partner API and for questions about ADS data; weekly meetings with the partner team"
         },
         {
           "ts": "2025-07-03T16:20:00",
@@ -48,6 +66,12 @@
           "level": "INFO",
           "event": "hardened",
           "msg": "TLS certificate renewal and configuration taken over across public-facing services"
+        },
+        {
+          "ts": "2025-08-19T16:10:00",
+          "level": "OK",
+          "event": "shipped",
+          "msg": "metrics dashboard on Node, Express and React — joins, date-range rollups and Matomo stats behind self-service endpoints"
         },
         {
           "ts": "2025-09-16T08:05:00",

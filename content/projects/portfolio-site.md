@@ -1,0 +1,51 @@
+---
+title: This Site
+slug: portfolio-site
+year: 2026
+role: Sole developer
+status: live
+featured: false
+order: 10
+summary: A portfolio you browse as a Linux filesystem — employment history lives in /var/log/career and is searchable with grep.
+stack: [React, TypeScript, Vite, Tailwind, Node.js]
+repo: https://github.com/JGeddes1
+url:
+---
+
+## Problem
+
+Every systems portfolio makes the same claim in the same bullet list, and none
+of them demonstrate anything. For a systems role, the site is a chance to show
+the work rather than describe it.
+
+## Approach
+
+The site presents itself as an SSH session into a VPS. Career history is written
+as log files under `/var/log/career`, skills are executables in
+`/usr/local/bin` where file size encodes proficiency and mtime is when it was
+last used, and projects live in `/srv/projects`.
+
+The shell is hand-rolled rather than `xterm.js`, which targets real terminals
+and would have blocked the requirement that mattered most: every path the shell
+prints is clickable, so a visitor who will not type can still reach everything.
+It has a real tokenizer with quoting and pipelines, tab completion,
+command history and a filesystem walker, so `grep -i automated
+/var/log/career/*` genuinely searches every job at once.
+
+The hard constraint was that the metaphor must never cost a visitor the
+information. There are two modes reading one content source: the terminal, and
+a conventional site reached with `startx`. Mobile, reduced-motion and anything
+without JavaScript get the conventional site by default. Every route is
+prerendered to static HTML, so crawlers and CV scrapers see full text rather
+than an empty shell.
+
+Content is authored once in `/content` and compiled into both a virtual
+filesystem for the terminal and structured data for the GUI. A validator fails
+the build on placeholder text, invalid dates and broken image references.
+
+React, TypeScript, Vite and Tailwind, built to static files.
+
+## Outcome
+
+Around 85 KB of JavaScript gzipped, with the entire shell costing five of them.
+Boot sequence runs in 2.2 seconds and is skippable from the first frame.

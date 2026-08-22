@@ -147,6 +147,27 @@
       "level": 35,
       "lastUsed": "2026-07-21",
       "blurb": "Enough to build and ship Tabby plugins; still the language I reach for least confidently"
+    },
+    {
+      "name": "react",
+      "category": "lang",
+      "level": 50,
+      "lastUsed": "2026-08-20",
+      "blurb": "Front end for the metrics dashboard, and this site"
+    },
+    {
+      "name": "nodejs",
+      "category": "platform",
+      "level": 50,
+      "lastUsed": "2026-08-20",
+      "blurb": "Express APIs behind internal tooling"
+    },
+    {
+      "name": "sqlite",
+      "category": "data",
+      "level": 45,
+      "lastUsed": "2026-08-18",
+      "blurb": "Small, correct stores — user provisioning for the partner API"
     }
   ]
 }
