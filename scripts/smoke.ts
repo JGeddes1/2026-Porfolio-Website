@@ -87,8 +87,66 @@ check('help lists commands', 'help', o => o.includes('ls') && o.includes('grep')
 check('history records', 'history', o => o.includes('whoami'))
 check('crt toggles', 'crt off', o => o.includes('CRT'))
 check('matrix replays', 'matrix', o => o.includes('Neo'))
-check('unknown suggests', 'sl', o => o.includes('command not found'))
+check('unknown suggests', 'zzzq', o => o.includes('command not found'))
 check('typo suggests neighbour', 'clera', o => o.includes('clear'))
+
+// --- Tier 2: the sysadmin view -------------------------------------------
+check('ps lists projects as processes', 'ps aux', o => o.includes('PID') && o.includes('portfolio-site'))
+check('df shows skills as filesystems', 'df -h', o => o.includes('/dev/linux') && o.includes('Use%'))
+check('df use% matches skill level', 'df -h', o => /\/dev\/linux\s+100G\s+75G/.test(o))
+check('ps pids are unique', 'ps aux', o => {
+  const pids = o.split('\n').slice(1).map(l => l.trim().split(/\s+/)[0])
+  return new Set(pids).size === pids.length
+})
+check('df columns align', 'df -h', o => {
+  const rows = o.split('\n')
+  const mount = rows.map(l => l.indexOf('/usr/local/bin/')).filter(i => i > 0)
+  return mount.every(i => i === mount[0]) && rows[0]!.indexOf('Mounted on') === mount[0]
+})
+check('top has header and tasks', 'top', o => o.includes('load average') && o.includes('Tasks:'))
+check('uname -a names the kernel', 'uname -a', o => o.includes('Linux') && o.includes('x86_64'))
+check('uptime reports years', 'uptime', o => /up\s+\d+\.\d years/.test(o))
+check('find by name', 'find / -name README.md', o => o.includes('/srv/projects/') && o.includes('README.md'))
+check('find with glob', 'find /usr/local/bin -name "l*"', o => o.includes('linux') && !o.includes('python'))
+check('find missing path errors', 'find /nope', o => o.includes('No such file'))
+check('curl returns json', 'curl /api/resume.json', o => o.includes('HTTP/2 200') && o.includes('"role"'))
+check('curl rejects other hosts', 'curl example.com', o => o.includes('Could not resolve host'))
+check('wget offers the cv', 'wget resume.pdf', o => o.includes('200 OK'))
+
+// --- man ------------------------------------------------------------------
+check('man lists topics', 'man', o => o.includes('career') && o.includes('skills'))
+check('man on a topic', 'man career', o => o.includes('CAREER(7)') && o.includes('WARN'))
+check('man on a command', 'man grep', o => o.includes('GREP(1)') && o.includes('SYNOPSIS'))
+check('man on unknown fails', 'man nonsense', o => o.includes('No manual entry'))
+
+// --- Tier 3: easter eggs --------------------------------------------------
+check('sudo refuses', 'sudo rm -rf /', o => o.includes('not in the sudoers file'))
+check('rm -rf / refuses', 'rm -rf /', o => o.includes('preserve-root'))
+check('vim traps you', 'vim', o => o.includes('VIM'))
+check('escaping vim works', ':q!', o => o.includes('escaped'))
+check('sl draws a train', 'sl', o => o.includes('You meant ls'))
+check('fortune says something', 'fortune', o => o.length > 20)
+check('cowsay speaks', 'cowsay hello there', o => o.includes('hello there') && o.includes('^__^'))
+check('ssh denies', 'ssh localhost', o => o.includes('Permission denied'))
+check('ping replies', 'ping google.com', o => o.includes('0% packet loss'))
+
+// --- registry integrity ---------------------------------------------------
+{
+  const missingSummary = [...commands.values()].filter(c => !c.summary)
+  const pass = missingSummary.length === 0
+  if (!pass) failures++
+  console.log(`${pass ? 'PASS' : 'FAIL'}  every command has a summary`)
+}
+{
+  // man renders a page for every registered command without throwing.
+  let broke = ''
+  for (const name of commands.keys()) {
+    try { run(`man ${name}`) } catch (e) { broke = `${name}: ${e}` }
+  }
+  const pass = broke === ''
+  if (!pass) failures++
+  console.log(`${pass ? 'PASS' : 'FAIL'}  man renders for every command${pass ? '' : ' — ' + broke}`)
+}
 
 // Completion
 const comp = (input: string) => complete(input, cwd, fs)

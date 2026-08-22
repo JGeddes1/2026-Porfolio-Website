@@ -1,9 +1,13 @@
 import type { Command } from '../output'
 import { line, link, ok, seg } from '../output'
-import { cat, cd, ls, pwd, tree } from './filesystem'
+import { cat, cd, find, ls, pwd, tree } from './filesystem'
 import { clear, contact, exit, history, neofetch, startx, tour, whoami } from './info'
 import { echo, grep, wc } from './text'
 import { crt, matrix } from './effects'
+import { date, df, free, htop, ps, top, uname, uptime } from './system'
+import { curl, ping, ssh, wget } from './net'
+import { makeMan } from './man'
+import { cowsay, fortune, nano, quit, quitPlain, rm, sl, sudo, vim, writeQuit } from './fun'
 
 const help: Command = {
   name: 'help',
@@ -34,12 +38,24 @@ const help: Command = {
 }
 
 const list: Command[] = [
-  help, ls, cd, pwd, cat, tree, grep,
-  whoami, contact, neofetch, history, clear,
-  tour, startx, exit, crt, matrix, echo, wc,
+  // Tier 1 — the core set
+  help, ls, cd, pwd, cat, tree, grep, find,
+  // Tier 2 — the sysadmin view of the same data
+  whoami, contact, neofetch, ps, df, top, uname, uptime, curl, wget, history, clear,
+  // Navigation out
+  tour, startx, exit, crt, matrix,
+  // Hidden: aliases, plumbing and easter eggs
+  echo, wc, date, free, htop, ping, ssh,
+  sudo, rm, vim, quit, quitPlain, writeQuit, nano, sl, fortune, cowsay,
 ]
 
 export const commands = new Map(list.map(c => [c.name, c]))
+
+// `man` reads the registry, so it is built after the map exists and then
+// registered into it. Every command documents itself for free.
+const man = makeMan(commands)
+list.push(man)
+commands.set(man.name, man)
 export const commandNames = list.filter(c => !c.hidden).map(c => c.name)
 
 /** Levenshtein-lite: good enough to power "Did you mean …?" (DESIGN.md §5). */

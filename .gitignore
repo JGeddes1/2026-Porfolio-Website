@@ -7,3 +7,6 @@ src/content/fs.json
 
 # Internal working documents — never published, never committed
 private/
+
+# Generated from /content by scripts/build-fs.mjs
+public/api/

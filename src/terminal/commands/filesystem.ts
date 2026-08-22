@@ -1,6 +1,6 @@
 import type { Command } from '../output'
 import { fail, line, link, ok, seg } from '../output'
-import { displayPath, getNode, humanSize, listDir, normalise, resolvePath } from '../fs'
+import { displayPath, getNode, humanSize, listDir, normalise, resolvePath, walkPaths } from '../fs'
 import { parseFlags } from '../parser'
 import type { FsNode } from '../../types'
 
@@ -159,5 +159,42 @@ export const tree: Command = {
     out.push(line(''))
     out.push(line(seg(`${dirs} directories, ${files} files`, 'text-fg-dim')))
     return ok(out)
+  },
+}
+
+export const find: Command = {
+  name: 'find',
+  summary: 'search for files by name',
+  usage: 'find [path] [-name pattern]',
+  run(args, ctx) {
+    const nameIndex = args.indexOf('-name')
+    const pattern = nameIndex === -1 ? null : args[nameIndex + 1]
+    // Skip the value belonging to -name, but only when -name was actually given
+    // — otherwise nameIndex + 1 is 0 and the first positional path is dropped.
+    const patternIndex = nameIndex === -1 ? -1 : nameIndex + 1
+    const target = args.find((a, i) => !a.startsWith('-') && i !== patternIndex) ?? '.'
+
+    const path = resolvePath(ctx.cwd, target, ctx.fs.home)
+    const node = getNode(ctx.fs.root, path)
+    if (!node) return fail(`find: '${target}': No such file or directory`)
+
+    let matcher: RegExp | null = null
+    if (pattern) {
+      const escaped = pattern.replace(/[.+^${}()|[\]\\]/g, '\\$&')
+      matcher = new RegExp('^' + escaped.split('*').join('.*') + '$')
+    }
+
+    const base = path === '/' ? '' : path
+    const results = walkPaths(node, base)
+      .filter(p => !matcher || matcher.test(p.split('/').pop() ?? ''))
+
+    if (results.length === 0) return { lines: [], code: 1 }
+
+    return ok(results.map(result => {
+      const found = getNode(ctx.fs.root, result)
+      return line(found && found.type !== 'dir'
+        ? link(result, `cat ${result}`, 'text-fg')
+        : link(result, `cd ${result}`, 'text-accent-2'))
+    }))
   },
 }

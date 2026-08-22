@@ -191,6 +191,38 @@ const fs = dir('/', [
   dir('opt', [dir('certifications', [])]),
 ])
 
+// Machine-readable resume, served at /api/resume.json and returned by `curl`
+// in the terminal. A real endpoint rather than a joke: anyone who thinks to
+// try it gets something usable.
+const resume = {
+  name: profile.name,
+  role: profile.role,
+  location: profile.location,
+  tagline: profile.tagline,
+  available: profile.availability,
+  contact: profile.contact,
+  experience: career.jobs.map(job => ({
+    org: job.org,
+    role: job.role,
+    start: job.start,
+    end: job.end,
+    summary: job.summary,
+    stack: job.stack,
+    highlights: job.logLines
+      .filter(l => l.event !== 'hired' && l.event !== 'promoted')
+      .map(l => ({ date: l.ts.slice(0, 10), level: l.level, event: l.event, detail: l.msg })),
+  })),
+  skills: skillsDoc.skills.map(s => ({ name: s.name, category: s.category, level: s.level, lastUsed: s.lastUsed })),
+  projects: projects.map(p => ({
+    slug: p.slug, title: p.title, year: p.year, role: p.role,
+    status: p.status, summary: p.summary, stack: p.stack,
+  })),
+  generated: new Date().toISOString().slice(0, 10),
+}
+
+await mkdir(path.join(ROOT, 'public', 'api'), { recursive: true })
+await writeFile(path.join(ROOT, 'public', 'api', 'resume.json'), JSON.stringify(resume, null, 2))
+
 await mkdir(OUT, { recursive: true })
 await writeFile(path.join(OUT, 'fs.json'), JSON.stringify({ root: fs, home: `/home/${handle}`, user: handle, host }, null, 2))
 await writeFile(path.join(OUT, 'content.json'), JSON.stringify({ profile, career, skills: skillsDoc.skills, projects }, null, 2))
@@ -198,3 +230,4 @@ await writeFile(path.join(OUT, 'content.json'), JSON.stringify({ profile, career
 const count = (n) => n.type === 'dir' ? 1 + (n.children ?? []).reduce((a, c) => a + count(c), 0) : 1
 console.log(`fs.json      ${count(fs)} nodes`)
 console.log(`content.json ${projects.length} projects, ${career.jobs.length} jobs, ${skillsDoc.skills.length} skills`)
+console.log(`resume.json  ${(JSON.stringify(resume).length / 1024).toFixed(1)} KB at /api/resume.json`)
