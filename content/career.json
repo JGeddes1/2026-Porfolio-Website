@@ -62,6 +62,12 @@
           "msg": "scripted backups across all three engines — no manual step left in the routine"
         },
         {
+          "ts": "2025-07-10T12:05:00",
+          "level": "OK",
+          "event": "automated",
+          "msg": "every backup job wired to its own Slack webhook and bot, plus a log file — a silent failure is no longer possible"
+        },
+        {
           "ts": "2025-08-05T11:40:00",
           "level": "INFO",
           "event": "hardened",
@@ -98,6 +104,12 @@
           "msg": "specified and rolled out a Windows Server remote desktop with university ITS; transfers now run local to the filestore, ~15 staff phased on in stages"
         },
         {
+          "ts": "2025-10-30T15:25:00",
+          "level": "WARN",
+          "event": "incident",
+          "msg": "disaster recovery planning found no stored data reaching back more than about three years; anything older was tape-only and slow to recover"
+        },
+        {
           "ts": "2025-11-04T14:00:00",
           "level": "INFO",
           "event": "hardened",
@@ -126,6 +138,12 @@
           "level": "INFO",
           "event": "shipped",
           "msg": "Python service moving partner datasets into AWS S3, deployed and scheduled on our own servers"
+        },
+        {
+          "ts": "2026-03-17T11:00:00",
+          "level": "OK",
+          "event": "tested",
+          "msg": "restore performed from an automated backup and verified clean"
         },
         {
           "ts": "2026-04-22T09:45:00",

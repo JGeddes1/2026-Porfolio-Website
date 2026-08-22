@@ -88,6 +88,12 @@
             "msg": "scripted backups across all three engines — no manual step left in the routine"
           },
           {
+            "ts": "2025-07-10T12:05:00",
+            "level": "OK",
+            "event": "automated",
+            "msg": "every backup job wired to its own Slack webhook and bot, plus a log file — a silent failure is no longer possible"
+          },
+          {
             "ts": "2025-08-05T11:40:00",
             "level": "INFO",
             "event": "hardened",
@@ -124,6 +130,12 @@
             "msg": "specified and rolled out a Windows Server remote desktop with university ITS; transfers now run local to the filestore, ~15 staff phased on in stages"
           },
           {
+            "ts": "2025-10-30T15:25:00",
+            "level": "WARN",
+            "event": "incident",
+            "msg": "disaster recovery planning found no stored data reaching back more than about three years; anything older was tape-only and slow to recover"
+          },
+          {
             "ts": "2025-11-04T14:00:00",
             "level": "INFO",
             "event": "hardened",
@@ -152,6 +164,12 @@
             "level": "INFO",
             "event": "shipped",
             "msg": "Python service moving partner datasets into AWS S3, deployed and scheduled on our own servers"
+          },
+          {
+            "ts": "2026-03-17T11:00:00",
+            "level": "OK",
+            "event": "tested",
+            "msg": "restore performed from an automated backup and verified clean"
           },
           {
             "ts": "2026-04-22T09:45:00",
@@ -522,6 +540,13 @@
       "level": 45,
       "lastUsed": "2026-08-18",
       "blurb": "Small, correct stores — user provisioning for the partner API"
+    },
+    {
+      "name": "gis",
+      "category": "data",
+      "level": 50,
+      "lastUsed": "2025-02-20",
+      "blurb": "Preservation formats, GML 3.2 conversion and metadata validation for archived spatial data"
     }
   ],
   "projects": [
@@ -609,22 +634,24 @@
       "title": "Database Backup Automation",
       "slug": "database-backup-automation",
       "year": 2025,
-      "role": "TODO — what you owned",
+      "role": "Sole developer",
       "status": "live",
-      "featured": false,
+      "featured": true,
       "order": 5,
-      "summary": "Every Oracle, PostgreSQL and MySQL backup at the archive was run by hand; now none of them are.",
+      "summary": "Every Oracle, PostgreSQL and MySQL backup at the archive was run by hand; now they run themselves, report to Slack, and have been restored from.",
       "stack": [
         "Bash",
         "Python",
         "Oracle",
         "PostgreSQL",
         "MySQL",
-        "cron"
+        "cron",
+        "NFS",
+        "Slack"
       ],
       "repo": null,
       "url": null,
-      "body": "## Problem\n\nTODO — what was broken, slow, manual, or on fire before this existed.\n\n## Approach\n\nTODO — what you built and why that shape. See the questions in the chat for\nwhat would make this page land.\n\n## Outcome\n\nTODO — what changed. A number if you have one."
+      "body": "## Problem\n\nWhen I moved into the System Officer role, database backups across all three\nengines the organisation runs — Oracle, PostgreSQL and MySQL — were a manual\nroutine. Somebody had to remember, and somebody had to do it.\n\nManual backups fail in a specific way. They do not stop working loudly; they get\nskipped on a busy week, then a busier one, and the gap is only found at the\npoint where it matters most. For a national archive, the backup is not a\nconvenience.\n\n## Approach\n\nScripted the lot, one job per engine, scheduled with cron.\n\nDumps are compressed and written to NFS storage, into a directory structure the\nscripts build themselves — year and month folders created automatically as they\nare needed. A scheme that organises itself has no annual maintenance step to\nforget, and nothing accumulates in one flat directory until it is unmanageable.\n\n**Every job reports to Slack.** Each has its own webhook and its own bot, so a\nresult is attributable at a glance rather than arriving as an anonymous alert,\nand everything is written to a log file as well. This is the part that makes the\nrest worth having: an unmonitored backup job is a manual backup with extra\nsteps, because nobody finds out it stopped.\n\nBackups land in more than one place. Alongside the primary NFS copy there is an\noffsite NFS server in another country and a copy on the university campus, with\ntape behind that. Past roughly eighteen months, tape is the only remaining copy.\n\nRetention currently prunes beyond five years, which is due a review against the\nformal retention policy rather than left at a number that seemed reasonable.\n\n## Outcome\n\nNo manual step remains. Backups happen because the schedule says so, and if one\nfails, Slack says so.\n\n**A restore has been performed from these backups and completed cleanly.** That\nmatters more than any other sentence on this page: an untested backup is a\nhope, not a recovery plan, and most backup systems have never actually been\nasked the question."
     },
     {
       "title": "Tabby Server Health Plugin",
@@ -648,36 +675,39 @@
       "title": "Archiving Toolkit",
       "slug": "python-archiving-tools",
       "year": 2024,
-      "role": "TODO — what you owned",
+      "role": "Sole developer",
       "status": "live",
       "featured": false,
       "order": 7,
-      "summary": "A set of Python executables that collapsed the repeated manual steps of archiving a digital deposit into a single run.",
+      "summary": "A set of small Python tools that removed the repetitive, error-prone parts of preparing a digital deposit for the archive — and the work that turned a data-entry job into a systems one.",
       "stack": [
         "Python",
+        "GIS",
+        "GML",
         "Windows"
       ],
       "repo": null,
       "url": null,
-      "body": "## Problem\n\nTODO — what was broken, slow, manual, or on fire before this existed.\n\n## Approach\n\nTODO — what you built and why that shape. See the questions in the chat for\nwhat would make this page land.\n\n## Outcome\n\nTODO — what changed. A number if you have one."
+      "body": "## Problem\n\nPreparing a deposit for long-term archiving involves a lot of checking that a\nperson is bad at and a computer is good at. Attribute fields have to match the\nsupplied metadata. Filenames have to meet the archive's standards. GIS material\nhas to reach a preservation format, with images for the website.\n\nDone by hand, all of it is slow, and all of it is the kind of work where\nattention drifts on the two hundredth file.\n\n## Approach\n\nRather than one large application, several small tools that each remove one\nrepetitive job:\n\n- **GIS metadata checker** — reads the attribute fields in the supplied files,\n  compares them against the metadata provided with the deposit, and highlights\n  what is missing. The check that previously meant opening files and reading\n  across two sources.\n- **Filename normaliser** — brings filenames up to ADS standards, stripping\n  spaces, exclamation marks, plus signs and the other characters that cause\n  trouble later in a preservation pipeline.\n- **GIS preservation exporter** — converts GIS formats to GML 3.2 and generates\n  the screenshots the website needs, collapsing a manual conversion into a run.\n\nWritten in Python and packaged as executables, so colleagues who do not\nprogram could run them without a Python environment to set up. Distribution\nmatters as much as the tool: something that requires a runtime to be installed\nfirst will not be used by the people it was written for.\n\n## Outcome\n\nThe checking and conversion steps that dominated deposit preparation became\nthings you run rather than things you do. The GIS tools are still in use by the\narchive team.\n\nThe honest part is what happened to the rest. Several of the tools are now\ndeprecated, and the ones that survive are mostly used by longer-serving\narchivists — newer staff do not know they exist. The tooling outlasted the\nknowledge of it, which is a documentation and handover problem rather than a\ntechnical one, and a mistake I would not repeat: shipping a tool is not the same\nas embedding it.\n\nThis is also the work that changed my career. It was built during a Digital\nArchives Assistant role — nominally data entry — and showing that the team's\nrepetitive work could be automated is what led to the System Officer post."
     },
     {
       "title": "Disaster Recovery and Edge Hardening",
       "slug": "disaster-recovery",
       "year": 2025,
-      "role": "TODO — what you owned",
+      "role": "Sole author and implementer",
       "status": "live",
       "featured": false,
       "order": 8,
-      "summary": "Wrote the archive's disaster recovery plan and tightened the Cloudflare rules protecting its public services.",
+      "summary": "Writing the archive's disaster recovery plan turned up the thing worth finding — that recoverable history was far shorter than anyone assumed.",
       "stack": [
         "Cloudflare",
         "Linux",
+        "NFS",
         "TLS"
       ],
       "repo": null,
       "url": null,
-      "body": "## Problem\n\nTODO — what was broken, slow, manual, or on fire before this existed.\n\n## Approach\n\nTODO — what you built and why that shape. See the questions in the chat for\nwhat would make this page land.\n\n## Outcome\n\nTODO — what changed. A number if you have one."
+      "body": "## Problem\n\nThe organisation had no written disaster recovery plan. Backups existed and\nservices ran, but the question a DR plan actually answers — what do we do, in\nwhat order, and what can we get back — had not been written down.\n\nIts public services also sit on the open internet, as a national archive's have\nto, and were taking the traffic that implies.\n\n## Approach\n\nWrote the plan, which meant first establishing what was true rather than what\nwas assumed.\n\n**That investigation produced the important finding.** Working through what was\nactually recoverable showed that no stored data went back more than about three\nyears, and that anything older lived only on tape — slow to recover and awkward\nto work with under pressure. The gap between the assumed recovery position and\nthe real one was the single most valuable output of the exercise, and it is the\nreason DR plans are worth writing even when nothing is broken.\n\nAlongside the plan, tightened the Cloudflare rules protecting public services\nagainst hostile traffic, and took over TLS certificate renewal and configuration\nacross the estate so it is a maintained process rather than a recurring\nsurprise.\n\n## Outcome\n\nA written plan that reflects the real recovery position, not an optimistic one,\nand a documented account of where the gaps are — which is what makes them\nfixable rather than latent.\n\nThe retention and tape findings continue to inform how backups are structured.\nAn organisation that knows it can only reach back three years can decide whether\nthat is acceptable. One that assumes it can reach back further cannot."
     },
     {
       "title": "Partner Data Transfer to S3",

@@ -168,6 +168,13 @@
       "level": 45,
       "lastUsed": "2026-08-18",
       "blurb": "Small, correct stores — user provisioning for the partner API"
+    },
+    {
+      "name": "gis",
+      "category": "data",
+      "level": 50,
+      "lastUsed": "2025-02-20",
+      "blurb": "Preservation formats, GML 3.2 conversion and metadata validation for archived spatial data"
     }
   ]
 }
