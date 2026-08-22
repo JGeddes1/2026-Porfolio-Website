@@ -1,21 +1,145 @@
 {
   "$comment": "Skills render as executables in /usr/local/bin. `level` (0-100) drives the reported file size and the df -h gauge; `lastUsed` drives mtime. Keep levels honest — a sysadmin audience will read them. Levels below are a first pass drawn from the career log; adjust to taste.",
   "skills": [
-    { "name": "linux",       "category": "systems",  "level": 75, "lastUsed": "2026-08-19", "blurb": "VPS estate maintenance, patching, service configuration" },
-    { "name": "bash",        "category": "systems",  "level": 75, "lastUsed": "2026-08-19", "blurb": "Backup automation and the glue holding scheduled work together" },
-    { "name": "python",      "category": "lang",     "level": 70, "lastUsed": "2026-06-08", "blurb": "Archive tooling, partner data transfer to S3, general automation" },
-    { "name": "sql",         "category": "data",     "level": 70, "lastUsed": "2026-05-14", "blurb": "Years of daily metadata work against a live archive database" },
-    { "name": "git",         "category": "tooling",  "level": 65, "lastUsed": "2026-08-20", "blurb": "Version control and collaborative work, including documentation sites" },
-    { "name": "windows",     "category": "systems",  "level": 65, "lastUsed": "2026-04-22", "blurb": "Estate support, hardware repair, Windows 11 migration" },
-    { "name": "postgresql",  "category": "data",     "level": 55, "lastUsed": "2026-07-01", "blurb": "Backup automation and routine administration" },
-    { "name": "mysql",       "category": "data",     "level": 55, "lastUsed": "2026-07-01", "blurb": "Backup automation and routine administration" },
-    { "name": "cloudflare",  "category": "platform", "level": 55, "lastUsed": "2026-03-30", "blurb": "WAF rules and edge protection for public services" },
-    { "name": "tls",         "category": "systems",  "level": 55, "lastUsed": "2026-06-15", "blurb": "Certificate lifecycle and configuration across public-facing services" },
-    { "name": "mkdocs",      "category": "tooling",  "level": 50, "lastUsed": "2024-03-20", "blurb": "Documentation sites built and maintained through git" },
-    { "name": "oracle",      "category": "data",     "level": 45, "lastUsed": "2026-07-01", "blurb": "Backup automation against existing instances" },
-    { "name": "openrefine",  "category": "data",     "level": 45, "lastUsed": "2023-04-10", "blurb": "Reconciling and cleaning catalogue data at volume" },
-    { "name": "apps-script", "category": "lang",     "level": 40, "lastUsed": "2026-06-08", "blurb": "Spreadsheet and survey automation for research teams" },
-    { "name": "aws",         "category": "platform", "level": 35, "lastUsed": "2026-02-10", "blurb": "S3 transfer pipeline for an external partner project" },
-    { "name": "lucee",       "category": "platform", "level": 30, "lastUsed": "2025-09-19", "blurb": "Enough to read the logs and find what is leaking" }
+    {
+      "name": "linux",
+      "category": "systems",
+      "level": 75,
+      "lastUsed": "2026-08-19",
+      "blurb": "VPS estate maintenance, patching, service configuration"
+    },
+    {
+      "name": "bash",
+      "category": "systems",
+      "level": 75,
+      "lastUsed": "2026-08-19",
+      "blurb": "Backup automation and the glue holding scheduled work together"
+    },
+    {
+      "name": "python",
+      "category": "lang",
+      "level": 70,
+      "lastUsed": "2026-06-08",
+      "blurb": "Archive tooling, partner data transfer to S3, general automation"
+    },
+    {
+      "name": "docker",
+      "category": "platform",
+      "level": 65,
+      "lastUsed": "2026-08-18",
+      "blurb": "Daily driver — containerised services, local environments, deployment"
+    },
+    {
+      "name": "php",
+      "category": "lang",
+      "level": 55,
+      "lastUsed": "2026-08-18",
+      "blurb": "The language behind the partner-facing API"
+    },
+    {
+      "name": "symfony",
+      "category": "platform",
+      "level": 55,
+      "lastUsed": "2026-08-18",
+      "blurb": "Framework for the bearer-authenticated data API"
+    },
+    {
+      "name": "sql",
+      "category": "data",
+      "level": 70,
+      "lastUsed": "2026-05-14",
+      "blurb": "Years of daily metadata work against a live archive database"
+    },
+    {
+      "name": "git",
+      "category": "tooling",
+      "level": 65,
+      "lastUsed": "2026-08-20",
+      "blurb": "Version control and collaborative work, including documentation sites"
+    },
+    {
+      "name": "windows",
+      "category": "systems",
+      "level": 70,
+      "lastUsed": "2026-08-10",
+      "blurb": "Estate support, Windows 11 migration, Windows Server and remote desktop deployment"
+    },
+    {
+      "name": "postgresql",
+      "category": "data",
+      "level": 55,
+      "lastUsed": "2026-07-01",
+      "blurb": "Backup automation and routine administration"
+    },
+    {
+      "name": "mysql",
+      "category": "data",
+      "level": 55,
+      "lastUsed": "2026-07-01",
+      "blurb": "Backup automation and routine administration"
+    },
+    {
+      "name": "cloudflare",
+      "category": "platform",
+      "level": 55,
+      "lastUsed": "2026-03-30",
+      "blurb": "WAF rules and edge protection for public services"
+    },
+    {
+      "name": "tls",
+      "category": "systems",
+      "level": 55,
+      "lastUsed": "2026-06-15",
+      "blurb": "Certificate lifecycle and configuration across public-facing services"
+    },
+    {
+      "name": "mkdocs",
+      "category": "tooling",
+      "level": 50,
+      "lastUsed": "2024-03-20",
+      "blurb": "Documentation sites built and maintained through git"
+    },
+    {
+      "name": "oracle",
+      "category": "data",
+      "level": 45,
+      "lastUsed": "2026-07-01",
+      "blurb": "Backup automation against existing instances"
+    },
+    {
+      "name": "openrefine",
+      "category": "data",
+      "level": 45,
+      "lastUsed": "2023-04-10",
+      "blurb": "Reconciling and cleaning catalogue data at volume"
+    },
+    {
+      "name": "apps-script",
+      "category": "lang",
+      "level": 40,
+      "lastUsed": "2026-06-08",
+      "blurb": "Spreadsheet and survey automation for research teams"
+    },
+    {
+      "name": "aws",
+      "category": "platform",
+      "level": 35,
+      "lastUsed": "2026-02-10",
+      "blurb": "S3 transfer pipeline for an external partner project"
+    },
+    {
+      "name": "lucee",
+      "category": "platform",
+      "level": 30,
+      "lastUsed": "2025-09-19",
+      "blurb": "Enough to read the logs and find what is leaking"
+    },
+    {
+      "name": "networking",
+      "category": "systems",
+      "level": 55,
+      "lastUsed": "2025-10-28",
+      "blurb": "VPN paths, routing and where the latency actually comes from"
+    }
   ]
 }

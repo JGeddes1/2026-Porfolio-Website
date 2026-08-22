@@ -33,18 +33,22 @@
         "role": "System Officer",
         "start": "2025-05-01",
         "end": null,
-        "summary": "Responsible for the VPS estate behind a national archaeology archive: patching, TLS, backups, disaster recovery and edge security. Most of what was manual when I arrived now runs on its own.",
+        "summary": "Responsible for the VPS estate behind a national archaeology archive: patching, TLS, backups, disaster recovery and edge security. Also the person who works out why something is slow and moves it somewhere sensible. Most of what was manual when I arrived now runs on its own.",
         "stack": [
           "Linux",
           "Bash",
           "Python",
+          "PHP",
+          "Symfony",
+          "Docker",
           "PostgreSQL",
           "MySQL",
           "Oracle",
           "Cloudflare",
           "Lucee",
           "AWS S3",
-          "Windows"
+          "Windows Server",
+          "NFS"
         ],
         "logLines": [
           {
@@ -84,6 +88,18 @@
             "msg": "traced through the Lucee logs and stabilised; broken routes given redirects"
           },
           {
+            "ts": "2025-10-14T09:30:00",
+            "level": "WARN",
+            "event": "incident",
+            "msg": "remote staff pulling NFS filestore transfers back down the VPN and across several hops — archive conversions and downloads were crawling"
+          },
+          {
+            "ts": "2025-10-28T16:50:00",
+            "level": "OK",
+            "event": "resolved",
+            "msg": "deployed a Windows Server remote desktop inside the network; transfers now run local to the filestore with scratch space on the same physical host"
+          },
+          {
             "ts": "2025-11-04T14:00:00",
             "level": "INFO",
             "event": "hardened",
@@ -102,10 +118,22 @@
             "msg": "staff estate moved to Windows 11 ahead of the Windows 10 end-of-support deadline"
           },
           {
+            "ts": "2026-05-19T14:05:00",
+            "level": "INFO",
+            "event": "shipped",
+            "msg": "Tabby SFTP plugin written for a colleague who needed a dark-mode transfer client — FileZilla and WinSCP offer none"
+          },
+          {
             "ts": "2026-06-08T15:10:00",
             "level": "INFO",
             "event": "automated",
             "msg": "Google Apps Script and Qualtrics tooling built for research teams collecting survey data"
+          },
+          {
+            "ts": "2026-07-21T10:20:00",
+            "level": "INFO",
+            "event": "shipped",
+            "msg": "Tabby server health plugin surfacing CPU, memory load and uptime at the terminal"
           }
         ]
       },
@@ -307,6 +335,27 @@
       "blurb": "Archive tooling, partner data transfer to S3, general automation"
     },
     {
+      "name": "docker",
+      "category": "platform",
+      "level": 65,
+      "lastUsed": "2026-08-18",
+      "blurb": "Daily driver — containerised services, local environments, deployment"
+    },
+    {
+      "name": "php",
+      "category": "lang",
+      "level": 55,
+      "lastUsed": "2026-08-18",
+      "blurb": "The language behind the partner-facing API"
+    },
+    {
+      "name": "symfony",
+      "category": "platform",
+      "level": 55,
+      "lastUsed": "2026-08-18",
+      "blurb": "Framework for the bearer-authenticated data API"
+    },
+    {
       "name": "sql",
       "category": "data",
       "level": 70,
@@ -323,9 +372,9 @@
     {
       "name": "windows",
       "category": "systems",
-      "level": 65,
-      "lastUsed": "2026-04-22",
-      "blurb": "Estate support, hardware repair, Windows 11 migration"
+      "level": 70,
+      "lastUsed": "2026-08-10",
+      "blurb": "Estate support, Windows 11 migration, Windows Server and remote desktop deployment"
     },
     {
       "name": "postgresql",
@@ -396,6 +445,13 @@
       "level": 30,
       "lastUsed": "2025-09-19",
       "blurb": "Enough to read the logs and find what is leaking"
+    },
+    {
+      "name": "networking",
+      "category": "systems",
+      "level": 55,
+      "lastUsed": "2025-10-28",
+      "blurb": "VPN paths, routing and where the latency actually comes from"
     }
   ],
   "projects": [

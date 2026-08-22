@@ -7,19 +7,108 @@
       "role": "System Officer",
       "start": "2025-05-01",
       "end": null,
-      "summary": "Responsible for the VPS estate behind a national archaeology archive: patching, TLS, backups, disaster recovery and edge security. Most of what was manual when I arrived now runs on its own.",
-      "stack": ["Linux", "Bash", "Python", "PostgreSQL", "MySQL", "Oracle", "Cloudflare", "Lucee", "AWS S3", "Windows"],
+      "summary": "Responsible for the VPS estate behind a national archaeology archive: patching, TLS, backups, disaster recovery and edge security. Also the person who works out why something is slow and moves it somewhere sensible. Most of what was manual when I arrived now runs on its own.",
+      "stack": [
+        "Linux",
+        "Bash",
+        "Python",
+        "PHP",
+        "Symfony",
+        "Docker",
+        "PostgreSQL",
+        "MySQL",
+        "Oracle",
+        "Cloudflare",
+        "Lucee",
+        "AWS S3",
+        "Windows Server",
+        "NFS"
+      ],
       "logLines": [
-        { "ts": "2025-05-01T09:00:00", "level": "INFO", "event": "promoted", "msg": "role=\"System Officer\" org=\"Archaeology Data Service\"" },
-        { "ts": "2025-06-11T10:15:00", "level": "WARN", "event": "incident", "msg": "database backups for every Oracle, PostgreSQL and MySQL instance were being run by hand" },
-        { "ts": "2025-07-03T16:20:00", "level": "OK", "event": "automated", "msg": "scripted backups across all three engines — no manual step left in the routine" },
-        { "ts": "2025-08-05T11:40:00", "level": "INFO", "event": "hardened", "msg": "TLS certificate renewal and configuration taken over across public-facing services" },
-        { "ts": "2025-09-16T08:05:00", "level": "WARN", "event": "incident", "msg": "memory leak overloading the web server under normal traffic" },
-        { "ts": "2025-09-19T17:30:00", "level": "OK", "event": "resolved", "msg": "traced through the Lucee logs and stabilised; broken routes given redirects" },
-        { "ts": "2025-11-04T14:00:00", "level": "INFO", "event": "hardened", "msg": "wrote the disaster recovery plan; Cloudflare rules tightened against hostile traffic" },
-        { "ts": "2026-02-10T13:25:00", "level": "INFO", "event": "shipped", "msg": "Python service moving partner datasets into AWS S3, deployed and scheduled on our own servers" },
-        { "ts": "2026-04-22T09:45:00", "level": "INFO", "event": "migrated", "msg": "staff estate moved to Windows 11 ahead of the Windows 10 end-of-support deadline" },
-        { "ts": "2026-06-08T15:10:00", "level": "INFO", "event": "automated", "msg": "Google Apps Script and Qualtrics tooling built for research teams collecting survey data" }
+        {
+          "ts": "2025-05-01T09:00:00",
+          "level": "INFO",
+          "event": "promoted",
+          "msg": "role=\"System Officer\" org=\"Archaeology Data Service\""
+        },
+        {
+          "ts": "2025-06-11T10:15:00",
+          "level": "WARN",
+          "event": "incident",
+          "msg": "database backups for every Oracle, PostgreSQL and MySQL instance were being run by hand"
+        },
+        {
+          "ts": "2025-07-03T16:20:00",
+          "level": "OK",
+          "event": "automated",
+          "msg": "scripted backups across all three engines — no manual step left in the routine"
+        },
+        {
+          "ts": "2025-08-05T11:40:00",
+          "level": "INFO",
+          "event": "hardened",
+          "msg": "TLS certificate renewal and configuration taken over across public-facing services"
+        },
+        {
+          "ts": "2025-09-16T08:05:00",
+          "level": "WARN",
+          "event": "incident",
+          "msg": "memory leak overloading the web server under normal traffic"
+        },
+        {
+          "ts": "2025-09-19T17:30:00",
+          "level": "OK",
+          "event": "resolved",
+          "msg": "traced through the Lucee logs and stabilised; broken routes given redirects"
+        },
+        {
+          "ts": "2025-10-14T09:30:00",
+          "level": "WARN",
+          "event": "incident",
+          "msg": "remote staff pulling NFS filestore transfers back down the VPN and across several hops — archive conversions and downloads were crawling"
+        },
+        {
+          "ts": "2025-10-28T16:50:00",
+          "level": "OK",
+          "event": "resolved",
+          "msg": "deployed a Windows Server remote desktop inside the network; transfers now run local to the filestore with scratch space on the same physical host"
+        },
+        {
+          "ts": "2025-11-04T14:00:00",
+          "level": "INFO",
+          "event": "hardened",
+          "msg": "wrote the disaster recovery plan; Cloudflare rules tightened against hostile traffic"
+        },
+        {
+          "ts": "2026-02-10T13:25:00",
+          "level": "INFO",
+          "event": "shipped",
+          "msg": "Python service moving partner datasets into AWS S3, deployed and scheduled on our own servers"
+        },
+        {
+          "ts": "2026-04-22T09:45:00",
+          "level": "INFO",
+          "event": "migrated",
+          "msg": "staff estate moved to Windows 11 ahead of the Windows 10 end-of-support deadline"
+        },
+        {
+          "ts": "2026-05-19T14:05:00",
+          "level": "INFO",
+          "event": "shipped",
+          "msg": "Tabby SFTP plugin written for a colleague who needed a dark-mode transfer client — FileZilla and WinSCP offer none"
+        },
+        {
+          "ts": "2026-06-08T15:10:00",
+          "level": "INFO",
+          "event": "automated",
+          "msg": "Google Apps Script and Qualtrics tooling built for research teams collecting survey data"
+        },
+        {
+          "ts": "2026-07-21T10:20:00",
+          "level": "INFO",
+          "event": "shipped",
+          "msg": "Tabby server health plugin surfacing CPU, memory load and uptime at the terminal"
+        }
       ]
     },
     {
@@ -29,13 +118,42 @@
       "start": "2024-04-01",
       "end": "2025-05-01",
       "summary": "Archive ingest and preservation work, increasingly automated. Building tooling in this role is what led to the System Officer post.",
-      "stack": ["Python", "SQL", "Windows"],
+      "stack": [
+        "Python",
+        "SQL",
+        "Windows"
+      ],
       "logLines": [
-        { "ts": "2024-04-01T09:00:00", "level": "INFO", "event": "hired", "msg": "role=\"Digital Archives Assistant\" org=\"Archaeology Data Service\"" },
-        { "ts": "2024-07-15T11:20:00", "level": "WARN", "event": "incident", "msg": "archiving a digital asset meant repeating the same manual steps on every deposit" },
-        { "ts": "2024-09-02T16:45:00", "level": "OK", "event": "automated", "msg": "built a set of Python executables collapsing those steps into a single run" },
-        { "ts": "2024-11-19T10:30:00", "level": "INFO", "event": "tested", "msg": "test cycles for the new Depositing Ingest tool, defects fed back to the developers" },
-        { "ts": "2025-02-06T14:15:00", "level": "INFO", "event": "resolved", "msg": "workstation hardware faults diagnosed and repaired in house" }
+        {
+          "ts": "2024-04-01T09:00:00",
+          "level": "INFO",
+          "event": "hired",
+          "msg": "role=\"Digital Archives Assistant\" org=\"Archaeology Data Service\""
+        },
+        {
+          "ts": "2024-07-15T11:20:00",
+          "level": "WARN",
+          "event": "incident",
+          "msg": "archiving a digital asset meant repeating the same manual steps on every deposit"
+        },
+        {
+          "ts": "2024-09-02T16:45:00",
+          "level": "OK",
+          "event": "automated",
+          "msg": "built a set of Python executables collapsing those steps into a single run"
+        },
+        {
+          "ts": "2024-11-19T10:30:00",
+          "level": "INFO",
+          "event": "tested",
+          "msg": "test cycles for the new Depositing Ingest tool, defects fed back to the developers"
+        },
+        {
+          "ts": "2025-02-06T14:15:00",
+          "level": "INFO",
+          "event": "resolved",
+          "msg": "workstation hardware faults diagnosed and repaired in house"
+        }
       ]
     },
     {
@@ -45,14 +163,50 @@
       "start": "2023-05-01",
       "end": "2024-04-01",
       "summary": "Took departments across the university through the migration to Blackboard Ultra — training, documentation and at-desk support. Heavily public-facing, and the role where I learned to explain technical change to people who did not ask for it.",
-      "stack": ["Blackboard Ultra", "MkDocs", "Git", "GitHub", "Camtasia"],
+      "stack": [
+        "Blackboard Ultra",
+        "MkDocs",
+        "Git",
+        "GitHub",
+        "Camtasia"
+      ],
       "logLines": [
-        { "ts": "2023-05-01T09:00:00", "level": "INFO", "event": "hired", "msg": "role=\"VLE Support Officer\" org=\"University of York, Digital Education Team\"" },
-        { "ts": "2023-07-24T13:00:00", "level": "INFO", "event": "onboarded", "msg": "weekly workshops and drop-ins teaching staff to build modules in Blackboard Ultra" },
-        { "ts": "2023-09-11T10:40:00", "level": "INFO", "event": "shipped", "msg": "video guides written and edited in Camtasia for the Ultra transition" },
-        { "ts": "2023-10-30T15:20:00", "level": "INFO", "event": "migrated", "msg": "VLE support documentation rebuilt in MkDocs, maintained through git and GitHub" },
-        { "ts": "2024-01-15T11:05:00", "level": "INFO", "event": "liaised", "msg": "point of contact between academic departments and the VLE Transformation Project team" },
-        { "ts": "2024-03-04T12:00:00", "level": "OK", "event": "awarded", "msg": "Making the Difference award, Student and Academic Services — customer service excellence, continuous improvement, student experience" }
+        {
+          "ts": "2023-05-01T09:00:00",
+          "level": "INFO",
+          "event": "hired",
+          "msg": "role=\"VLE Support Officer\" org=\"University of York, Digital Education Team\""
+        },
+        {
+          "ts": "2023-07-24T13:00:00",
+          "level": "INFO",
+          "event": "onboarded",
+          "msg": "weekly workshops and drop-ins teaching staff to build modules in Blackboard Ultra"
+        },
+        {
+          "ts": "2023-09-11T10:40:00",
+          "level": "INFO",
+          "event": "shipped",
+          "msg": "video guides written and edited in Camtasia for the Ultra transition"
+        },
+        {
+          "ts": "2023-10-30T15:20:00",
+          "level": "INFO",
+          "event": "migrated",
+          "msg": "VLE support documentation rebuilt in MkDocs, maintained through git and GitHub"
+        },
+        {
+          "ts": "2024-01-15T11:05:00",
+          "level": "INFO",
+          "event": "liaised",
+          "msg": "point of contact between academic departments and the VLE Transformation Project team"
+        },
+        {
+          "ts": "2024-03-04T12:00:00",
+          "level": "OK",
+          "event": "awarded",
+          "msg": "Making the Difference award, Student and Academic Services — customer service excellence, continuous improvement, student experience"
+        }
       ]
     },
     {
@@ -62,12 +216,35 @@
       "start": "2021-03-01",
       "end": "2023-05-01",
       "summary": "Day-to-day curation of a national archaeology archive. Where I learned SQL properly, and where preservation formats stopped being an abstraction.",
-      "stack": ["SQL", "OpenRefine"],
+      "stack": [
+        "SQL",
+        "OpenRefine"
+      ],
       "logLines": [
-        { "ts": "2021-03-01T09:00:00", "level": "INFO", "event": "hired", "msg": "role=\"Digital Archives Assistant\" org=\"Archaeology Data Service\"" },
-        { "ts": "2021-05-12T10:25:00", "level": "INFO", "event": "queried", "msg": "daily SQL against the archive database to correct and update collection metadata" },
-        { "ts": "2021-09-08T14:50:00", "level": "INFO", "event": "migrated", "msg": "format assessment work — lossy against lossless, and what survives long-term storage" },
-        { "ts": "2022-06-15T11:30:00", "level": "INFO", "event": "catalogued", "msg": "collection records maintained at volume, accuracy checked against deposited material" }
+        {
+          "ts": "2021-03-01T09:00:00",
+          "level": "INFO",
+          "event": "hired",
+          "msg": "role=\"Digital Archives Assistant\" org=\"Archaeology Data Service\""
+        },
+        {
+          "ts": "2021-05-12T10:25:00",
+          "level": "INFO",
+          "event": "queried",
+          "msg": "daily SQL against the archive database to correct and update collection metadata"
+        },
+        {
+          "ts": "2021-09-08T14:50:00",
+          "level": "INFO",
+          "event": "migrated",
+          "msg": "format assessment work — lossy against lossless, and what survives long-term storage"
+        },
+        {
+          "ts": "2022-06-15T11:30:00",
+          "level": "INFO",
+          "event": "catalogued",
+          "msg": "collection records maintained at volume, accuracy checked against deposited material"
+        }
       ]
     },
     {
@@ -77,12 +254,34 @@
       "start": "2020-04-01",
       "end": "2020-07-01",
       "summary": "First contact with the archive, and with the idea that cataloguing at scale is a data problem.",
-      "stack": ["OpenRefine"],
+      "stack": [
+        "OpenRefine"
+      ],
       "logLines": [
-        { "ts": "2020-04-01T09:00:00", "level": "INFO", "event": "hired", "msg": "role=\"Placement Student\" org=\"Archaeology Data Service\"" },
-        { "ts": "2020-05-20T13:10:00", "level": "INFO", "event": "catalogued", "msg": "Derbyshire archaeological journals catalogued; subject terms consolidated for retrieval" },
-        { "ts": "2020-06-24T15:35:00", "level": "INFO", "event": "shipped", "msg": "monograph volumes added and edited for the Oxford University School of Archaeology series" },
-        { "ts": "2020-07-01T16:00:00", "level": "OK", "event": "left", "msg": "placement complete; OpenRefine used throughout to reconcile catalogue data" }
+        {
+          "ts": "2020-04-01T09:00:00",
+          "level": "INFO",
+          "event": "hired",
+          "msg": "role=\"Placement Student\" org=\"Archaeology Data Service\""
+        },
+        {
+          "ts": "2020-05-20T13:10:00",
+          "level": "INFO",
+          "event": "catalogued",
+          "msg": "Derbyshire archaeological journals catalogued; subject terms consolidated for retrieval"
+        },
+        {
+          "ts": "2020-06-24T15:35:00",
+          "level": "INFO",
+          "event": "shipped",
+          "msg": "monograph volumes added and edited for the Oxford University School of Archaeology series"
+        },
+        {
+          "ts": "2020-07-01T16:00:00",
+          "level": "OK",
+          "event": "left",
+          "msg": "placement complete; OpenRefine used throughout to reconcile catalogue data"
+        }
       ]
     }
   ]
