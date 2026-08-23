@@ -61,3 +61,17 @@ asset. Runs automatically on `npm run build`. Use `content:check:strict` in CI
 to fail the build while anything is unwritten.
 
 Writing guidance, with worked examples: [content/WRITING.md](./content/WRITING.md).
+
+## Adding images
+
+```bash
+npm run image -- <source> public/media/projects/<slug>/<name>.jpg [maxWidth]
+```
+
+Resizes, compresses and strips metadata — including any GPS coordinates a phone
+camera recorded. Default max width is 1800px. Use `.jpg` for photographs and
+`.png` for screenshots with flat colour and text.
+
+Reference the result from the project's `images:` frontmatter. `content:check`
+fails on any image referenced but not present, so a broken screenshot cannot
+ship.

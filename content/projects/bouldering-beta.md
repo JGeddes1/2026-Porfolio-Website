@@ -19,9 +19,9 @@ images:
     alt: Fuzzy search matching the query "kronos" to the Evolv Kronos
   - src: /media/projects/bouldering-beta/04-sizes.png
     alt: EU and UK size filters showing only sizes actually in stock
-  - src: /media/projects/bouldering-beta/05-poster.png
+  - src: /media/projects/bouldering-beta/05-poster.jpg
     alt: Printed Bouldering Beta poster with climbing wall artwork, feature list and a QR code
-  - src: /media/projects/bouldering-beta/06-card.png
+  - src: /media/projects/bouldering-beta/06-card.jpg
     alt: Printed Bouldering Beta business card with QR code and strapline
 ---
 
