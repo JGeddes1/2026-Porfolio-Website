@@ -642,7 +642,7 @@
       "status": "retired",
       "featured": true,
       "order": 4,
-      "summary": "A full-stack climbing shoe price comparison site — scraper, API, front end, and every piece of infrastructure underneath it. Shut down deliberately once the economics proved unworkable.",
+      "summary": "A climbing shoe price comparison site — scraping five retailers, matching their listings to one product, tracking prices over time, and serving it through a faceted search. Shut down deliberately once the economics proved unworkable.",
       "stack": [
         "React",
         "Vite",
@@ -657,7 +657,25 @@
       ],
       "repo": null,
       "url": null,
-      "body": "## Problem\n\nClimbing shoes are sold across a lot of retailers at prices that move constantly,\nand finding the cheapest pair of a specific model means opening a dozen tabs.\nThe information exists; it is just scattered.\n\n## Approach\n\nBuilt end to end, and the interesting half was not the application.\n\n**The application.** A scraper collects listings from climbing retailers, and\nprices land in PostgreSQL. An Express API serves them, and a React front end\nbuilt with Vite and Tailwind compares a given shoe across every retailer holding\nit.\n\n**The infrastructure**, which is what I actually got out of the project:\n\n- **Docker** for the whole stack, so the thing that ran locally was the thing\n  that ran in production\n- **GitHub Actions** deploying automatically on push, driving an `up.sh` script\n  on the server — my first proper continuous deployment rather than copying\n  files\n- **A VPS I provisioned and hardened myself**, rather than a platform that hides\n  the server from you\n- **A real domain bought through Cloudflare**, with DNS I had to understand\n  rather than click through\n- **HTTPS via Caddy**, which handles certificate issue and renewal\n\nThat list is the reason this project matters more than the site did. Working\nthrough it meant owning every layer between a git push and a stranger loading a\npage over TLS.\n\n## Outcome\n\nIt worked, and I shut it down.\n\nThe only route to revenue was affiliate marketing, and the affiliate programmes\nfor the brands worth comparing would not accept a site without traffic numbers I\ndid not have. That is a chicken-and-egg barrier rather than a problem to solve\nharder: running costs were real and accumulating, the path to covering them was\ngated on scale I had no cheap way to reach, and continuing would have been\nsentiment rather than judgement.\n\nKilling it was the right call, and the infrastructure work carried straight into\nmy day job — the Docker, deployment and TLS habits here are the same ones now\nkeeping an archive online."
+      "images": [
+        {
+          "src": "/media/projects/bouldering-beta/01-product.png",
+          "alt": "Product page showing a Scarpa Vapour V with prices from five vendors and a 60-day price history chart"
+        },
+        {
+          "src": "/media/projects/bouldering-beta/02-search.png",
+          "alt": "Gear table with faceted filters for price, brand, vendor and style, and a sortable results table"
+        },
+        {
+          "src": "/media/projects/bouldering-beta/03-fuzzy.png",
+          "alt": "Fuzzy search matching the query \"kronos\" to the Evolv Kronos"
+        },
+        {
+          "src": "/media/projects/bouldering-beta/04-sizes.png",
+          "alt": "EU and UK size filters showing only sizes actually in stock"
+        }
+      ],
+      "body": "## Problem\n\nClimbing shoes are sold across a lot of retailers at prices that move\nconstantly, and finding the cheapest pair of a specific model means opening a\ndozen tabs. The information exists; it is just scattered, and it is stale the\nmoment you write it down.\n\n## Approach\n\n**The hard part was not scraping — it was agreement.** Five retailers list the\nsame shoe under different names, split across gender variants, in different\nsize systems. Ellis Brigham's \"Vapour V — Men\" and BananaFingers' \"Vapour V —\nUnisex\" are the same product to a buyer and different rows to a database.\nGetting to one canonical shoe with five prices attached meant matching listings\nacross sources rather than trusting any of them.\n\nFrom there:\n\n- **Price history.** Prices are stored as a time series rather than overwritten,\n  so each product carries a chart of every vendor's price over the last 60 days.\n  Seeing that a shoe just dropped £15 is more useful than seeing what it costs.\n- **Faceted search.** Filters on price range, brand, vendor, style, skill level,\n  gender and size, with sortable columns and pagination over the result set.\n- **Fuzzy search.** Typing \"kronos\" finds the Evolv Kronos. This meant reading\n  properly about string matching and ranking rather than reaching for `LIKE '%'`\n  and hoping.\n- **Size availability.** Sizes are collected per listing and normalised across\n  EU and UK systems, so the filters only offer sizes that someone actually has\n  in stock.\n\nReact, Vite and Tailwind on the front, an Express API in the middle, PostgreSQL\nunderneath.\n\n## The infrastructure\n\nWhich is what I actually got out of the project:\n\n- **Docker** for the whole stack, so the thing that ran locally was the thing\n  that ran in production\n- **GitHub Actions** deploying automatically on push, driving an `up.sh` script\n  on the server — my first proper continuous deployment rather than copying\n  files\n- **A VPS I provisioned and hardened myself**, rather than a platform that hides\n  the server from you\n- **A real domain bought through Cloudflare**, with DNS I had to understand\n  rather than click through\n- **HTTPS via Caddy**, which handles certificate issue and renewal\n\nThat list is why this project matters more than the site did. Working through it\nmeant owning every layer between a git push and a stranger loading a page over\nTLS.\n\nI also designed the branding — a logo, a poster and business cards — because a\ncomparison site nobody has heard of has a marketing problem before it has a\ntechnical one.\n\n## Outcome\n\nIt worked, and I shut it down.\n\nThe only route to revenue was affiliate marketing, and the affiliate programmes\nfor the brands worth comparing would not accept a site without traffic numbers I\ndid not have. That is a chicken-and-egg barrier rather than a problem to solve\nharder: running costs were real and accumulating, the path to covering them was\ngated on scale I had no cheap way to reach, and continuing would have been\nsentiment rather than judgement.\n\nKilling it was the right call, and the infrastructure work carried straight into\nmy day job — the Docker, deployment and TLS habits here are the same ones now\nkeeping an archive online."
     },
     {
       "title": "Database Backup Automation",

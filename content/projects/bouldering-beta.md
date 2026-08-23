@@ -6,28 +6,57 @@ role: Sole developer, from scrape to TLS
 status: retired
 featured: true
 order: 4
-summary: A full-stack climbing shoe price comparison site — scraper, API, front end, and every piece of infrastructure underneath it. Shut down deliberately once the economics proved unworkable.
+summary: A climbing shoe price comparison site — scraping five retailers, matching their listings to one product, tracking prices over time, and serving it through a faceted search. Shut down deliberately once the economics proved unworkable.
 stack: [React, Vite, Tailwind, Express, PostgreSQL, Docker, GitHub Actions, Caddy, Cloudflare, Linux]
 repo:
 url:
+images:
+  - src: /media/projects/bouldering-beta/01-product.png
+    alt: Product page showing a Scarpa Vapour V with prices from five vendors and a 60-day price history chart
+  - src: /media/projects/bouldering-beta/02-search.png
+    alt: Gear table with faceted filters for price, brand, vendor and style, and a sortable results table
+  - src: /media/projects/bouldering-beta/03-fuzzy.png
+    alt: Fuzzy search matching the query "kronos" to the Evolv Kronos
+  - src: /media/projects/bouldering-beta/04-sizes.png
+    alt: EU and UK size filters showing only sizes actually in stock
 ---
 
 ## Problem
 
-Climbing shoes are sold across a lot of retailers at prices that move constantly,
-and finding the cheapest pair of a specific model means opening a dozen tabs.
-The information exists; it is just scattered.
+Climbing shoes are sold across a lot of retailers at prices that move
+constantly, and finding the cheapest pair of a specific model means opening a
+dozen tabs. The information exists; it is just scattered, and it is stale the
+moment you write it down.
 
 ## Approach
 
-Built end to end, and the interesting half was not the application.
+**The hard part was not scraping — it was agreement.** Five retailers list the
+same shoe under different names, split across gender variants, in different
+size systems. Ellis Brigham's "Vapour V — Men" and BananaFingers' "Vapour V —
+Unisex" are the same product to a buyer and different rows to a database.
+Getting to one canonical shoe with five prices attached meant matching listings
+across sources rather than trusting any of them.
 
-**The application.** A scraper collects listings from climbing retailers, and
-prices land in PostgreSQL. An Express API serves them, and a React front end
-built with Vite and Tailwind compares a given shoe across every retailer holding
-it.
+From there:
 
-**The infrastructure**, which is what I actually got out of the project:
+- **Price history.** Prices are stored as a time series rather than overwritten,
+  so each product carries a chart of every vendor's price over the last 60 days.
+  Seeing that a shoe just dropped £15 is more useful than seeing what it costs.
+- **Faceted search.** Filters on price range, brand, vendor, style, skill level,
+  gender and size, with sortable columns and pagination over the result set.
+- **Fuzzy search.** Typing "kronos" finds the Evolv Kronos. This meant reading
+  properly about string matching and ranking rather than reaching for `LIKE '%'`
+  and hoping.
+- **Size availability.** Sizes are collected per listing and normalised across
+  EU and UK systems, so the filters only offer sizes that someone actually has
+  in stock.
+
+React, Vite and Tailwind on the front, an Express API in the middle, PostgreSQL
+underneath.
+
+## The infrastructure
+
+Which is what I actually got out of the project:
 
 - **Docker** for the whole stack, so the thing that ran locally was the thing
   that ran in production
@@ -40,9 +69,13 @@ it.
   rather than click through
 - **HTTPS via Caddy**, which handles certificate issue and renewal
 
-That list is the reason this project matters more than the site did. Working
-through it meant owning every layer between a git push and a stranger loading a
-page over TLS.
+That list is why this project matters more than the site did. Working through it
+meant owning every layer between a git push and a stranger loading a page over
+TLS.
+
+I also designed the branding — a logo, a poster and business cards — because a
+comparison site nobody has heard of has a marketing problem before it has a
+technical one.
 
 ## Outcome
 
