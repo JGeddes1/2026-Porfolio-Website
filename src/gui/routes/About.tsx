@@ -103,6 +103,11 @@ export default function About() {
                 </div>
                 <p className="mt-2 text-sm text-fg-dim">{cert.blurb}</p>
                 <p className="mt-1 font-mono text-xs text-fg-faint">{cert.issuer}</p>
+                {!cert.url && cert.credentialId && (
+                  <p className="mt-2 break-all font-mono text-[11px] text-fg-faint">
+                    id {cert.credentialId}
+                  </p>
+                )}
                 {cert.url && (
                   <a
                     href={cert.url}

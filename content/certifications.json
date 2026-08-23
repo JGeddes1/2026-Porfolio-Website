@@ -2,14 +2,35 @@
   "$comment": "Certifications render as files in /opt/certifications and as a section on the GUI About page. Set `earned` to the date on the credential; leave `expires` null if it does not expire.",
   "certifications": [
     {
-      "slug": "teach-the-nation-to-code",
-      "name": "Teach the Nation to Code",
+      "slug": "agile-software-development",
+      "name": "Agile Software Development",
       "code": null,
-      "issuer": null,
-      "earned": "2020-01-01",
+      "issuer": "University of Minnesota, via Coursera",
+      "earned": "2023-12-21",
+      "expires": null,
+      "url": "https://coursera.org/verify/TDHPEEUAJ69S",
+      "blurb": "Iterative delivery practice, taken alongside the VLE transformation work."
+    },
+    {
+      "slug": "data-engineering-aws",
+      "name": "Data Engineering with AWS, Part 1",
+      "code": null,
+      "issuer": "LinkedIn Learning",
+      "earned": "2023-12-07",
       "expires": null,
       "url": null,
-      "blurb": "Introductory programming course taken while moving into tech from another field."
+      "credentialId": "ba9e6160e72957e13132c2cf6d690596a8a7816d365aa83842fd3f08f97be419",
+      "blurb": "A short course, and the first AWS work I did — two years before building the archive's S3 mirror."
+    },
+    {
+      "slug": "teach-the-nation-to-code",
+      "name": "TTNTC Python Level 1 Programming Course",
+      "code": null,
+      "issuer": "Teach the Nation to Code — certified training in association with the National Cyber Security Centre",
+      "earned": "2020-11-01",
+      "expires": null,
+      "url": null,
+      "blurb": "Introductory Python, taken while moving from the masters into archive work."
     },
     {
       "slug": "mta-html-css",

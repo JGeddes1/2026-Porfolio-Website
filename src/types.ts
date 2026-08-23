@@ -76,6 +76,7 @@ export interface Certification {
   earned: string | null
   expires: string | null
   url: string | null
+  credentialId?: string
   blurb: string
 }
 

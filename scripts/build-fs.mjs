@@ -180,6 +180,7 @@ const certFiles = (certsDoc.certifications ?? []).map(cert => {
     `earned  : ${cert.earned ?? 'unrecorded'}`,
     `expires : ${cert.expires ?? 'does not expire'}`,
     cert.url ? `verify  : ${cert.url}` : null,
+    cert.credentialId ? `id      : ${cert.credentialId}` : null,
     '',
     cert.blurb ?? '',
     '',
