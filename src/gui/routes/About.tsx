@@ -54,7 +54,11 @@ export default function About() {
                   <div className="mt-5 rounded-lg border border-fg-faint/25 bg-bg-panel/50 p-4">
                     <p className="font-mono text-[11px] uppercase tracking-widest text-fg-faint">Dissertation</p>
                     <p className="mt-1.5 font-medium text-fg">{entry.dissertation.title}</p>
-                    <p className="mt-2 text-sm leading-relaxed text-fg-dim">{entry.dissertation.summary}</p>
+                    <div className="mt-2 space-y-3">
+                      {entry.dissertation.summary.split('\n\n').map((para, i) => (
+                        <p key={i} className="text-sm leading-relaxed text-fg-dim">{para}</p>
+                      ))}
+                    </div>
                   </div>
                 )}
 

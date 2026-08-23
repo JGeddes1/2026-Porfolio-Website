@@ -97,15 +97,20 @@ const exe = (name, content, meta = {}) => ({
 
 const today = () => new Date().toISOString().slice(0, 10)
 
-/** Wrap prose so a text file reads like one. */
+/** Wrap prose so a text file reads like one, preserving paragraph breaks. */
 function wrapText(text, width) {
+  const paragraphs = String(text).split(/\n{2,}/)
   const out = []
-  let current = ''
-  for (const word of String(text).split(/\s+/)) {
-    if ((current + ' ' + word).trim().length > width) { out.push(current.trim()); current = word }
-    else current += ' ' + word
+
+  for (const [i, paragraph] of paragraphs.entries()) {
+    if (i > 0) out.push('')
+    let current = ''
+    for (const word of paragraph.split(/\s+/).filter(Boolean)) {
+      if ((current + ' ' + word).trim().length > width) { out.push(current.trim()); current = word }
+      else current += ' ' + word
+    }
+    if (current.trim()) out.push(current.trim())
   }
-  if (current.trim()) out.push(current.trim())
   return out
 }
 const pad = (s, n) => String(s).padEnd(n)

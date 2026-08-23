@@ -8,7 +8,7 @@
       "institution": "University of York",
       "start": "2019-09-01",
       "end": "2020-09-01",
-      "note": "Where spatial data, metadata standards and digital preservation stopped being separate subjects. The dissertation was a working system, not a paper.",
+      "note": "Where spatial data, metadata standards and digital preservation stopped being separate subjects — and where I first ran a project far enough to find out it would not work.",
       "subjects": [
         "GIS mapping (ArcGIS Pro and ArcGIS Online)",
         "Spatial analysis in GIS",
@@ -29,7 +29,7 @@
       ],
       "dissertation": {
         "title": "Technology at the 'Trowel's Edge': exploring the digitisation of single-context sheets",
-        "summary": "Archaeological excavation records a lot of structured data on paper single-context sheets, then types it up later. I built a digital alternative: a relational data model in ArcGIS Pro, published as a map system with ArcGIS Online making the data downloadable, and Survey123 forms linked into it so records could be captured in the field on a device and land in the system directly. Collector and the surrounding ESRI cloud applications tied it together."
+        "summary": "Archaeological excavation records a lot of structured data on paper single-context sheets, which then gets typed up afterwards. I built a digital alternative on ESRI's cloud stack — ArcGIS Online holding the data, a map system published from ArcGIS Pro, and Survey123 forms feeding records in from a device in the field, with Collector tying it together. There was no database of my own behind it; the data lived in ESRI's hosted layers.\n\nIt did not fully work, and the reason is the interesting part. Single-context recording depends on the Harris matrix — the stratigraphic sequence describing how every context relates to every other — and that is graph data, not spatial data. The platform was built for the second kind. I could capture the sheets; I could not represent the relationships between them, which is the part archaeologists actually need.\n\nThe conclusion was therefore negative: this stack gets you digital forms in the field, and stops short of the thing that would make it worth adopting. Establishing where a promising approach hits its ceiling is a legitimate result, and finding it took building the thing."
       }
     },
     {
