@@ -106,6 +106,7 @@ const profile = JSON.parse(await readFile(path.join(CONTENT, 'profile.json'), 'u
 const career = JSON.parse(await readFile(path.join(CONTENT, 'career.json'), 'utf8'))
 const skillsDoc = JSON.parse(await readFile(path.join(CONTENT, 'skills.json'), 'utf8'))
 const certsDoc = JSON.parse(await readFile(path.join(CONTENT, 'certifications.json'), 'utf8'))
+const eduDoc = JSON.parse(await readFile(path.join(CONTENT, 'education.json'), 'utf8'))
 
 const projectFiles = (await readdir(path.join(CONTENT, 'projects'))).filter(f => f.endsWith('.md'))
 const projects = []
@@ -173,6 +174,23 @@ const certFiles = (certsDoc.certifications ?? []).map(cert => {
   })
 })
 
+const eduFiles = (eduDoc.education ?? []).map(entry => {
+  const body = [
+    `# ${entry.qualification} ${entry.subject}`,
+    `institution : ${entry.institution}`,
+    `awarded     : ${entry.end ? String(entry.end).slice(0, 4) : 'unrecorded'}`,
+    entry.grade ? `grade       : ${entry.grade}` : null,
+    '',
+    entry.note ?? '',
+    '',
+  ].filter(l => l !== null).join('\n')
+
+  return file(`${entry.slug}.txt`, body, {
+    mtime: entry.end ?? today(),
+    meta: { kind: 'education', slug: entry.slug },
+  })
+})
+
 const contactConf = [
   '# /etc/contact.conf',
   `email    = ${profile.contact.email}`,
@@ -208,7 +226,10 @@ const fs = dir('/', [
     file('motd', `${profile.name} — ${profile.role}\n`),
   ]),
   dir('proc', [file('status', procStatus)]),
-  dir('opt', [dir('certifications', certFiles)]),
+  dir('opt', [
+    dir('certifications', certFiles),
+    dir('education', eduFiles),
+  ]),
 ])
 
 // Machine-readable resume, served at /api/resume.json and returned by `curl`
@@ -236,6 +257,10 @@ const resume = {
   certifications: (certsDoc.certifications ?? []).map(c => ({
     name: c.name, code: c.code ?? null, issuer: c.issuer, earned: c.earned, url: c.url ?? null,
   })),
+  education: (eduDoc.education ?? []).map(e => ({
+    qualification: e.qualification, subject: e.subject, institution: e.institution,
+    awarded: e.end, grade: e.grade ?? null,
+  })),
   projects: projects.map(p => ({
     slug: p.slug, title: p.title, year: p.year, role: p.role,
     status: p.status, summary: p.summary, stack: p.stack,
@@ -249,11 +274,13 @@ await writeFile(path.join(ROOT, 'public', 'api', 'resume.json'), JSON.stringify(
 await mkdir(OUT, { recursive: true })
 await writeFile(path.join(OUT, 'fs.json'), JSON.stringify({ root: fs, home: `/home/${handle}`, user: handle, host }, null, 2))
 await writeFile(path.join(OUT, 'content.json'), JSON.stringify({
-  profile, career, skills: skillsDoc.skills, projects, certifications: certsDoc.certifications ?? [],
+  profile, career, skills: skillsDoc.skills, projects,
+  certifications: certsDoc.certifications ?? [],
+  education: eduDoc.education ?? [],
 }, null, 2))
 
 const count = (n) => n.type === 'dir' ? 1 + (n.children ?? []).reduce((a, c) => a + count(c), 0) : 1
 console.log(`fs.json      ${count(fs)} nodes`)
 console.log(`content.json ${projects.length} projects, ${career.jobs.length} jobs, ${skillsDoc.skills.length} skills`)
 console.log(`resume.json  ${(JSON.stringify(resume).length / 1024).toFixed(1)} KB at /api/resume.json`)
-console.log(`             ${certFiles.length} certifications`)
+console.log(`             ${certFiles.length} certifications, ${eduFiles.length} education entries`)

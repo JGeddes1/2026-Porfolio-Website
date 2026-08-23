@@ -111,6 +111,18 @@ for (const cert of certs) {
   if (!cert.url) warn(where, 'no verification URL — a credential nobody can check is worth less')
 }
 
+// --- education -------------------------------------------------------------
+const education = JSON.parse(await readFile(path.join(CONTENT, 'education.json'), 'utf8')).education ?? []
+
+for (const entry of education) {
+  const where = `education.json[${entry.slug}]`
+  for (const key of ['qualification', 'subject', 'institution']) {
+    if (!entry[key] || isTodo(entry[key])) block(where, `${key} is missing or TODO`)
+  }
+  if (isTodo(entry.note)) warn(where, 'note is still TODO')
+  if (entry.end && !isDate(entry.end)) block(where, 'end is not a valid date')
+}
+
 // --- projects --------------------------------------------------------------
 const files = (await readdir(path.join(CONTENT, 'projects'))).filter(f => f.endsWith('.md'))
 if (files.length === 0) block('content/projects', 'no project files')

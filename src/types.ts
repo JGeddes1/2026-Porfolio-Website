@@ -79,10 +79,22 @@ export interface Certification {
   blurb: string
 }
 
+export interface Education {
+  slug: string
+  qualification: string
+  subject: string
+  institution: string
+  start: string | null
+  end: string | null
+  grade?: string
+  note: string
+}
+
 export interface Content {
   profile: Profile
   career: { jobs: Job[] }
   skills: Skill[]
   projects: Project[]
   certifications: Certification[]
+  education: Education[]
 }

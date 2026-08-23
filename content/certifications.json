@@ -2,16 +2,6 @@
   "$comment": "Certifications render as files in /opt/certifications and as a section on the GUI About page. Set `earned` to the date on the credential; leave `expires` null if it does not expire.",
   "certifications": [
     {
-      "slug": "az-900",
-      "name": "Microsoft Certified: Azure Fundamentals",
-      "code": "AZ-900",
-      "issuer": "Microsoft",
-      "earned": null,
-      "expires": null,
-      "url": "https://learn.microsoft.com/en-us/users/jamiegeddes-2323/credentials/75fea307cf559249",
-      "blurb": "Cloud concepts, core Azure services, and the pricing and governance model."
-    },
-    {
       "slug": "teach-the-nation-to-code",
       "name": "Teach the Nation to Code",
       "code": null,
@@ -20,6 +10,36 @@
       "expires": null,
       "url": null,
       "blurb": "Introductory programming course taken while moving into tech from another field."
+    },
+    {
+      "slug": "mta-html-css",
+      "name": "MTA: Introduction to Programming Using HTML and CSS",
+      "code": "MTA 98-383",
+      "issuer": "Microsoft",
+      "earned": "2018-01-01",
+      "expires": null,
+      "url": "https://www.credly.com/badges/424469fb-2775-4824-9490-7921aaa8e4de",
+      "blurb": "Taken during my Computer Science undergraduate degree."
+    },
+    {
+      "slug": "mta-html5",
+      "name": "MTA: HTML5 Application Development Fundamentals",
+      "code": "MTA 98-375",
+      "issuer": "Microsoft",
+      "earned": "2018-01-01",
+      "expires": null,
+      "url": "https://www.credly.com/badges/3ee16d3c-5be6-4d39-88a9-317acee89d5d",
+      "blurb": "Taken during my Computer Science undergraduate degree."
+    },
+    {
+      "slug": "az-900",
+      "name": "Microsoft Certified: Azure Fundamentals",
+      "code": "AZ-900",
+      "issuer": "Microsoft",
+      "earned": null,
+      "expires": null,
+      "url": "https://learn.microsoft.com/en-us/users/jamiegeddes-2323/credentials/75fea307cf559249",
+      "blurb": "Cloud concepts, core Azure services, and the pricing and governance model."
     }
   ]
 }

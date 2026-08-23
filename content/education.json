@@ -1,0 +1,24 @@
+{
+  "$comment": "Education renders as files in /opt/education and as a section on the GUI About page. Newest first.",
+  "education": [
+    {
+      "slug": "msc-digital-archaeology",
+      "qualification": "MSc",
+      "subject": "Digital Archaeology",
+      "institution": "TODO: which university?",
+      "start": null,
+      "end": "2020-01-01",
+      "note": "TODO: one line — what it covered, and how it led into the archive work."
+    },
+    {
+      "slug": "bsc-computer-science",
+      "qualification": "BSc",
+      "subject": "Computer Science",
+      "institution": "York St John University",
+      "start": "2016-08-01",
+      "end": "2019-05-01",
+      "note": "Where the programming came from, and where the two Microsoft certifications below were taken.",
+      "grade": "2:1"
+    }
+  ]
+}

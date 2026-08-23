@@ -1,4 +1,4 @@
-import { certifications, profile, skillsByCategory } from '../../lib/content'
+import { certifications, education, profile, skillsByCategory } from '../../lib/content'
 import SectionHeading from '../components/SectionHeading'
 
 const categoryLabel: Record<string, string> = {
@@ -22,6 +22,27 @@ export default function About() {
           ))}
         </div>
       </section>
+
+      {education.length > 0 && (
+        <section>
+          <SectionHeading path="/opt/education">Education</SectionHeading>
+          <ol className="space-y-5">
+            {education.map(entry => (
+              <li key={entry.slug} className="border-l-2 border-fg-faint/30 pl-5">
+                <h3 className="font-medium text-fg">
+                  {entry.qualification} {entry.subject}
+                </h3>
+                <p className="mt-1 text-sm text-accent">{entry.institution}</p>
+                <p className="mt-1 font-mono text-xs text-fg-faint">
+                  {entry.start ? `${entry.start.slice(0, 4)}–` : ''}{entry.end?.slice(0, 4) ?? ''}
+                  {entry.grade && <span className="ml-3 text-fg-dim">{entry.grade}</span>}
+                </p>
+                {entry.note && <p className="mt-2 text-sm text-fg-dim">{entry.note}</p>}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       {certifications.length > 0 && (
         <section>
