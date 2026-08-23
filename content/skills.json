@@ -189,6 +189,13 @@
       "level": 40,
       "lastUsed": "2025-11-01",
       "blurb": "Reverse proxy with automatic certificate issue and renewal"
+    },
+    {
+      "name": "azure",
+      "category": "platform",
+      "level": 25,
+      "lastUsed": "2025-06-01",
+      "blurb": "AZ-900 fundamentals — concepts and services, not production hours"
     }
   ]
 }

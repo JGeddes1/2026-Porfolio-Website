@@ -12,6 +12,7 @@ export const profile = content.profile
 export const jobs = content.career.jobs
 export const skills = content.skills
 export const projects = [...content.projects].sort((a, b) => a.order - b.order)
+export const certifications = content.certifications ?? []
 export const featured = projects.filter(p => p.featured)
 
 /** Most recent log lines across every job, newest first. */

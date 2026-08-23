@@ -1,0 +1,15 @@
+{
+  "$comment": "Certifications render as files in /opt/certifications and as a section on the GUI About page. Set `earned` to the date on the credential; leave `expires` null if it does not expire.",
+  "certifications": [
+    {
+      "slug": "az-900",
+      "name": "Microsoft Certified: Azure Fundamentals",
+      "code": "AZ-900",
+      "issuer": "Microsoft",
+      "earned": null,
+      "expires": null,
+      "url": "https://learn.microsoft.com/en-us/users/jamiegeddes-2323/credentials/75fea307cf559249",
+      "blurb": "Cloud concepts, core Azure services, and the pricing and governance model."
+    }
+  ]
+}

@@ -567,6 +567,13 @@
       "level": 40,
       "lastUsed": "2025-11-01",
       "blurb": "Reverse proxy with automatic certificate issue and renewal"
+    },
+    {
+      "name": "azure",
+      "category": "platform",
+      "level": 25,
+      "lastUsed": "2025-06-01",
+      "blurb": "AZ-900 fundamentals — concepts and services, not production hours"
     }
   ],
   "projects": [
@@ -842,6 +849,18 @@
       "repo": "https://github.com/JGeddes1",
       "url": null,
       "body": "## Problem\n\nEvery systems portfolio makes the same claim in the same bullet list, and none\nof them demonstrate anything. For a systems role, the site is a chance to show\nthe work rather than describe it.\n\n## Approach\n\nThe site presents itself as an SSH session into a VPS. Career history is written\nas log files under `/var/log/career`, skills are executables in\n`/usr/local/bin` where file size encodes proficiency and mtime is when it was\nlast used, and projects live in `/srv/projects`.\n\nThe shell is hand-rolled rather than `xterm.js`, which targets real terminals\nand would have blocked the requirement that mattered most: every path the shell\nprints is clickable, so a visitor who will not type can still reach everything.\nIt has a real tokenizer with quoting and pipelines, tab completion,\ncommand history and a filesystem walker, so `grep -i automated\n/var/log/career/*` genuinely searches every job at once.\n\nThe hard constraint was that the metaphor must never cost a visitor the\ninformation. There are two modes reading one content source: the terminal, and\na conventional site reached with `startx`. Mobile, reduced-motion and anything\nwithout JavaScript get the conventional site by default. Every route is\nprerendered to static HTML, so crawlers and CV scrapers see full text rather\nthan an empty shell.\n\nContent is authored once in `/content` and compiled into both a virtual\nfilesystem for the terminal and structured data for the GUI. A validator fails\nthe build on placeholder text, invalid dates and broken image references.\n\nReact, TypeScript, Vite and Tailwind, built to static files.\n\n## Outcome\n\nAround 85 KB of JavaScript gzipped, with the entire shell costing five of them.\nBoot sequence runs in 2.2 seconds and is skippable from the first frame."
+    }
+  ],
+  "certifications": [
+    {
+      "slug": "az-900",
+      "name": "Microsoft Certified: Azure Fundamentals",
+      "code": "AZ-900",
+      "issuer": "Microsoft",
+      "earned": null,
+      "expires": null,
+      "url": "https://learn.microsoft.com/en-us/users/jamiegeddes-2323/credentials/75fea307cf559249",
+      "blurb": "Cloud concepts, core Azure services, and the pricing and governance model."
     }
   ]
 }

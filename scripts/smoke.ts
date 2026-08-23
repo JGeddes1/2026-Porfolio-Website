@@ -118,6 +118,9 @@ check('curl rejects other hosts', 'curl example.com', o => o.includes('Could not
 check('wget offers the cv', 'wget resume.pdf', o => o.includes('200 OK'))
 
 // --- man ------------------------------------------------------------------
+check('certifications mount', 'ls /opt/certifications', o => o.includes('az-900'))
+check('certification file reads', 'cat /opt/certifications/az-900.txt', o =>
+  o.includes('Azure Fundamentals') && o.includes('verify'))
 check('man lists topics', 'man', o => o.includes('career') && o.includes('skills'))
 check('man on a topic', 'man career', o => o.includes('CAREER(7)') && o.includes('WARN'))
 check('man on a command', 'man grep', o => o.includes('GREP(1)') && o.includes('SYNOPSIS'))

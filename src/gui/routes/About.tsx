@@ -1,4 +1,4 @@
-import { profile, skillsByCategory } from '../../lib/content'
+import { certifications, profile, skillsByCategory } from '../../lib/content'
 import SectionHeading from '../components/SectionHeading'
 
 const categoryLabel: Record<string, string> = {
@@ -22,6 +22,43 @@ export default function About() {
           ))}
         </div>
       </section>
+
+      {certifications.length > 0 && (
+        <section>
+          <SectionHeading path="/opt/certifications">Certifications</SectionHeading>
+          <ul className="space-y-4">
+            {certifications.map(cert => (
+              <li key={cert.slug} className="rounded-lg border border-fg-faint/25 bg-bg-panel/50 p-5">
+                <div className="flex flex-wrap items-baseline gap-x-3">
+                  <h3 className="font-medium text-fg">{cert.name}</h3>
+                  {cert.code && (
+                    <span className="rounded border border-fg-faint/30 px-1.5 py-0.5 font-mono text-[11px] text-fg-dim">
+                      {cert.code}
+                    </span>
+                  )}
+                  {cert.earned && (
+                    <span className="ml-auto font-mono text-xs text-fg-faint">
+                      {new Date(cert.earned).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })}
+                    </span>
+                  )}
+                </div>
+                <p className="mt-2 text-sm text-fg-dim">{cert.blurb}</p>
+                <p className="mt-1 font-mono text-xs text-fg-faint">{cert.issuer}</p>
+                {cert.url && (
+                  <a
+                    href={cert.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-block text-sm text-accent-2 underline underline-offset-2 hover:text-accent"
+                  >
+                    Verify credential →
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section>
         <SectionHeading path="/usr/local/bin">Skills</SectionHeading>

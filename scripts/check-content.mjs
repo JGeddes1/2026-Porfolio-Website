@@ -95,6 +95,22 @@ if (skills?.every(s => s.level >= 60)) {
   warn('skills.json', 'every skill is 60+ — a flat honest range reads better than an all-strong one')
 }
 
+// --- certifications --------------------------------------------------------
+const certs = JSON.parse(await readFile(path.join(CONTENT, 'certifications.json'), 'utf8')).certifications ?? []
+
+for (const cert of certs) {
+  const where = `certifications.json[${cert.slug}]`
+  for (const key of ['name', 'issuer']) {
+    if (!cert[key] || isTodo(cert[key])) block(where, `${key} is missing or TODO`)
+  }
+  if (!cert.earned) warn(where, 'earned date is not recorded — it shows as "unrecorded" in /opt/certifications')
+  else if (!isDate(cert.earned)) block(where, 'earned is not a valid date')
+  if (cert.expires && !isDate(cert.expires)) block(where, 'expires must be a date or null')
+  if (cert.expires && new Date(cert.expires) < new Date()) warn(where, 'this certification has expired')
+  if (cert.url && !/^https:\/\//.test(cert.url)) warn(where, 'verification URL should be https')
+  if (!cert.url) warn(where, 'no verification URL — a credential nobody can check is worth less')
+}
+
 // --- projects --------------------------------------------------------------
 const files = (await readdir(path.join(CONTENT, 'projects'))).filter(f => f.endsWith('.md'))
 if (files.length === 0) block('content/projects', 'no project files')

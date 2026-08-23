@@ -68,9 +68,21 @@ export interface Profile {
   system: { os: string, kernel: string, shell: string, uptimeSince: string }
 }
 
+export interface Certification {
+  slug: string
+  name: string
+  code: string | null
+  issuer: string
+  earned: string | null
+  expires: string | null
+  url: string | null
+  blurb: string
+}
+
 export interface Content {
   profile: Profile
   career: { jobs: Job[] }
   skills: Skill[]
   projects: Project[]
+  certifications: Certification[]
 }
