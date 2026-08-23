@@ -338,7 +338,7 @@ Net: the site ships with **zero generated media**. Everything is code or real wo
 - **P0 — assets:** Jamie collects project screenshots into `public/media/projects/<slug>/`. No external deadline.
 - **P1 — skeleton:** DONE 2026-08-20. repo, stack, palette, fonts, content JSON schema, fs.json builder.
 - **P2 — shell core:** DONE 2026-08-20. input loop, history, tab completion, Tier 1 commands, filesystem walk. Ugly but functional.
-- **P3 — content:** real bio, career logs, skills, 3-5 projects written up.
+- **P3 — content:** DONE 2026-08-23. Real bio, career logs across five roles, 27 skills, eleven projects written up. Validator reports 0 blocking.
 - **P4 — boot + polish:** DONE 2026-08-20. boot sequence, matrix rain, typewriter, CRT layer, clickable output.
 - **P5 — GUI mode:** DONE 2026-08-22. static routes, cards, timeline, `startx` transition, mobile default.
 - **P6 — onboarding:** DONE 2026-08-22. hint bar, `tour`, first-visit overlay, idle nudge.
@@ -352,17 +352,20 @@ Net: the site ships with **zero generated media**. Everything is code or real wo
 | # | Question | Leaning |
 |---|---|---|
 | 1 | ~~Framework~~ | **LOCKED: React + Vite + TS + Tailwind + `vite-react-ssg`** |
-| 2 | Accent hue: green / amber / cyan | Muted green `#4ADE80` |
-| 3 | Real employer names + dates? | Yes, if NDA-safe |
+| 2 | ~~Accent hue~~ | **DECIDED: muted green `#4ADE80`** |
+| 3 | ~~Real employer names + dates?~~ | **DECIDED: real names, real dates** |
 | 4 | ~~Pipe support depth~~ | **DONE: real tokenizer, quotes + n-stage pipelines** |
 | 5 | ~~CRT curvature~~ | **Cut. Scanlines + vignette shipped, toggled by `crt on\|off`** |
 | 6 | ~~Idle matrix screensaver~~ | **DONE: 90s, ambient variant** |
-| 7 | Project count + slugs | Needed to scaffold `/srv/projects` |
+| 7 | ~~Project count + slugs~~ | **DONE: eleven, real slugs** |
 | 8 | Domain name | TBD |
 | 9 | Analytics (Plausible / none) | Plausible, self-host |
 | 10 | Blog / `/var/log/thoughts`? | Phase 2, post-launch |
 | 11 | **Backup retention: did we extend it?** Docs show snapshots 1mo / tape 3mo; recoverable history was ~3 years. Jamie believes the policy was changed — needs confirming before it goes on the DR page. | Unverified, deliberately omitted |
-| 12 | Free 10th project slot after merging S3 into the API project | Open |
+| 12 | ~~Free project slot~~ | **FILLED: Bouldering Beta and Marketplace Watcher** |
+| 13 | **Repo name — blocks deploy.** `JGeddes1.github.io` (root, no `base`) vs a project repo (subpath, needs `base`; current folder name contains the "Porfolio" typo) | Recommend the user site |
+| 14 | Language the Marketplace Watcher is written in | Jamie to confirm |
+| 15 | Publish a CV at `public/media/resume.pdf`? Current copy predates the System Officer role and carries personal contact details | Held in `private/` |
 
 ---
 
