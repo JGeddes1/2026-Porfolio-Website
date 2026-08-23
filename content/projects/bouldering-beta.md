@@ -19,6 +19,10 @@ images:
     alt: Fuzzy search matching the query "kronos" to the Evolv Kronos
   - src: /media/projects/bouldering-beta/04-sizes.png
     alt: EU and UK size filters showing only sizes actually in stock
+  - src: /media/projects/bouldering-beta/05-poster.png
+    alt: Printed Bouldering Beta poster with climbing wall artwork, feature list and a QR code
+  - src: /media/projects/bouldering-beta/06-card.png
+    alt: Printed Bouldering Beta business card with QR code and strapline
 ---
 
 ## Problem
@@ -73,9 +77,21 @@ That list is why this project matters more than the site did. Working through it
 meant owning every layer between a git push and a stranger loading a page over
 TLS.
 
-I also designed the branding — a logo, a poster and business cards — because a
-comparison site nobody has heard of has a marketing problem before it has a
-technical one.
+## Getting it in front of people
+
+A comparison site nobody has heard of has a marketing problem before it has a
+technical one, so I treated that as part of the build rather than something to
+worry about later.
+
+I designed the identity — the climbing shoe mark, the orange and charcoal
+palette — and had posters and business cards printed, both carrying a QR code
+straight to **boulderingbeta.co.uk**. Physical collateral for a website sounds
+like a category error until you remember where climbers actually are: standing
+at a wall, about to notice their shoes are worn through.
+
+It is also the reason the shutdown below was a judgement rather than a
+withdrawal. The thing had a domain, an identity and a route to real people. What
+it could not have was a business model.
 
 ## Outcome
 
