@@ -65,7 +65,7 @@ export default function TerminalMount() {
           <button
             onClick={exitToGui}
             title="Switch to the standard website"
-            className="fixed top-3 right-3 z-30 rounded border border-fg-faint bg-bg/90 px-3 py-1.5 text-xs text-fg-dim backdrop-blur transition-colors hover:border-accent hover:text-accent"
+            className="fixed top-3 right-3 z-30 rounded border border-accent/70 bg-bg/90 px-3 py-1.5 text-xs font-medium text-accent backdrop-blur transition-colors hover:border-accent hover:bg-accent/15"
           >
             Normal website →
           </button>
