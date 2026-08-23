@@ -5,7 +5,7 @@ year: 2025
 role: Sole author and implementer
 status: live
 featured: false
-order: 8
+order: 6
 summary: Writing the archive's disaster recovery plan turned up the thing worth finding — that recoverable history was far shorter than anyone assumed.
 stack: [Cloudflare, Linux, NFS, TLS]
 repo:

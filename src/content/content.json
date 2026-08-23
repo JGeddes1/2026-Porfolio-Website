@@ -553,6 +553,20 @@
       "level": 50,
       "lastUsed": "2025-02-20",
       "blurb": "Preservation formats, GML 3.2 conversion and metadata validation for archived spatial data"
+    },
+    {
+      "name": "github-actions",
+      "category": "tooling",
+      "level": 50,
+      "lastUsed": "2026-08-20",
+      "blurb": "Continuous deployment to a VPS, driven from push"
+    },
+    {
+      "name": "caddy",
+      "category": "platform",
+      "level": 40,
+      "lastUsed": "2025-11-01",
+      "blurb": "Reverse proxy with automatic certificate issue and renewal"
     }
   ],
   "projects": [
@@ -621,22 +635,29 @@
       "body": "## Problem\n\nArchive work means moving large files — converting them, and copying between the\norganisation's NFS filestores. Staff working from home were doing this over the\nVPN, so every transfer left the network, came back in, and crossed several\nswitches and routers on the way. File conversions and downloads that are routine\nin the office were taking long enough to interfere with the working day.\n\nThe instinct in this situation is to ask for more bandwidth. That would not have\nhelped: the problem was the path, not the pipe.\n\n## Approach\n\nRather than move the data to the people, move the people to the data. I proposed\na Windows Server remote desktop sitting inside the network, so a user at home\nworks as though they are on site and transfers happen local to the filestore,\nwith scratch space on the same physical host.\n\nSpecified and rolled out with university ITS, who built it with me. I have since\ntaken sole ownership — accounts, software updates and capacity planning.\n\nSizing was done from evidence rather than guesswork: watching real user\nworkloads in Task Manager to see what CPU and GPU the work actually needed, then\nphasing people onto the server in stages to confirm it held under growing load.\nIt did, at every stage.\n\nAround fifteen staff use it.\n\n## Outcome\n\nTransfers that previously crossed the VPN now stay inside the network.\n\nThe interesting failure came after rollout. Under concurrent use the server\nslowed badly, and the obvious suspect — CPU — was not the cause. The scratch\ndrive was saturating on disk I/O; several users writing large files to one\nvolume had made the disk the ceiling. Adding a second physical drive and\nsplitting users across the two removed the contention.\n\nThat distinction is the part worth keeping: the symptom looked like an\nunderpowered machine, and the cause was one busy spindle."
     },
     {
-      "title": "Tabby SFTP Plugin",
-      "slug": "tabby-sftp-plugin",
-      "year": 2026,
-      "role": "Sole developer",
-      "status": "internal",
-      "featured": false,
+      "title": "Bouldering Beta",
+      "slug": "bouldering-beta",
+      "year": 2025,
+      "role": "Sole developer, from scrape to TLS",
+      "status": "retired",
+      "featured": true,
       "order": 4,
-      "summary": "A colleague could not use the standard SFTP clients because none of them offer a dark mode; rather than tell them to cope, I built one that does.",
+      "summary": "A full-stack climbing shoe price comparison site — scraper, API, front end, and every piece of infrastructure underneath it. Shut down deliberately once the economics proved unworkable.",
       "stack": [
-        "TypeScript",
-        "Tabby",
-        "SFTP"
+        "React",
+        "Vite",
+        "Tailwind",
+        "Express",
+        "PostgreSQL",
+        "Docker",
+        "GitHub Actions",
+        "Caddy",
+        "Cloudflare",
+        "Linux"
       ],
       "repo": null,
       "url": null,
-      "body": "## Problem\n\nA colleague needed a dark interface to work comfortably — an accessibility\nrequirement, not a preference. The usual SFTP clients do not accommodate it:\nneither FileZilla nor WinSCP ships a dark mode.\n\nThey also each have half of what the work needed. FileZilla has the two-pane\nlayout people are used to. WinSCP has copy and paste. Neither handles the case\nthat comes up constantly: opening a remote file, editing it, and saving it back\nwithout a manual re-upload.\n\n## Approach\n\nTabby is a terminal application with a plugin system, and it is themeable — so\nthe accessibility requirement was solved by the host application, leaving me to\nbuild the client itself.\n\nThe plugin is a full SFTP browser written in TypeScript, built to what the user\nactually asked for:\n\n- The two-pane FileZilla-style layout they already knew\n- Copy and paste, taken from WinSCP's behaviour rather than reinvented\n- **Open in editor with save-through** — edit a remote file locally, save, and\n  the change goes back to the server with no re-upload step\n\n## Outcome\n\nIn internal use. It may be released publicly later.\n\nThe requirement that drove it is worth restating, because it is easy to file as\na cosmetic request: someone could not do their job with the available tools, and\nthe fix was a few days of work rather than a workaround they would have carried\nindefinitely."
+      "body": "## Problem\n\nClimbing shoes are sold across a lot of retailers at prices that move constantly,\nand finding the cheapest pair of a specific model means opening a dozen tabs.\nThe information exists; it is just scattered.\n\n## Approach\n\nBuilt end to end, and the interesting half was not the application.\n\n**The application.** A scraper collects listings from climbing retailers, and\nprices land in PostgreSQL. An Express API serves them, and a React front end\nbuilt with Vite and Tailwind compares a given shoe across every retailer holding\nit.\n\n**The infrastructure**, which is what I actually got out of the project:\n\n- **Docker** for the whole stack, so the thing that ran locally was the thing\n  that ran in production\n- **GitHub Actions** deploying automatically on push, driving an `up.sh` script\n  on the server — my first proper continuous deployment rather than copying\n  files\n- **A VPS I provisioned and hardened myself**, rather than a platform that hides\n  the server from you\n- **A real domain bought through Cloudflare**, with DNS I had to understand\n  rather than click through\n- **HTTPS via Caddy**, which handles certificate issue and renewal\n\nThat list is the reason this project matters more than the site did. Working\nthrough it meant owning every layer between a git push and a stranger loading a\npage over TLS.\n\n## Outcome\n\nIt worked, and I shut it down.\n\nThe only route to revenue was affiliate marketing, and the affiliate programmes\nfor the brands worth comparing would not accept a site without traffic numbers I\ndid not have. That is a chicken-and-egg barrier rather than a problem to solve\nharder: running costs were real and accumulating, the path to covering them was\ngated on scale I had no cheap way to reach, and continuing would have been\nsentiment rather than judgement.\n\nKilling it was the right call, and the infrastructure work carried straight into\nmy day job — the Docker, deployment and TLS habits here are the same ones now\nkeeping an archive online."
     },
     {
       "title": "Database Backup Automation",
@@ -662,22 +683,23 @@
       "body": "## Problem\n\nWhen I moved into the System Officer role, database backups across all three\nengines the organisation runs — Oracle, PostgreSQL and MySQL — were a manual\nroutine. Somebody had to remember, and somebody had to do it.\n\nManual backups fail in a specific way. They do not stop working loudly; they get\nskipped on a busy week, then a busier one, and the gap is only found at the\npoint where it matters most. For a national archive, the backup is not a\nconvenience.\n\n## Approach\n\nScripted the lot, one job per engine, scheduled with cron.\n\nDumps are compressed and written to NFS storage, into a directory structure the\nscripts build themselves — year and month folders created automatically as they\nare needed. A scheme that organises itself has no annual maintenance step to\nforget, and nothing accumulates in one flat directory until it is unmanageable.\n\n**Every job reports to Slack.** Each has its own webhook and its own bot, so a\nresult is attributable at a glance rather than arriving as an anonymous alert,\nand everything is written to a log file as well. This is the part that makes the\nrest worth having: an unmonitored backup job is a manual backup with extra\nsteps, because nobody finds out it stopped.\n\nBackups land in more than one place. Alongside the primary NFS copy there is an\noffsite NFS server in another country and a copy on the university campus, with\ntape behind that. Past roughly eighteen months, tape is the only remaining copy.\n\nRetention currently prunes beyond five years, which is due a review against the\nformal retention policy rather than left at a number that seemed reasonable.\n\n## Outcome\n\nNo manual step remains. Backups happen because the schedule says so, and if one\nfails, Slack says so.\n\n**A restore has been performed from these backups and completed cleanly.** That\nmatters more than any other sentence on this page: an untested backup is a\nhope, not a recovery plan, and most backup systems have never actually been\nasked the question."
     },
     {
-      "title": "Tabby Server Health Plugin",
-      "slug": "tabby-server-health",
-      "year": 2026,
-      "role": "Personal project",
-      "status": "internal",
+      "title": "Disaster Recovery and Edge Hardening",
+      "slug": "disaster-recovery",
+      "year": 2025,
+      "role": "Sole author and implementer",
+      "status": "live",
       "featured": false,
       "order": 6,
-      "summary": "A terminal panel showing CPU, memory load and uptime, so checking a server's state does not mean interrupting whatever is already on screen.",
+      "summary": "Writing the archive's disaster recovery plan turned up the thing worth finding — that recoverable history was far shorter than anyone assumed.",
       "stack": [
-        "TypeScript",
-        "Tabby",
-        "Linux"
+        "Cloudflare",
+        "Linux",
+        "NFS",
+        "TLS"
       ],
       "repo": null,
       "url": null,
-      "body": "## Problem\n\nChecking whether a server is healthy usually means running `top`, reading it,\nand quitting out — which takes over the terminal you were already working in.\nDoing that repeatedly while watching a machine under load is a small, constant\ninterruption.\n\n## Approach\n\nA Tabby plugin that polls `top` every few seconds and surfaces the parts worth\nglancing at: CPU, memory load and uptime.\n\nDeliberately a reader rather than an agent. It shells out to a tool that is\nalready on every machine, so there is nothing to install on the servers being\nwatched and nothing new to keep patched.\n\nWritten in TypeScript, for my own use.\n\n## Outcome\n\nPersonal tooling, used day to day. The pairing with the SFTP plugin is not an\naccident — once you have written one Tabby plugin, the terminal becomes a\nreasonable place to put small tools that would otherwise be another window."
+      "body": "## Problem\n\nThe organisation had no written disaster recovery plan. Backups existed and\nservices ran, but the question a DR plan actually answers — what do we do, in\nwhat order, and what can we get back — had not been written down.\n\nIts public services also sit on the open internet, as a national archive's have\nto, and were taking the traffic that implies.\n\n## Approach\n\nWrote the plan, which meant first establishing what was true rather than what\nwas assumed.\n\n**That investigation produced the important finding.** Working through what was\nactually recoverable showed that no stored data went back more than about three\nyears, and that anything older lived only on tape — slow to recover and awkward\nto work with under pressure. The gap between the assumed recovery position and\nthe real one was the single most valuable output of the exercise, and it is the\nreason DR plans are worth writing even when nothing is broken.\n\nThe plan documents the tiers that protect production data, run jointly with the\nUniversity of York's IT Services and off-site partners: daily snapshots of the\nmain production server retained for a month, tape backups retained for three\nmonths, an off-site NFS copy held in another country, and a further copy on the\nuniversity campus.\n\nAlongside the plan, tightened the Cloudflare rules protecting public services\nagainst hostile traffic, and took over TLS certificate renewal and configuration\nacross the estate so it is a maintained process rather than a recurring\nsurprise.\n\n## Outcome\n\nA written plan that reflects the real recovery position, not an optimistic one,\nand a documented account of where the gaps are — which is what makes them\nfixable rather than latent.\n\nThe retention and tape findings continue to inform how backups are structured.\nAn organisation that knows it can only reach back three years can decide whether\nthat is acceptable. One that assumes it can reach back further cannot."
     },
     {
       "title": "Archiving Toolkit",
@@ -699,23 +721,40 @@
       "body": "## Problem\n\nPreparing a deposit for long-term archiving involves a lot of checking that a\nperson is bad at and a computer is good at. Attribute fields have to match the\nsupplied metadata. Filenames have to meet the archive's standards. GIS material\nhas to reach a preservation format, with images for the website.\n\nDone by hand, all of it is slow, and all of it is the kind of work where\nattention drifts on the two hundredth file.\n\n## Approach\n\nRather than one large application, several small tools that each remove one\nrepetitive job:\n\n- **GIS metadata checker** — reads the attribute fields in the supplied files,\n  compares them against the metadata provided with the deposit, and highlights\n  what is missing. The check that previously meant opening files and reading\n  across two sources.\n- **Filename normaliser** — brings filenames up to ADS standards, stripping\n  spaces, exclamation marks, plus signs and the other characters that cause\n  trouble later in a preservation pipeline.\n- **GIS preservation exporter** — converts GIS formats to GML 3.2 and generates\n  the screenshots the website needs, collapsing a manual conversion into a run.\n\nWritten in Python and packaged as executables, so colleagues who do not\nprogram could run them without a Python environment to set up. Distribution\nmatters as much as the tool: something that requires a runtime to be installed\nfirst will not be used by the people it was written for.\n\n## Outcome\n\nThe checking and conversion steps that dominated deposit preparation became\nthings you run rather than things you do. The GIS tools are still in use by the\narchive team.\n\nThe honest part is what happened to the rest. Several of the tools are now\ndeprecated, and the ones that survive are mostly used by longer-serving\narchivists — newer staff do not know they exist. The tooling outlasted the\nknowledge of it, which is a documentation and handover problem rather than a\ntechnical one, and a mistake I would not repeat: shipping a tool is not the same\nas embedding it.\n\nThis is also the work that changed my career. It was built during a Digital\nArchives Assistant role — nominally data entry — and showing that the team's\nrepetitive work could be automated is what led to the System Officer post."
     },
     {
-      "title": "Disaster Recovery and Edge Hardening",
-      "slug": "disaster-recovery",
-      "year": 2025,
-      "role": "Sole author and implementer",
-      "status": "live",
+      "title": "Tabby SFTP Plugin",
+      "slug": "tabby-sftp-plugin",
+      "year": 2026,
+      "role": "Sole developer",
+      "status": "internal",
       "featured": false,
       "order": 8,
-      "summary": "Writing the archive's disaster recovery plan turned up the thing worth finding — that recoverable history was far shorter than anyone assumed.",
+      "summary": "A colleague could not use the standard SFTP clients because none of them offer a dark mode; rather than tell them to cope, I built one that does.",
       "stack": [
-        "Cloudflare",
-        "Linux",
-        "NFS",
-        "TLS"
+        "TypeScript",
+        "Tabby",
+        "SFTP"
       ],
       "repo": null,
       "url": null,
-      "body": "## Problem\n\nThe organisation had no written disaster recovery plan. Backups existed and\nservices ran, but the question a DR plan actually answers — what do we do, in\nwhat order, and what can we get back — had not been written down.\n\nIts public services also sit on the open internet, as a national archive's have\nto, and were taking the traffic that implies.\n\n## Approach\n\nWrote the plan, which meant first establishing what was true rather than what\nwas assumed.\n\n**That investigation produced the important finding.** Working through what was\nactually recoverable showed that no stored data went back more than about three\nyears, and that anything older lived only on tape — slow to recover and awkward\nto work with under pressure. The gap between the assumed recovery position and\nthe real one was the single most valuable output of the exercise, and it is the\nreason DR plans are worth writing even when nothing is broken.\n\nThe plan documents the tiers that protect production data, run jointly with the\nUniversity of York's IT Services and off-site partners: daily snapshots of the\nmain production server retained for a month, tape backups retained for three\nmonths, an off-site NFS copy held in another country, and a further copy on the\nuniversity campus.\n\nAlongside the plan, tightened the Cloudflare rules protecting public services\nagainst hostile traffic, and took over TLS certificate renewal and configuration\nacross the estate so it is a maintained process rather than a recurring\nsurprise.\n\n## Outcome\n\nA written plan that reflects the real recovery position, not an optimistic one,\nand a documented account of where the gaps are — which is what makes them\nfixable rather than latent.\n\nThe retention and tape findings continue to inform how backups are structured.\nAn organisation that knows it can only reach back three years can decide whether\nthat is acceptable. One that assumes it can reach back further cannot."
+      "body": "## Problem\n\nA colleague needed a dark interface to work comfortably — an accessibility\nrequirement, not a preference. The usual SFTP clients do not accommodate it:\nneither FileZilla nor WinSCP ships a dark mode.\n\nThey also each have half of what the work needed. FileZilla has the two-pane\nlayout people are used to. WinSCP has copy and paste. Neither handles the case\nthat comes up constantly: opening a remote file, editing it, and saving it back\nwithout a manual re-upload.\n\n## Approach\n\nTabby is a terminal application with a plugin system, and it is themeable — so\nthe accessibility requirement was solved by the host application, leaving me to\nbuild the client itself.\n\nThe plugin is a full SFTP browser written in TypeScript, built to what the user\nactually asked for:\n\n- The two-pane FileZilla-style layout they already knew\n- Copy and paste, taken from WinSCP's behaviour rather than reinvented\n- **Open in editor with save-through** — edit a remote file locally, save, and\n  the change goes back to the server with no re-upload step\n\n## Outcome\n\nIn internal use. It may be released publicly later.\n\nThe requirement that drove it is worth restating, because it is easy to file as\na cosmetic request: someone could not do their job with the available tools, and\nthe fix was a few days of work rather than a workaround they would have carried\nindefinitely."
+    },
+    {
+      "title": "Tabby Server Health Plugin",
+      "slug": "tabby-server-health",
+      "year": 2026,
+      "role": "Personal project",
+      "status": "internal",
+      "featured": false,
+      "order": 9,
+      "summary": "A terminal panel showing CPU, memory load and uptime, so checking a server's state does not mean interrupting whatever is already on screen.",
+      "stack": [
+        "TypeScript",
+        "Tabby",
+        "Linux"
+      ],
+      "repo": null,
+      "url": null,
+      "body": "## Problem\n\nChecking whether a server is healthy usually means running `top`, reading it,\nand quitting out — which takes over the terminal you were already working in.\nDoing that repeatedly while watching a machine under load is a small, constant\ninterruption.\n\n## Approach\n\nA Tabby plugin that polls `top` every few seconds and surfaces the parts worth\nglancing at: CPU, memory load and uptime.\n\nDeliberately a reader rather than an agent. It shells out to a tool that is\nalready on every machine, so there is nothing to install on the servers being\nwatched and nothing new to keep patched.\n\nWritten in TypeScript, for my own use.\n\n## Outcome\n\nPersonal tooling, used day to day. The pairing with the SFTP plugin is not an\naccident — once you have written one Tabby plugin, the terminal becomes a\nreasonable place to put small tools that would otherwise be another window."
     },
     {
       "title": "This Site",

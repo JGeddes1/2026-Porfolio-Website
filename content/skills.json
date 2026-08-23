@@ -175,6 +175,20 @@
       "level": 50,
       "lastUsed": "2025-02-20",
       "blurb": "Preservation formats, GML 3.2 conversion and metadata validation for archived spatial data"
+    },
+    {
+      "name": "github-actions",
+      "category": "tooling",
+      "level": 50,
+      "lastUsed": "2026-08-20",
+      "blurb": "Continuous deployment to a VPS, driven from push"
+    },
+    {
+      "name": "caddy",
+      "category": "platform",
+      "level": 40,
+      "lastUsed": "2025-11-01",
+      "blurb": "Reverse proxy with automatic certificate issue and renewal"
     }
   ]
 }

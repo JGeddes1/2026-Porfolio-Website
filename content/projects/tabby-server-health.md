@@ -5,7 +5,7 @@ year: 2026
 role: Personal project
 status: internal
 featured: false
-order: 6
+order: 9
 summary: A terminal panel showing CPU, memory load and uptime, so checking a server's state does not mean interrupting whatever is already on screen.
 stack: [TypeScript, Tabby, Linux]
 repo:

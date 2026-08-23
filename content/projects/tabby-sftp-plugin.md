@@ -5,7 +5,7 @@ year: 2026
 role: Sole developer
 status: internal
 featured: false
-order: 4
+order: 8
 summary: A colleague could not use the standard SFTP clients because none of them offer a dark mode; rather than tell them to cope, I built one that does.
 stack: [TypeScript, Tabby, SFTP]
 repo:
