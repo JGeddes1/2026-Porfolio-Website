@@ -29,6 +29,7 @@ function run(input: string): string {
       setCwd: (p) => { prevCwd = cwd; cwd = p },
       clear: () => {}, exitToGui: () => {}, startTour: () => {}, run: () => {},
       toggleCrt: () => true, playMatrix: () => {},
+      openEditor: (name: string, content: string) => { opened = { name, content } },
     }
     const result = command.run(stage.args, ctx)
     if (i === pipeline.length - 1) out = toText(result.lines)
@@ -46,6 +47,7 @@ const projectsDir = getNode(fs.root, '/srv/projects')
 const someProject = projectsDir?.children?.[0]?.name ?? ''
 const otherSkill = binDir?.children?.[1]?.name ?? ''
 
+let opened: { name: string, content: string } | null = null
 let failures = 0
 function check(label: string, input: string, assertion: (out: string) => boolean) {
   const out = run(input)
@@ -125,6 +127,10 @@ check('man on unknown fails', 'man nonsense', o => o.includes('No manual entry')
 check('sudo refuses', 'sudo rm -rf /', o => o.includes('not in the sudoers file'))
 check('rm -rf / refuses', 'rm -rf /', o => o.includes('preserve-root'))
 check('vim traps you', 'vim', o => o.includes('VIM'))
+check('nano opens a real file', 'nano /etc/contact.conf', () =>
+  opened?.name === '/etc/contact.conf' && opened.content.includes('email'))
+check('nano on a directory errors', 'nano /etc', o => o.includes('Is a directory'))
+check('nano with no file opens a buffer', 'nano', () => opened?.name === 'New Buffer')
 check('escaping vim works', ':q!', o => o.includes('escaped'))
 check('sl draws a train', 'sl', o => o.includes('You meant ls'))
 check('fortune says something', 'fortune', o => o.length > 20)

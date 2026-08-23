@@ -52,6 +52,8 @@ export interface CommandContext {
   toggleCrt: (on?: boolean) => boolean
   /** Replay the matrix cascade as a temporary overlay. */
   playMatrix: () => void
+  /** Open a file in the nano-style read-only viewer. */
+  openEditor: (name: string, content: string) => void
 }
 
 export interface Command {

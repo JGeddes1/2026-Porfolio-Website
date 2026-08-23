@@ -162,7 +162,7 @@ Achievements become log lines. `grep` over them actually works. This is the demo
 > registered command to catch a page that throws.
 
 **Tier 3 — easter eggs**
-`sudo <anything>` → `visitor is not in the sudoers file. This incident has been reported.` · `rm -rf /` → mock refusal + reformat gag, no real damage · `sl` → ASCII train · `vim` → "how do I exit" joke, `:q!` works · `fortune` · `cowsay` · `htop` → animated fake load · `ping` · `matrix` → replay rain · `ssh <anything>` → permission denied (publickey) · `nano` → works better than vim, obviously
+`sudo <anything>` → `visitor is not in the sudoers file. This incident has been reported.` · `rm -rf /` → mock refusal + reformat gag, no real damage · `sl` → ASCII train · `vim` → "how do I exit" joke, `:q!` works · `fortune` · `cowsay` · `htop` → animated fake load · `ping` · `matrix` → replay rain · `ssh <anything>` → permission denied (publickey) · `nano` → **actually works**: opens any file in a read-only nano pane with real chrome, line numbers and a working `^X`. `vim`'s joke is that you cannot leave, so `nano` had to genuinely work or the pair is just two gags.
 
 **Shell mechanics that must be right or the whole illusion dies:**
 - **Tab completion** for commands and paths (with common-prefix + double-tab listing).

@@ -1,5 +1,6 @@
 import type { Command } from '../output'
-import { line, ok, seg } from '../output'
+import { fail, line, ok, seg } from '../output'
+import { getNode, resolvePath } from '../fs'
 
 /** Easter eggs — DESIGN.md §5, Tier 3. Hidden from `help`; discoverable by instinct. */
 
@@ -58,16 +59,25 @@ export const writeQuit: Command = { ...quit, name: ':wq' }
 
 export const nano: Command = {
   name: 'nano',
-  summary: 'open a friendlier editor',
-  hidden: true,
-  run: () => ok([
-    line(seg('  GNU nano 7.2', 'text-fg-dim')),
-    line(''),
-    line(seg('  Read-only file system — but at least you know how to leave.', 'text-fg-dim')),
-    line(''),
-    line(seg('^X', 'bg-fg-dim text-bg'), seg(' Exit  ', 'text-fg-dim'),
-         seg('^O', 'bg-fg-dim text-bg'), seg(' Write Out', 'text-fg-dim')),
-  ]),
+  summary: 'open a file in a working editor',
+  usage: 'nano [file]',
+  run(args, ctx) {
+    const target = args[0]
+
+    if (!target) {
+      ctx.openEditor('New Buffer', '')
+      return ok()
+    }
+
+    const path = resolvePath(ctx.cwd, target, ctx.fs.home)
+    const node = getNode(ctx.fs.root, path)
+
+    if (node?.type === 'dir') return fail(`nano: ${target}: Is a directory`)
+
+    // Real nano opens a new buffer for a path that does not exist yet.
+    ctx.openEditor(path, node?.content ?? '')
+    return ok()
+  },
 }
 
 export const sl: Command = {

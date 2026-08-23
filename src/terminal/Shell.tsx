@@ -8,6 +8,7 @@ import { line, seg, text, toText, type CommandContext, type Line } from './outpu
 import { tourOutro, tourSteps } from './tour'
 import MatrixRain from './MatrixRain'
 import Welcome from './Welcome'
+import Editor from './Editor'
 import CommandPalette from './CommandPalette'
 import { hasBeenWelcomed, isTouch, markWelcomed } from '../lib/mode'
 import content from '../content/content.json'
@@ -37,6 +38,7 @@ export default function Shell({ fs, onExitToGui }: Props) {
   const [welcome, setWelcome] = useState(false)
   const [nudge, setNudge] = useState(false)
   const [touch, setTouch] = useState(false)
+  const [editor, setEditor] = useState<{ name: string, content: string } | null>(null)
 
   const inputRef = useRef<HTMLInputElement>(null)
   const endRef = useRef<HTMLDivElement>(null)
@@ -192,6 +194,7 @@ export default function Shell({ fs, onExitToGui }: Props) {
           window.localStorage.setItem(CRT_KEY, next ? '1' : '0')
           return next
         },
+        openEditor: (name, content) => setEditor({ name, content }),
         playMatrix: () => {
           setOverlay('matrix')
           window.setTimeout(() => setOverlay(current => (current === 'matrix' ? 'none' : current)), 4000)
@@ -260,6 +263,7 @@ export default function Shell({ fs, onExitToGui }: Props) {
   }, [])
 
   function onKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
+    if (editor) return
     // A keypress during reveal finishes it immediately, as impatient people expect.
     if (pending.length > 0 && event.key !== 'Tab') flush()
 
@@ -389,6 +393,14 @@ export default function Shell({ fs, onExitToGui }: Props) {
 
         {touch && <CommandPalette onRun={execute} />}
       </div>
+
+      {editor && (
+        <Editor
+          name={editor.name}
+          content={editor.content}
+          onClose={() => { setEditor(null); inputRef.current?.focus() }}
+        />
+      )}
 
       {welcome && (
         <Welcome
