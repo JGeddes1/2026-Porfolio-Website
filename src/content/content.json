@@ -783,13 +783,31 @@
       "body": "## Problem\n\nChecking whether a server is healthy usually means running `top`, reading it,\nand quitting out — which takes over the terminal you were already working in.\nDoing that repeatedly while watching a machine under load is a small, constant\ninterruption.\n\n## Approach\n\nA Tabby plugin that polls `top` every few seconds and surfaces the parts worth\nglancing at: CPU, memory load and uptime.\n\nDeliberately a reader rather than an agent. It shells out to a tool that is\nalready on every machine, so there is nothing to install on the servers being\nwatched and nothing new to keep patched.\n\nWritten in TypeScript, for my own use.\n\n## Outcome\n\nPersonal tooling, used day to day. The pairing with the SFTP plugin is not an\naccident — once you have written one Tabby plugin, the terminal becomes a\nreasonable place to put small tools that would otherwise be another window."
     },
     {
+      "title": "Marketplace Watcher",
+      "slug": "vinted-watcher",
+      "year": 2026,
+      "role": "Sole developer",
+      "status": "internal",
+      "featured": false,
+      "order": 9,
+      "summary": "A personal alerting tool that watches saved second-hand marketplace searches and pushes genuinely new listings to Discord — built to run inside a hard 3GB monthly bandwidth budget.",
+      "stack": [
+        "PostgreSQL",
+        "Discord",
+        "Proxy rotation"
+      ],
+      "repo": null,
+      "url": null,
+      "body": "## Problem\n\nMy fiancée was looking for specific shoes and bags for our wedding, second-hand,\nat a price worth having. Those listings appear and sell within minutes, and the\nonly way to catch one is to be looking at the exact moment it goes up — which\nmeans either refreshing a search all day or not getting them.\n\nThe requirement was narrow and real: tell us when something matching a saved\nsearch appears, quickly enough to act, and do not tell us the same thing twice.\n\n## Approach\n\nA polling watcher with a notification pipeline behind it.\n\n**The constraint shaped the design.** Requests route through rotating proxies on\na plan with a hard 3GB monthly allowance, so bandwidth is the budget the whole\nthing is built around. That rules out the obvious approach of pulling full pages\non a tight loop. Instead the client fetches as little as it can get away with per\ncheck, which is the difference between a tool that runs all month and one that\nexhausts its quota in a week.\n\n**PostgreSQL is what makes it usable rather than annoying.** Every listing seen\nis recorded, so a notification only fires for something genuinely new. Without\nthat, a watcher on a busy search is just a machine repeating itself until you\nmute it.\n\n**Discord is the notification surface**, chosen because it is where we already\nwere, and because it renders price and image inline — so a listing can be judged\nfrom the notification without opening anything.\n\nThe target sits behind commercial bot protection, so a naive client gets nothing\nback. Working within that shaped request pacing and how the client presents\nitself.\n\n## Outcome\n\nIt runs, it stays inside its bandwidth allowance, and it found what it was built\nto find.\n\nThe transferable part is the constraint. Most scheduled jobs are written as\nthough bandwidth, rate limits and duplicate work are free, and they are not —\nthe same thinking applies directly to the reconciliation job on the archive's S3\nmirror, which also has to check a lot without doing a lot."
+    },
+    {
       "title": "This Site",
       "slug": "portfolio-site",
       "year": 2026,
       "role": "Sole developer",
       "status": "live",
       "featured": false,
-      "order": 10,
+      "order": 11,
       "summary": "A portfolio you browse as a Linux filesystem — employment history lives in /var/log/career and is searchable with grep.",
       "stack": [
         "React",

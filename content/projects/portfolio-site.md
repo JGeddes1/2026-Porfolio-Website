@@ -5,7 +5,7 @@ year: 2026
 role: Sole developer
 status: live
 featured: false
-order: 10
+order: 11
 summary: A portfolio you browse as a Linux filesystem — employment history lives in /var/log/career and is searchable with grep.
 stack: [React, TypeScript, Vite, Tailwind, Node.js]
 repo: https://github.com/JGeddes1
