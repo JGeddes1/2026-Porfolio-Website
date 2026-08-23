@@ -53,15 +53,21 @@ export default function TerminalMount() {
     <div
       className={`fixed inset-0 z-40 overflow-y-auto bg-bg font-mono text-fg ${closing ? 'animate-[screenClose_420ms_ease-in_forwards]' : ''}`}
     >
-      {booting && <Boot onDone={finishBoot} />}
+      {booting && (
+        <Boot
+          onDone={finishBoot}
+          onGui={() => { markBooted(); exitToGui() }}
+        />
+      )}
 
       {ready && (
         <>
           <button
             onClick={exitToGui}
+            title="Switch to the standard website"
             className="fixed top-3 right-3 z-30 rounded border border-fg-faint bg-bg/90 px-3 py-1.5 text-xs text-fg-dim backdrop-blur transition-colors hover:border-accent hover:text-accent"
           >
-            startx — normal site
+            Normal website →
           </button>
 
           <Shell fs={fs} onExitToGui={exitToGui} />

@@ -4,6 +4,7 @@ import { bootScript } from './bootScript'
 
 interface Props {
   onDone: () => void
+  onGui: () => void
 }
 
 type Phase = 'log' | 'wipe'
@@ -12,7 +13,7 @@ type Phase = 'log' | 'wipe'
  * Runs once per browser session. Any key, click or tap jumps straight to the
  * prompt, and the skip hint is visible from the first frame (DESIGN.md §3).
  */
-export default function Boot({ onDone }: Props) {
+export default function Boot({ onDone, onGui }: Props) {
   const [shown, setShown] = useState(0)
   const [phase, setPhase] = useState<Phase>('log')
   const doneRef = useRef(false)
@@ -20,8 +21,11 @@ export default function Boot({ onDone }: Props) {
 
   // Skip on any input. Registered before the timers so it is live immediately.
   useEffect(() => {
-    const finish = () => {
+    const finish = (event: Event) => {
       if (doneRef.current) return
+      // Clicking the escape hatch must not also count as "skip into the shell".
+      const target = event.target as HTMLElement | null
+      if (target?.closest('[data-gui-switch]')) return
       doneRef.current = true
       onDone()
     }
@@ -77,8 +81,21 @@ export default function Boot({ onDone }: Props) {
         </div>
       )}
 
+      {/*
+        The escape hatch is on screen from the first frame of the boot, not just
+        once the prompt appears (DESIGN.md §6.4). Someone who did not want a
+        terminal should never have to wait to find out they can leave.
+      */}
+      <button
+        data-gui-switch
+        onClick={onGui}
+        className="absolute top-3 right-3 z-10 rounded border border-fg-faint bg-bg/90 px-3 py-1.5 text-xs text-fg-dim backdrop-blur transition-colors hover:border-accent hover:text-accent"
+      >
+        Skip to the normal website →
+      </button>
+
       <p className="absolute bottom-4 left-0 right-0 text-center text-xs text-fg-faint">
-        [press any key to skip]
+        [press any key to skip] · or use the normal website, top right
       </p>
     </div>
   )

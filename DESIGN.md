@@ -182,7 +182,7 @@ The single biggest risk: a recruiter opens the site, sees a black box, and leave
    `try: ls  ·  cat about.txt  ·  tour  ·  startx (normal website)`
 2. **`tour` command** — guided auto-play. Types commands itself at readable speed with a caption strip explaining each step; visitor presses Enter to advance, `q` to quit. Covers: about → career → skills → projects → contact. ~60 seconds.
 3. **Clickable everything.** Every path, filename, and command in output is a link that runs the command. Terminal purists ignore it; everyone else survives. Hover shows underline + pointer.
-4. **`startx` prompt escape hatch** advertised in MOTD, in the hint bar, and in a top-right button from second one.
+4. **`startx` escape hatch**, present from the first frame — a labelled button on the *boot screen itself*, not only once the prompt appears, plus the MOTD, the hint bar, and a persistent top-right button in the shell. The button reads "Normal website →" rather than `startx`: the shell command name means nothing to the people the button exists for.
 5. **First-visit overlay** — **shipped**. Once ever, not once per session (`localStorage`). Names what the site is, points at the `grep`-able career log, and offers three exits: guided tour, normal site, or explore. Escape dismisses; focus lands on the first button.
 6. **Mobile defaults to GUI.** Typing on a phone keyboard into a fake shell is hostile. Terminal available on mobile via button, with a tap-command palette instead of raw typing — **shipped**: on coarse pointers, ten common commands render as labelled buttons below the prompt. The input stays available for anyone who wants it.
 7. **Idle nudge** — **shipped**. 20s with zero input pulses the hint bar and appends `stuck? type 'tour'`. Fires only while the visitor has run *nothing at all*; someone already using the shell is not nagged. Distinct from the 90s matrix screensaver.
@@ -300,7 +300,7 @@ public/media/           # project images (user-supplied)
 ```
 
 **Budget:** LCP < 1.5s, JS < 150KB gzipped, Lighthouse >= 95 on GUI routes.
-Measured at P7: **JS 115.4 KB gzip, CSS 6.0 KB gzip.** The full Tier 2/3 command set cost 4.4 KB. Shell 5.3 KB; boot/matrix/CRT 2.5 KB; the rest is content, which now dominates.
+Measured after P7 plus content: **JS ~118 KB gzip, CSS 6.0 KB gzip.** The full Tier 2/3 command set cost 4.4 KB; the rest of the growth is written content. Shell 5.3 KB; boot/matrix/CRT 2.5 KB; the rest is content, which now dominates.
 **Watch item:** `content.json` ships in full on first load. Past ~130 KB, split project bodies out so they load per route.
 Font note: import `@fontsource/jetbrains-mono/latin-*.css`, never the unprefixed files — those pull Cyrillic/Greek/Vietnamese subsets and cost 20 KB gzip of dead `@font-face`.
 
