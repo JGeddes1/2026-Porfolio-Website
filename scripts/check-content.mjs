@@ -104,6 +104,9 @@ for (const cert of certs) {
     if (!cert[key] || isTodo(cert[key])) block(where, `${key} is missing or TODO`)
   }
   if (!cert.earned) warn(where, 'earned date is not recorded — it shows as "unrecorded" in /opt/certifications')
+  else if (!['year', 'month', 'day'].includes(cert.precision ?? 'day')) {
+    block(where, `precision must be year, month or day (got "${cert.precision}")`)
+  }
   else if (!isDate(cert.earned)) block(where, 'earned is not a valid date')
   if (cert.expires && !isDate(cert.expires)) block(where, 'expires must be a date or null')
   if (cert.expires && new Date(cert.expires) < new Date()) warn(where, 'this certification has expired')

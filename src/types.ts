@@ -74,6 +74,8 @@ export interface Certification {
   code: string | null
   issuer: string
   earned: string | null
+  /** How much of `earned` is actually known. Display never asserts more. */
+  precision?: 'year' | 'month' | 'day'
   expires: string | null
   url: string | null
   credentialId?: string

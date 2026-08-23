@@ -97,7 +97,11 @@ export default function About() {
                   )}
                   {cert.earned && (
                     <span className="ml-auto font-mono text-xs text-fg-faint">
-                      {new Date(cert.earned).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })}
+                      {cert.precision === 'year'
+                        ? new Date(cert.earned).getUTCFullYear()
+                        : new Date(cert.earned).toLocaleDateString('en-GB', {
+                            month: 'short', year: 'numeric', timeZone: 'UTC',
+                          })}
                     </span>
                   )}
                 </div>

@@ -97,6 +97,20 @@ const exe = (name, content, meta = {}) => ({
 
 const today = () => new Date().toISOString().slice(0, 10)
 
+/**
+ * Render an earned date to the precision actually known. Recording "2024-01-01"
+ * for a certificate whose month is unknown would assert a date nobody gave us.
+ */
+function formatEarned(cert) {
+  if (!cert.earned) return 'unrecorded'
+  const date = new Date(cert.earned)
+  if (cert.precision === 'year') return String(date.getUTCFullYear())
+  if (cert.precision === 'month') {
+    return date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+  }
+  return cert.earned
+}
+
 /** Wrap prose so a text file reads like one, preserving paragraph breaks. */
 function wrapText(text, width) {
   const paragraphs = String(text).split(/\n{2,}/)
@@ -177,7 +191,7 @@ const certFiles = (certsDoc.certifications ?? []).map(cert => {
     `# ${cert.name}`,
     cert.code ? `code    : ${cert.code}` : null,
     `issuer  : ${cert.issuer}`,
-    `earned  : ${cert.earned ?? 'unrecorded'}`,
+    `earned  : ${formatEarned(cert)}`,
     `expires : ${cert.expires ?? 'does not expire'}`,
     cert.url ? `verify  : ${cert.url}` : null,
     cert.credentialId ? `id      : ${cert.credentialId}` : null,

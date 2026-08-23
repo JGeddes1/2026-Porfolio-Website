@@ -853,6 +853,17 @@
   ],
   "certifications": [
     {
+      "slug": "az-900",
+      "name": "Microsoft Certified: Azure Fundamentals",
+      "code": "AZ-900",
+      "issuer": "Microsoft",
+      "earned": "2024-01-01",
+      "expires": null,
+      "url": "https://learn.microsoft.com/en-us/users/jamiegeddes-2323/credentials/75fea307cf559249",
+      "blurb": "Cloud concepts, core Azure services, and the pricing and governance model.",
+      "precision": "year"
+    },
+    {
       "slug": "agile-software-development",
       "name": "Agile Software Development",
       "code": null,
@@ -860,7 +871,8 @@
       "earned": "2023-12-21",
       "expires": null,
       "url": "https://coursera.org/verify/TDHPEEUAJ69S",
-      "blurb": "Iterative delivery practice, taken alongside the VLE transformation work."
+      "blurb": "Iterative delivery practice, taken alongside the VLE transformation work.",
+      "precision": "day"
     },
     {
       "slug": "data-engineering-aws",
@@ -871,7 +883,8 @@
       "expires": null,
       "url": null,
       "credentialId": "ba9e6160e72957e13132c2cf6d690596a8a7816d365aa83842fd3f08f97be419",
-      "blurb": "A short course, and the first AWS work I did — two years before building the archive's S3 mirror."
+      "blurb": "A short course, and the first AWS work I did — two years before building the archive's S3 mirror.",
+      "precision": "day"
     },
     {
       "slug": "teach-the-nation-to-code",
@@ -881,7 +894,8 @@
       "earned": "2020-11-01",
       "expires": null,
       "url": null,
-      "blurb": "Introductory Python, taken while moving from the masters into archive work."
+      "blurb": "Introductory Python, taken while moving from the masters into archive work.",
+      "precision": "month"
     },
     {
       "slug": "mta-html-css",
@@ -891,7 +905,8 @@
       "earned": "2018-01-01",
       "expires": null,
       "url": "https://www.credly.com/badges/424469fb-2775-4824-9490-7921aaa8e4de",
-      "blurb": "Taken during my Computer Science undergraduate degree."
+      "blurb": "Taken during my Computer Science undergraduate degree.",
+      "precision": "year"
     },
     {
       "slug": "mta-html5",
@@ -901,17 +916,8 @@
       "earned": "2018-01-01",
       "expires": null,
       "url": "https://www.credly.com/badges/3ee16d3c-5be6-4d39-88a9-317acee89d5d",
-      "blurb": "Taken during my Computer Science undergraduate degree."
-    },
-    {
-      "slug": "az-900",
-      "name": "Microsoft Certified: Azure Fundamentals",
-      "code": "AZ-900",
-      "issuer": "Microsoft",
-      "earned": null,
-      "expires": null,
-      "url": "https://learn.microsoft.com/en-us/users/jamiegeddes-2323/credentials/75fea307cf559249",
-      "blurb": "Cloud concepts, core Azure services, and the pricing and governance model."
+      "blurb": "Taken during my Computer Science undergraduate degree.",
+      "precision": "year"
     }
   ],
   "education": [
