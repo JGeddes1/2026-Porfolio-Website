@@ -96,6 +96,18 @@ const exe = (name, content, meta = {}) => ({
 })
 
 const today = () => new Date().toISOString().slice(0, 10)
+
+/** Wrap prose so a text file reads like one. */
+function wrapText(text, width) {
+  const out = []
+  let current = ''
+  for (const word of String(text).split(/\s+/)) {
+    if ((current + ' ' + word).trim().length > width) { out.push(current.trim()); current = word }
+    else current += ' ' + word
+  }
+  if (current.trim()) out.push(current.trim())
+  return out
+}
 const pad = (s, n) => String(s).padEnd(n)
 
 // ---------------------------------------------------------------------------
@@ -182,6 +194,11 @@ const eduFiles = (eduDoc.education ?? []).map(entry => {
     entry.grade ? `grade       : ${entry.grade}` : null,
     '',
     entry.note ?? '',
+    ...(entry.subjects?.length ? ['', 'Subjects:', ...entry.subjects.map(x => `  - ${x}`)] : []),
+    ...(entry.modules?.length ? ['', 'Modules:', ...entry.modules.map(x => `  - ${x}`)] : []),
+    ...(entry.dissertation
+      ? ['', 'Dissertation:', `  ${entry.dissertation.title}`, '', ...wrapText(entry.dissertation.summary, 76).map(l => `  ${l}`)]
+      : []),
     '',
   ].filter(l => l !== null).join('\n')
 

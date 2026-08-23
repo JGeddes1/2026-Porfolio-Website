@@ -120,7 +120,11 @@ check('wget offers the cv', 'wget resume.pdf', o => o.includes('200 OK'))
 // --- man ------------------------------------------------------------------
 check('certifications mount', 'ls /opt/certifications', o => o.includes('az-900') && o.includes('mta-html5'))
 check('education mounts', 'ls /opt/education', o => o.includes('bsc-computer-science'))
-check('degree file reads', 'cat /opt/education/bsc-computer-science.txt', o => o.includes('Computer Science'))
+check('degree file reads', 'cat /opt/education/bsc-computer-science.txt', o =>
+  o.includes('York St John') && o.includes('2:1') && o.includes('Cyber Security'))
+check('msc lists its dissertation', 'cat /opt/education/msc-digital-archaeology.txt', o =>
+  o.includes('Dissertation') && o.includes("Trowel's Edge") && o.includes('Survey123'))
+check('grep across education', 'grep -i gis /opt/education/*', o => o.includes('GIS'))
 check('certification file reads', 'cat /opt/certifications/az-900.txt', o =>
   o.includes('Azure Fundamentals') && o.includes('verify'))
 check('man lists topics', 'man', o => o.includes('career') && o.includes('skills'))

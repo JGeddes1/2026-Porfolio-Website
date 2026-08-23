@@ -88,6 +88,9 @@ export interface Education {
   end: string | null
   grade?: string
   note: string
+  subjects?: string[]
+  modules?: string[]
+  dissertation?: { title: string, summary: string }
 }
 
 export interface Content {

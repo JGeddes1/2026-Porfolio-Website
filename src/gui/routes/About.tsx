@@ -37,7 +37,41 @@ export default function About() {
                   {entry.start ? `${entry.start.slice(0, 4)}–` : ''}{entry.end?.slice(0, 4) ?? ''}
                   {entry.grade && <span className="ml-3 text-fg-dim">{entry.grade}</span>}
                 </p>
-                {entry.note && <p className="mt-2 text-sm text-fg-dim">{entry.note}</p>}
+                {entry.note && <p className="mt-2 text-sm leading-relaxed text-fg-dim">{entry.note}</p>}
+
+                {entry.subjects && entry.subjects.length > 0 && (
+                  <ul className="mt-4 space-y-1.5">
+                    {entry.subjects.map(item => (
+                      <li key={item} className="flex gap-2.5 text-sm text-fg-dim">
+                        <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {entry.dissertation && (
+                  <div className="mt-5 rounded-lg border border-fg-faint/25 bg-bg-panel/50 p-4">
+                    <p className="font-mono text-[11px] uppercase tracking-widest text-fg-faint">Dissertation</p>
+                    <p className="mt-1.5 font-medium text-fg">{entry.dissertation.title}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-fg-dim">{entry.dissertation.summary}</p>
+                  </div>
+                )}
+
+                {entry.modules && entry.modules.length > 0 && (
+                  <details className="group mt-4">
+                    <summary className="cursor-pointer font-mono text-xs text-fg-faint transition-colors hover:text-accent">
+                      modules ({entry.modules.length}) <span className="group-open:hidden">▸</span><span className="hidden group-open:inline">▾</span>
+                    </summary>
+                    <ul className="mt-3 flex flex-wrap gap-1.5">
+                      {entry.modules.map(item => (
+                        <li key={item} className="rounded border border-fg-faint/30 px-2 py-0.5 font-mono text-[11px] text-fg-dim">
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
               </li>
             ))}
           </ol>

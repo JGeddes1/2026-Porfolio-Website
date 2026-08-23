@@ -1,24 +1,66 @@
 {
-  "$comment": "Education renders as files in /opt/education and as a section on the GUI About page. Newest first.",
+  "$comment": "Education renders as files in /opt/education and as a section on the GUI About page. Newest first. `subjects` is the curated shortlist shown prominently; `modules` is the full list.",
   "education": [
     {
       "slug": "msc-digital-archaeology",
       "qualification": "MSc",
       "subject": "Digital Archaeology",
-      "institution": "TODO: which university?",
-      "start": null,
-      "end": "2020-01-01",
-      "note": "TODO: one line — what it covered, and how it led into the archive work."
+      "institution": "University of York",
+      "start": "2019-09-01",
+      "end": "2020-09-01",
+      "note": "Where spatial data, metadata standards and digital preservation stopped being separate subjects. The dissertation was a working system, not a paper.",
+      "subjects": [
+        "GIS mapping (ArcGIS Pro and ArcGIS Online)",
+        "Spatial analysis in GIS",
+        "Dublin Core, CIDOC-CRM and FAIR metadata standards",
+        "3D modelling (3DS Max) and virtual reality modelling",
+        "Geophysical survey",
+        "Pre- and post-excavation practice"
+      ],
+      "modules": [
+        "Analysis & Visualisation",
+        "Gathering Field Archaeology Data",
+        "Virtual Reality Modelling",
+        "Geographic Information Systems",
+        "Digital Knowledge Production in Archaeology",
+        "Geophysical Survey",
+        "Mesolithic Funerary Archaeology",
+        "Spatial Analysis in GIS"
+      ],
+      "dissertation": {
+        "title": "Technology at the 'Trowel's Edge': exploring the digitisation of single-context sheets",
+        "summary": "Archaeological excavation records a lot of structured data on paper single-context sheets, then types it up later. I built a digital alternative: a relational data model in ArcGIS Pro, published as a map system with ArcGIS Online making the data downloadable, and Survey123 forms linked into it so records could be captured in the field on a device and land in the system directly. Collector and the surrounding ESRI cloud applications tied it together."
+      }
     },
     {
       "slug": "bsc-computer-science",
-      "qualification": "BSc",
+      "qualification": "BSc (Hons)",
       "subject": "Computer Science",
       "institution": "York St John University",
       "start": "2016-08-01",
       "end": "2019-05-01",
+      "grade": "2:1 (68%)",
       "note": "Where the programming came from, and where the two Microsoft certifications below were taken.",
-      "grade": "2:1"
+      "subjects": [
+        "Operating systems",
+        "Network systems management and administration",
+        "Cyber security and cryptography",
+        "Databases, SQL and information management",
+        "Software engineering",
+        "Compiling techniques"
+      ],
+      "modules": [
+        "Programming",
+        "Mathematics and Statistics",
+        "Computer System Fundamentals",
+        "Databases",
+        "Networking",
+        "Human Computer Interaction",
+        "Internet of Things",
+        "Cyber Security",
+        "Advanced Web Development",
+        "Major Project"
+      ]
     }
   ]
 }
