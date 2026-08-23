@@ -2,6 +2,8 @@
 import { commands, suggest } from '../src/terminal/commands'
 import { complete } from '../src/terminal/completion'
 import { parse } from '../src/terminal/parser'
+import { bootDuration, WIPE_MS, BOOT_BUDGET_MS } from '../src/terminal/bootScript'
+import { tourSteps } from '../src/terminal/tour'
 import { getNode, loadFs } from '../src/terminal/fs'
 import { toText, type CommandContext } from '../src/terminal/output'
 import fsData from '../src/content/fs.json'
@@ -129,6 +131,32 @@ check('fortune says something', 'fortune', o => o.length > 20)
 check('cowsay speaks', 'cowsay hello there', o => o.includes('hello there') && o.includes('^__^'))
 check('ssh denies', 'ssh localhost', o => o.includes('Permission denied'))
 check('ping replies', 'ping google.com', o => o.includes('0% packet loss'))
+
+// --- boot budget ----------------------------------------------------------
+{
+  const total = bootDuration + WIPE_MS
+  const pass = total <= BOOT_BUDGET_MS
+  if (!pass) failures++
+  console.log(`${pass ? 'PASS' : 'FAIL'}  boot fits its budget${' '.repeat(16)} ${total}ms of ${BOOT_BUDGET_MS}ms`)
+}
+{
+  // Every tour step must name a command the shell actually has.
+  const bad = tourSteps.filter(s => !commands.has(parse(s.command)[0]?.name ?? ''))
+  const pass = bad.length === 0
+  if (!pass) failures++
+  console.log(`${pass ? 'PASS' : 'FAIL'}  tour steps all run real commands${pass ? '' : ' — ' + bad.map(b => b.command).join(', ')}`)
+}
+{
+  // And must succeed. Checking only for "some output" was too weak: a failing
+  // `cat` still prints a line, so a stale path passed silently.
+  const broken = tourSteps.filter(s => {
+    const out = run(s.command)
+    return out.trim() === '' || /No such file|command not found|cannot access|missing operand/.test(out)
+  })
+  const pass = broken.length === 0
+  if (!pass) failures++
+  console.log(`${pass ? 'PASS' : 'FAIL'}  tour steps all succeed${pass ? '' : ' — ' + broken.map(b => b.command).join(', ')}`)
+}
 
 // --- registry integrity ---------------------------------------------------
 {

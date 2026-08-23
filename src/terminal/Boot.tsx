@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import MatrixRain from './MatrixRain'
-import { bootScript } from './bootScript'
+import { bootScript, WIPE_MS } from './bootScript'
 
 interface Props {
   onDone: () => void
@@ -54,7 +54,7 @@ export default function Boot({ onDone, onGui }: Props) {
     timers.push(window.setTimeout(() => setPhase('wipe'), elapsed))
     timers.push(window.setTimeout(() => {
       if (!doneRef.current) { doneRef.current = true; onDone() }
-    }, elapsed + 600))
+    }, elapsed + WIPE_MS))
 
     return () => timers.forEach(clearTimeout)
   }, [onDone])

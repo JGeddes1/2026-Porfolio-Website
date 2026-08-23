@@ -47,10 +47,12 @@ export default function Shell({ fs, onExitToGui }: Props) {
   const historyRef = useRef(history)
   const revealedRef = useRef(0)
   const crtRef = useRef(crt)
+  const tourStepRef = useRef(tourStep)
   cwdRef.current = cwd
   prevCwdRef.current = prevCwd
   historyRef.current = history
   crtRef.current = crt
+  tourStepRef.current = tourStep
 
   useEffect(() => {
     const stored = window.localStorage.getItem(CRT_KEY)
@@ -115,6 +117,20 @@ export default function Shell({ fs, onExitToGui }: Props) {
 
   const execute = useCallback((raw: string) => {
     const trimmed = raw.trim()
+
+    // Clickable equivalent of pressing Enter during the tour.
+    if (trimmed === '__tour-next') {
+      const step = tourStepRef.current
+      if (step === null) return
+      const next = step + 1
+      if (next >= tourSteps.length) {
+        commit([line(''), line(seg(tourOutro, 'text-accent'))])
+        setTourStep(null)
+      } else {
+        setTourStep(next)
+      }
+      return
+    }
 
     // Pseudo-command emitted by clickable output for real links and assets.
     if (trimmed.startsWith('__open ')) {
@@ -196,10 +212,21 @@ export default function Shell({ fs, onExitToGui }: Props) {
 
     commit([
       line(''),
-      line(seg(`[${step + 1}/${tourSteps.length}] `, 'text-accent'), seg(current.caption, 'text-fg')),
+      line(seg(`┌─ step ${step + 1} of ${tourSteps.length} `.padEnd(60, '─'), 'text-accent')),
+      line(seg('│ ', 'text-accent'), seg(current.caption, 'text-fg')),
+      line(seg('└'.padEnd(60, '─'), 'text-accent')),
     ])
     execute(current.command)
-    commit([line(seg('Press Enter to continue, or q to quit the tour.', 'text-fg-dim'))])
+    commit([
+      line(''),
+      line(
+        seg('  ▸ ', 'text-accent'),
+        { text: '[ Press ENTER for the next step ]', run: '__tour-next', cls: 'bg-accent/20 text-accent font-medium px-1' },
+        seg('   or press ', 'text-fg-dim'),
+        seg('q', 'text-warn'),
+        seg(' to stop the tour', 'text-fg-dim'),
+      ),
+    ])
   }, [execute, commit])
 
   useEffect(() => {

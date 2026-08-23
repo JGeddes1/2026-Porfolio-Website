@@ -1,3 +1,5 @@
+import content from '../content/content.json'
+
 /**
  * Guided walkthrough — the primary path for visitors who will not type
  * (DESIGN.md §6.2). Each step prints a caption, runs a real command, and waits
@@ -7,6 +9,11 @@ export interface TourStep {
   caption: string
   command: string
 }
+
+// Derived from the content rather than hardcoded — a renamed job used to leave
+// the tour running `cat` against a file that no longer existed.
+const currentJob = content.career.jobs.find(job => job.end === null) ?? content.career.jobs[0]!
+const currentLog = `/var/log/career/${currentJob.slug}.log`
 
 export const tourSteps: TourStep[] = [
   {
@@ -23,7 +30,7 @@ export const tourSteps: TourStep[] = [
   },
   {
     caption: 'Each job is a log file. Achievements are log lines.',
-    command: 'cat /var/log/career/2024-current.log',
+    command: `cat ${currentLog}`,
   },
   {
     caption: 'Because they are real logs, you can search them. This is the useful part.',

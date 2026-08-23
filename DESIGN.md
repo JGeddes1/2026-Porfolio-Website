@@ -180,7 +180,8 @@ The single biggest risk: a recruiter opens the site, sees a black box, and leave
 
 1. **Persistent hint bar** below the prompt, always visible, rotating suggestions:
    `try: ls  ·  cat about.txt  ·  tour  ·  startx (normal website)`
-2. **`tour` command** — guided auto-play. Types commands itself at readable speed with a caption strip explaining each step; visitor presses Enter to advance, `q` to quit. Covers: about → career → skills → projects → contact. ~60 seconds.
+2. **`tour` command** — guided auto-play. Runs real commands with a boxed caption above each, then an unmissable accent-highlighted control: `[ Press ENTER for the next step ]`, which is also clickable for anyone who will not type. `q` quits. Covers: about → career → skills → projects → contact.
+Tour steps are derived from content, not hardcoded — a renamed job once left the tour running `cat` against a file that no longer existed. Tests now assert every step both runs a real command and *succeeds*; the earlier check only asserted "produces output", which a failing `cat` satisfies.
 3. **Clickable everything.** Every path, filename, and command in output is a link that runs the command. Terminal purists ignore it; everyone else survives. Hover shows underline + pointer.
 4. **`startx` escape hatch**, present from the first frame — a labelled button on the *boot screen itself*, not only once the prompt appears, plus the MOTD, the hint bar, and a persistent top-right button in the shell. The button reads "Normal website →" rather than `startx`: the shell command name means nothing to the people the button exists for.
 5. **First-visit overlay** — **shipped**. Once ever, not once per session (`localStorage`). Names what the site is, points at the `grep`-able career log, and offers three exits: guided tour, normal site, or explore. Escape dismisses; focus lands on the first button.
