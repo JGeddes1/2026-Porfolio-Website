@@ -163,13 +163,19 @@
             "ts": "2025-10-30T15:25:00",
             "level": "WARN",
             "event": "incident",
-            "msg": "disaster recovery planning found no stored data reaching back more than about three years; anything older was tape-only and slow to recover"
+            "msg": "disaster recovery planning found old data was not maintained beyond 90 days"
           },
           {
             "ts": "2025-11-04T14:00:00",
             "level": "INFO",
             "event": "hardened",
-            "msg": "wrote the disaster recovery plan; Cloudflare rules tightened against hostile traffic"
+            "msg": "disaster recovery plan written — DR team and escalation path, business impact analysis with RTO and RPO per system, dependency mapping, risk controls and response scenarios"
+          },
+          {
+            "ts": "2025-11-18T10:45:00",
+            "level": "OK",
+            "event": "resolved",
+            "msg": "retention raised and agreed: most databases now kept twelve months before deletion, up from 90 days"
           },
           {
             "ts": "2025-12-08T11:20:00",
@@ -248,6 +254,12 @@
             "level": "INFO",
             "event": "reviewed",
             "msg": "reviewing colleagues' pull requests as a routine part of the team's workflow, not just raising my own"
+          },
+          {
+            "ts": "2026-07-08T14:20:00",
+            "level": "INFO",
+            "event": "tested",
+            "msg": "phishing simulation being stood up to test staff against realistic messages rather than assume the training landed"
           },
           {
             "ts": "2026-07-21T10:20:00",
@@ -788,23 +800,24 @@
       "body": "## Problem\n\nWhen I moved into the System Officer role, database backups across all three\nengines the organisation runs — Oracle, PostgreSQL and MySQL — were a manual\nroutine. Somebody had to remember, and somebody had to do it.\n\nManual backups fail in a specific way. They do not stop working loudly; they get\nskipped on a busy week, then a busier one, and the gap is only found at the\npoint where it matters most. For a national archive, the backup is not a\nconvenience.\n\n## Approach\n\nScripted the lot, one job per engine, scheduled with cron.\n\nDumps are compressed and written to NFS storage, into a directory structure the\nscripts build themselves — year and month folders created automatically as they\nare needed. A scheme that organises itself has no annual maintenance step to\nforget, and nothing accumulates in one flat directory until it is unmanageable.\n\n**Every job reports to Slack.** Each has its own webhook and its own bot, so a\nresult is attributable at a glance rather than arriving as an anonymous alert,\nand everything is written to a log file as well. This is the part that makes the\nrest worth having: an unmonitored backup job is a manual backup with extra\nsteps, because nobody finds out it stopped.\n\nBackups land in more than one place. Alongside the primary NFS copy there is an\noffsite NFS server in another country and a copy on the university campus, with\ntape behind that. Past roughly eighteen months, tape is the only remaining copy.\n\nRetention currently prunes beyond five years, which is due a review against the\nformal retention policy rather than left at a number that seemed reasonable.\n\n## Outcome\n\nNo manual step remains. Backups happen because the schedule says so, and if one\nfails, Slack says so.\n\n**A restore has been performed from these backups and completed cleanly.** That\nmatters more than any other sentence on this page: an untested backup is a\nhope, not a recovery plan, and most backup systems have never actually been\nasked the question."
     },
     {
-      "title": "Disaster Recovery and Edge Hardening",
+      "title": "Disaster Recovery Plan",
       "slug": "disaster-recovery",
       "year": 2025,
       "role": "Sole author and implementer",
       "status": "live",
-      "featured": false,
+      "featured": true,
       "order": 6,
-      "summary": "Writing the archive's disaster recovery plan turned up the thing worth finding — that recoverable history was far shorter than anyone assumed.",
+      "summary": "The archive had no disaster recovery plan. Writing one turned up the finding that mattered — database backups were being discarded after 90 days — and the retention is now twelve months.",
       "stack": [
         "Cloudflare",
         "Linux",
         "NFS",
-        "TLS"
+        "TLS",
+        "MFA"
       ],
       "repo": null,
       "url": null,
-      "body": "## Problem\n\nThe organisation had no written disaster recovery plan. Backups existed and\nservices ran, but the question a DR plan actually answers — what do we do, in\nwhat order, and what can we get back — had not been written down.\n\nIts public services also sit on the open internet, as a national archive's have\nto, and were taking the traffic that implies.\n\n## Approach\n\nWrote the plan, which meant first establishing what was true rather than what\nwas assumed.\n\n**That investigation produced the important finding.** Working through what was\nactually recoverable showed that no stored data went back more than about three\nyears, and that anything older lived only on tape — slow to recover and awkward\nto work with under pressure. The gap between the assumed recovery position and\nthe real one was the single most valuable output of the exercise, and it is the\nreason DR plans are worth writing even when nothing is broken.\n\nThe plan documents the tiers that protect production data, run jointly with the\nUniversity of York's IT Services and off-site partners: daily snapshots of the\nmain production server retained for a month, tape backups retained for three\nmonths, an off-site NFS copy held in another country, and a further copy on the\nuniversity campus.\n\nAlongside the plan, tightened the Cloudflare rules protecting public services\nagainst hostile traffic, and took over TLS certificate renewal and configuration\nacross the estate so it is a maintained process rather than a recurring\nsurprise.\n\n## Outcome\n\nA written plan that reflects the real recovery position, not an optimistic one,\nand a documented account of where the gaps are — which is what makes them\nfixable rather than latent.\n\nThe retention and tape findings continue to inform how backups are structured.\nAn organisation that knows it can only reach back three years can decide whether\nthat is acceptable. One that assumes it can reach back further cannot."
+      "body": "## Problem\n\nThe organisation had no written disaster recovery plan. Backups ran and\nservices stayed up, but the questions a plan actually answers had never been\nwritten down: what do we do, in what order, who decides, and what can we\nactually get back.\n\nIts public services also sit on the open internet, as a national archive's have\nto, and were taking the traffic that implies.\n\n## The finding\n\nWorking through what was genuinely recoverable rather than what was assumed\nturned up the thing worth finding: **old data was not being maintained beyond\n90 days.** Three months, and then it was gone.\n\nThat is a short horizon for an archive whose entire purpose is keeping material\nreadable over decades. It is also exactly the kind of gap that stays invisible\nwhile nothing goes wrong, because a backup regime that works perfectly at 30\ndays looks identical to one that works perfectly at 30 years — right up until\nsomebody asks for something older.\n\n**Retention for most databases is now agreed at twelve months before deletion.**\nThat change came out of writing the document, not out of an incident, which is\nthe entire argument for writing one.\n\n## What the plan covers\n\nComprehensive rather than a formality:\n\n- **Roles and responsibilities** — a named DR team, with contacts, and who holds\n  which responsibility when something is actually happening\n- **An escalation path diagram**, so the answer to \"who do I call\" is not\n  improvised at the worst possible moment\n- **Business impact analysis**, with RTO and RPO defined per system, the\n  critical digital assets and systems the ADS needs to function, and the\n  dependencies between them\n- **Risk mitigation and prevention** — patch management, MFA, TLS, password\n  management, backups, data security, and the core security controls in place\n- **Staff training**, both what is currently done and what should be\n- **Hardware** — servers, workstations and peripherals\n- **DR scenarios**, each with how to respond\n\nAlongside the plan I tightened the Cloudflare rules protecting public services\nagainst hostile traffic, and took over TLS certificate renewal and configuration\nacross the estate so it is a maintained process rather than a recurring\nsurprise.\n\nThe training section led to work still in progress: a phishing simulation to\ntest staff against realistic fake messages rather than assuming an annual slide\ndeck has landed.\n\n## Outcome\n\nA plan that describes the real recovery position rather than an optimistic one,\na DR team that exists before it is needed, and a retention window four times\nlonger than the one I found.\n\nThe general point is worth keeping. An organisation that knows it can only reach\nback 90 days can decide whether that is acceptable. One that has never checked\ncannot, and will find out at the worst possible time."
     },
     {
       "title": "Archiving Toolkit",

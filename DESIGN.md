@@ -362,7 +362,7 @@ Net: the site ships with **zero generated media**. Everything is code or real wo
 | 8 | Domain name | TBD |
 | 9 | Analytics (Plausible / none) | Plausible, self-host |
 | 10 | Blog / `/var/log/thoughts`? | Phase 2, post-launch |
-| 11 | **Backup retention: did we extend it?** Docs show snapshots 1mo / tape 3mo; recoverable history was ~3 years. Jamie believes the policy was changed — needs confirming before it goes on the DR page. | Unverified, deliberately omitted |
+| 11 | ~~Backup retention: did we extend it?~~ | **CONFIRMED from the DR plan: old data was discarded after 90 days; most databases are now agreed at twelve months. On the site.** |
 | 12 | ~~Free project slot~~ | **FILLED: Bouldering Beta and Marketplace Watcher** |
 | 13 | **Repo name — blocks deploy.** `JGeddes1.github.io` (root, no `base`) vs a project repo (subpath, needs `base`; current folder name contains the "Porfolio" typo) | Recommend the user site |
 | 14 | Language the Marketplace Watcher is written in | Jamie to confirm |

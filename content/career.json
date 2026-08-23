@@ -137,13 +137,19 @@
           "ts": "2025-10-30T15:25:00",
           "level": "WARN",
           "event": "incident",
-          "msg": "disaster recovery planning found no stored data reaching back more than about three years; anything older was tape-only and slow to recover"
+          "msg": "disaster recovery planning found old data was not maintained beyond 90 days"
         },
         {
           "ts": "2025-11-04T14:00:00",
           "level": "INFO",
           "event": "hardened",
-          "msg": "wrote the disaster recovery plan; Cloudflare rules tightened against hostile traffic"
+          "msg": "disaster recovery plan written — DR team and escalation path, business impact analysis with RTO and RPO per system, dependency mapping, risk controls and response scenarios"
+        },
+        {
+          "ts": "2025-11-18T10:45:00",
+          "level": "OK",
+          "event": "resolved",
+          "msg": "retention raised and agreed: most databases now kept twelve months before deletion, up from 90 days"
         },
         {
           "ts": "2025-12-08T11:20:00",
@@ -222,6 +228,12 @@
           "level": "INFO",
           "event": "reviewed",
           "msg": "reviewing colleagues' pull requests as a routine part of the team's workflow, not just raising my own"
+        },
+        {
+          "ts": "2026-07-08T14:20:00",
+          "level": "INFO",
+          "event": "tested",
+          "msg": "phishing simulation being stood up to test staff against realistic messages rather than assume the training landed"
         },
         {
           "ts": "2026-07-21T10:20:00",
