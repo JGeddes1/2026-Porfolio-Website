@@ -801,6 +801,29 @@
       "body": "## Problem\n\nMy fiancée was looking for specific shoes and bags for our wedding, second-hand,\nat a price worth having. Those listings appear and sell within minutes, and the\nonly way to catch one is to be looking at the exact moment it goes up — which\nmeans either refreshing a search all day or not getting them.\n\nThe requirement was narrow and real: tell us when something matching a saved\nsearch appears, quickly enough to act, and do not tell us the same thing twice.\n\n## Approach\n\nA polling watcher with a notification pipeline behind it.\n\n**The constraint shaped the design.** Requests route through rotating proxies on\na plan with a hard 3GB monthly allowance, so bandwidth is the budget the whole\nthing is built around. That rules out the obvious approach of pulling full pages\non a tight loop. Instead the client fetches as little as it can get away with per\ncheck, which is the difference between a tool that runs all month and one that\nexhausts its quota in a week.\n\n**PostgreSQL is what makes it usable rather than annoying.** Every listing seen\nis recorded, so a notification only fires for something genuinely new. Without\nthat, a watcher on a busy search is just a machine repeating itself until you\nmute it.\n\n**Discord is the notification surface**, chosen because it is where we already\nwere, and because it renders price and image inline — so a listing can be judged\nfrom the notification without opening anything.\n\nThe target sits behind commercial bot protection, so a naive client gets nothing\nback. Working within that shaped request pacing and how the client presents\nitself.\n\n## Outcome\n\nIt runs, it stays inside its bandwidth allowance, and it found what it was built\nto find.\n\nThe transferable part is the constraint. Most scheduled jobs are written as\nthough bandwidth, rate limits and duplicate work are free, and they are not —\nthe same thinking applies directly to the reconciliation job on the archive's S3\nmirror, which also has to check a lot without doing a lot."
     },
     {
+      "title": "Elliott Young Design",
+      "slug": "elliott-young-design",
+      "year": 2024,
+      "role": "Developer",
+      "status": "live",
+      "featured": false,
+      "order": 10,
+      "summary": "Two React sites built for a designer — a personal portfolio with 3D work, then a business site with maps and image galleries — both deployed to GitHub Pages with no backend to maintain.",
+      "stack": [
+        "React",
+        "Vite",
+        "React Router",
+        "Three.js",
+        "Framer Motion",
+        "Leaflet",
+        "EmailJS",
+        "GitHub Pages"
+      ],
+      "repo": "https://github.com/elliottyoungdesign/EYD",
+      "url": "https://elliottyoungdesign.github.io/EYD/",
+      "body": "## Problem\n\nA designer needs a website, and the requirements are the ones that make design\nwork hard rather than the ones that make it interesting: the visual result is\nthe product, the client knows what looks right without necessarily knowing how\nto ask for it, and there is no budget for anything with a monthly bill attached.\n\nTwo jobs, in sequence — a personal portfolio first, then a site for the business.\n\n## Approach\n\nBoth are React applications built with Vite, routed client-side, and deployed\nas static files to GitHub Pages. That last constraint drove most of the rest:\n**no server means no server to maintain, no hosting bill, and nothing for a\nnon-technical owner to keep patched.**\n\n**The portfolio** leans on motion and dimension, because that is what a design\nportfolio is selling. Three.js through `react-three/fiber` and `drei` handles\nthe 3D, with `framer-motion` for transitions and a vertical timeline for the\ncareer section.\n\n**The business site** has different problems to solve. `react-leaflet` puts the\nbusiness on a map, two image-zoom libraries let visitors inspect design work\nclosely without leaving the page, and scroll-triggered animation carries the\nnarrative down the page.\n\n**Contact forms without a backend.** Both use EmailJS, so enquiries reach an\ninbox without standing up a server, a database, or a form handler that needs\nsecuring. For a site with no other dynamic behaviour, adding infrastructure just\nto send an email would have been the wrong trade.\n\n## Outcome\n\nBoth are live and owned by the client rather than by me — static files on free\nhosting, with nothing that expires, needs renewing, or breaks quietly when a\ndependency stops being maintained.\n\nThe useful part of this work was not technical. Building to someone else's taste\nmeans getting requirements out of a person who thinks visually rather than in\nspecifications, and accepting that \"it doesn't feel right yet\" is real feedback\nthat has to be turned into a change. That is a different skill from the work I\ndo on infrastructure, and a better one to have practised than not."
+    },
+    {
       "title": "This Site",
       "slug": "portfolio-site",
       "year": 2026,
