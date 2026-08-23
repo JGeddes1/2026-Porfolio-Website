@@ -5,7 +5,7 @@ year: 2024
 role: Design collaboration and build — my first commissioned work
 status: live
 featured: false
-order: 10
+order: 12
 summary: My first paid commission: two React sites for a CIAT-registered architectural technology practice, built so the renders sell the work and the owner never has to maintain a server.
 stack: [React, Vite, React Router, Three.js, Framer Motion, Leaflet, EmailJS, GitHub Pages]
 repo: https://github.com/elliottyoungdesign/EYD

@@ -32,6 +32,24 @@
           "msg": "role=\"System Officer\" org=\"Archaeology Data Service\""
         },
         {
+          "ts": "2025-05-09T14:30:00",
+          "level": "WARN",
+          "event": "incident",
+          "msg": "distributed denial of service against a public archive service"
+        },
+        {
+          "ts": "2025-05-09T18:00:00",
+          "level": "OK",
+          "event": "resolved",
+          "msg": "mitigated at the Cloudflare edge with challenge rules; SNORT evaluated as a longer-term detection layer"
+        },
+        {
+          "ts": "2025-05-16T10:10:00",
+          "level": "OK",
+          "event": "resolved",
+          "msg": "archive search server recovered after an outage, then monitored through the following days"
+        },
+        {
           "ts": "2025-05-27T13:40:00",
           "level": "WARN",
           "event": "incident",
@@ -42,6 +60,12 @@
           "level": "WARN",
           "event": "incident",
           "msg": "database backups for every Oracle, PostgreSQL and MySQL instance were being run by hand"
+        },
+        {
+          "ts": "2025-06-12T15:45:00",
+          "level": "INFO",
+          "event": "automated",
+          "msg": "fuzzy matching script reconciling a rock art image archive against its records, after exact filesize and reference matching proved too brittle"
         },
         {
           "ts": "2025-06-23T10:00:00",
@@ -83,13 +107,13 @@
           "ts": "2025-09-16T08:05:00",
           "level": "WARN",
           "event": "incident",
-          "msg": "memory leak overloading the web server under normal traffic"
+          "msg": "web server crashing under normal traffic — a ColdFusion search tool was filling the Java heap on every request"
         },
         {
           "ts": "2025-09-19T17:30:00",
           "level": "OK",
           "event": "resolved",
-          "msg": "traced through the Lucee logs and stabilised; broken routes given redirects"
+          "msg": "found it in the Lucee exception logs: de-nested the query loops, preloaded thumbnails from the database ahead of the query, raised the heap ceiling from 512MB to 3GB, and confirmed with a heap dump in Eclipse MAT that it was on-heap pressure rather than a leak"
         },
         {
           "ts": "2025-10-14T09:30:00",
@@ -116,6 +140,12 @@
           "msg": "wrote the disaster recovery plan; Cloudflare rules tightened against hostile traffic"
         },
         {
+          "ts": "2025-12-08T11:20:00",
+          "level": "INFO",
+          "event": "automated",
+          "msg": "Google Apps Script issuing grant review packs to reviewers, and an image backup that copies only what is new"
+        },
+        {
           "ts": "2025-12-09T11:15:00",
           "level": "WARN",
           "event": "incident",
@@ -134,10 +164,16 @@
           "msg": "sole ownership of the remote desktop server — accounts, software updates and capacity planning"
         },
         {
+          "ts": "2026-02-02T16:30:00",
+          "level": "OK",
+          "event": "hardened",
+          "msg": "ClamAV scanning scheduled on cron across the estate"
+        },
+        {
           "ts": "2026-02-10T13:25:00",
           "level": "INFO",
           "event": "shipped",
-          "msg": "Python service mirroring archive files into partner S3 storage, cron-scheduled at weekends — over 20 TB transferred"
+          "msg": "Python and bash pipeline mirroring archive files to partner S3 storage, cron-scheduled at weekends — 26.7 TB transferred, routed by whether a collection is heritage science"
         },
         {
           "ts": "2026-02-24T09:15:00",
@@ -174,6 +210,18 @@
           "level": "INFO",
           "event": "shipped",
           "msg": "Tabby server health plugin polling top for CPU, memory load and uptime at the terminal"
+        },
+        {
+          "ts": "2026-08-03T09:40:00",
+          "level": "WARN",
+          "event": "incident",
+          "msg": "WordPress instance exposed to a known shell-upload vulnerability"
+        },
+        {
+          "ts": "2026-08-03T14:15:00",
+          "level": "OK",
+          "event": "hardened",
+          "msg": "patched, then Dependabot and GitHub Actions put in front of it so the next one is caught before I am"
         }
       ]
     },

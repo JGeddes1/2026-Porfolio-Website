@@ -58,6 +58,24 @@
             "msg": "role=\"System Officer\" org=\"Archaeology Data Service\""
           },
           {
+            "ts": "2025-05-09T14:30:00",
+            "level": "WARN",
+            "event": "incident",
+            "msg": "distributed denial of service against a public archive service"
+          },
+          {
+            "ts": "2025-05-09T18:00:00",
+            "level": "OK",
+            "event": "resolved",
+            "msg": "mitigated at the Cloudflare edge with challenge rules; SNORT evaluated as a longer-term detection layer"
+          },
+          {
+            "ts": "2025-05-16T10:10:00",
+            "level": "OK",
+            "event": "resolved",
+            "msg": "archive search server recovered after an outage, then monitored through the following days"
+          },
+          {
             "ts": "2025-05-27T13:40:00",
             "level": "WARN",
             "event": "incident",
@@ -68,6 +86,12 @@
             "level": "WARN",
             "event": "incident",
             "msg": "database backups for every Oracle, PostgreSQL and MySQL instance were being run by hand"
+          },
+          {
+            "ts": "2025-06-12T15:45:00",
+            "level": "INFO",
+            "event": "automated",
+            "msg": "fuzzy matching script reconciling a rock art image archive against its records, after exact filesize and reference matching proved too brittle"
           },
           {
             "ts": "2025-06-23T10:00:00",
@@ -109,13 +133,13 @@
             "ts": "2025-09-16T08:05:00",
             "level": "WARN",
             "event": "incident",
-            "msg": "memory leak overloading the web server under normal traffic"
+            "msg": "web server crashing under normal traffic — a ColdFusion search tool was filling the Java heap on every request"
           },
           {
             "ts": "2025-09-19T17:30:00",
             "level": "OK",
             "event": "resolved",
-            "msg": "traced through the Lucee logs and stabilised; broken routes given redirects"
+            "msg": "found it in the Lucee exception logs: de-nested the query loops, preloaded thumbnails from the database ahead of the query, raised the heap ceiling from 512MB to 3GB, and confirmed with a heap dump in Eclipse MAT that it was on-heap pressure rather than a leak"
           },
           {
             "ts": "2025-10-14T09:30:00",
@@ -142,6 +166,12 @@
             "msg": "wrote the disaster recovery plan; Cloudflare rules tightened against hostile traffic"
           },
           {
+            "ts": "2025-12-08T11:20:00",
+            "level": "INFO",
+            "event": "automated",
+            "msg": "Google Apps Script issuing grant review packs to reviewers, and an image backup that copies only what is new"
+          },
+          {
             "ts": "2025-12-09T11:15:00",
             "level": "WARN",
             "event": "incident",
@@ -160,10 +190,16 @@
             "msg": "sole ownership of the remote desktop server — accounts, software updates and capacity planning"
           },
           {
+            "ts": "2026-02-02T16:30:00",
+            "level": "OK",
+            "event": "hardened",
+            "msg": "ClamAV scanning scheduled on cron across the estate"
+          },
+          {
             "ts": "2026-02-10T13:25:00",
             "level": "INFO",
             "event": "shipped",
-            "msg": "Python service mirroring archive files into partner S3 storage, cron-scheduled at weekends — over 20 TB transferred"
+            "msg": "Python and bash pipeline mirroring archive files to partner S3 storage, cron-scheduled at weekends — 26.7 TB transferred, routed by whether a collection is heritage science"
           },
           {
             "ts": "2026-02-24T09:15:00",
@@ -200,6 +236,18 @@
             "level": "INFO",
             "event": "shipped",
             "msg": "Tabby server health plugin polling top for CPU, memory load and uptime at the terminal"
+          },
+          {
+            "ts": "2026-08-03T09:40:00",
+            "level": "WARN",
+            "event": "incident",
+            "msg": "WordPress instance exposed to a known shell-upload vulnerability"
+          },
+          {
+            "ts": "2026-08-03T14:15:00",
+            "level": "OK",
+            "event": "hardened",
+            "msg": "patched, then Dependabot and GitHub Actions put in front of it so the next one is caught before I am"
           }
         ]
       },
@@ -503,7 +551,7 @@
       "category": "platform",
       "level": 50,
       "lastUsed": "2026-08-01",
-      "blurb": "S3 mirror of a 20 TB archive, with scheduled transfer and daily reconciliation"
+      "blurb": "S3 mirror of a 26.7 TB archive, with scheduled transfer and daily reconciliation"
     },
     {
       "name": "lucee",
@@ -585,7 +633,7 @@
       "status": "live",
       "featured": true,
       "order": 1,
-      "summary": "A bearer-authenticated API and a 20 TB S3 mirror that let an external research partner search a national archaeology archive and pull collections into their own virtual research environment.",
+      "summary": "A bearer-authenticated API and a 26.7 TB S3 mirror that let an external research partner search a national archaeology archive and pull collections into their own virtual research environment.",
       "stack": [
         "PHP",
         "Symfony",
@@ -598,7 +646,7 @@
       ],
       "repo": null,
       "url": null,
-      "body": "## Problem\n\nThe STFC Hartree Centre needed programmatic access to Archaeology Data Service\nholdings for a virtual research environment they were building, as part of HSDS\n— which ADS operates within, so this is partner work rather than an outside\nrequest. Researchers\nusing that VRE need to find a collection, see what is in it, and load the actual\nfiles into a working environment where they can be manipulated — none of which\nis possible against a website designed for human browsing.\n\nThe data also had to stay under our control. Handing over a database dump would\nhave been simpler and completely wrong: no access control, no revocation, no\nrecord of what left.\n\n## Approach\n\nBuilt with one other senior developer, who did the larger share of the work. I\nown it as the technical contact for the API and for questions about ADS data.\n\nThe service is API Platform on Symfony, containerised with Docker in both\ndevelopment and production. Around ten endpoints model the archive the way it\nactually works — three resources rather than one flat export:\n\n- **Collections** — searchable, so the partner can find material by subject\n- **Objects** — paginated within a collection, since collections get large\n- **Representations** — the file versions of an object, both the original\n  preservation copy and the dissemination copy\n\nAlmost everything is a `GET`. A single `PUT` endpoint exists so the partner can\nrequest several specific objects in one call rather than issuing a request per\nitem. Nothing writes back into the archive.\n\nAccess is bearer token. Users are provisioned through a Doctrine console\ncommand into a small SQLite store — there are four of them, which is the right\nnumber, and a full user database would have been architecture for its own sake.\nTokens are issued once through a secrets link, and the whole service is\nrestricted to a static IP allowlist. Two independent controls, so a leaked token\nalone is not enough.\n\nBulk file delivery is deliberately not the API's job. Serving tens of terabytes\nthrough a metadata service would have been the wrong shape, so files are\nmirrored to an AWS S3 bucket on the partner's side and pulled from there.\n\n## The mirror\n\nThe second half of the project, and the part that runs unattended.\n\nA Python service using the AWS SDK pushes archive files into the partner's S3\nbucket, scheduled with cron to run at weekends when there is capacity for it.\n**Over 20 TB has been transferred.**\n\nTwo things keep it from becoming a one-off migration that quietly rots:\n\n- **New archives enrol themselves.** Rather than maintaining a list, the job\n  reads a database field marking an archive as designated for transfer, and\n  picks up anything new on its next run. Adding an archive to the mirror is a\n  data change, not a code change.\n- **A daily reconciliation job checks the mirror against the archive** and\n  reports any archive whose files are missing on the far side, alongside log\n  checks on the transfer itself.\n\nThat second job is the one that matters. A copy you never verify is not a\nmirror, it is an assumption — and at 20 TB, nobody is going to notice a gap by\nlooking.\n\n## Outcome\n\nLive and in use. The partner's VRE presents researchers with a desktop\nenvironment holding the files they selected, ready for scientific work.\n\nWeekly meetings with the partner team have run since June 2025. Beyond the\nimplementation, a lot of my contribution has been advising on how the front end\nshould present archaeological data types, and shaping endpoints so that\npresentation is straightforward on their side — decisions that are much cheaper\nto get right in the API than to work around in a client."
+      "body": "## Problem\n\nThe STFC Hartree Centre needed programmatic access to Archaeology Data Service\nholdings for a virtual research environment they were building, as part of HSDS\n— which ADS operates within, so this is partner work rather than an outside\nrequest. Researchers\nusing that VRE need to find a collection, see what is in it, and load the actual\nfiles into a working environment where they can be manipulated — none of which\nis possible against a website designed for human browsing.\n\nThe data also had to stay under our control. Handing over a database dump would\nhave been simpler and completely wrong: no access control, no revocation, no\nrecord of what left.\n\n## Approach\n\nBuilt with one other senior developer, who did the larger share of the work. I\nown it as the technical contact for the API and for questions about ADS data.\n\nThe service is API Platform on Symfony, containerised with Docker in both\ndevelopment and production. Around ten endpoints model the archive the way it\nactually works — three resources rather than one flat export:\n\n- **Collections** — searchable, so the partner can find material by subject\n- **Objects** — paginated within a collection, since collections get large\n- **Representations** — the file versions of an object, both the original\n  preservation copy and the dissemination copy\n\nAlmost everything is a `GET`. A single `PUT` endpoint exists so the partner can\nrequest several specific objects in one call rather than issuing a request per\nitem. Nothing writes back into the archive.\n\nAccess is bearer token. Users are provisioned through a Doctrine console\ncommand into a small SQLite store — there are four of them, which is the right\nnumber, and a full user database would have been architecture for its own sake.\nTokens are issued once through a secrets link, and the whole service is\nrestricted to a static IP allowlist. Two independent controls, so a leaked token\nalone is not enough.\n\nBulk file delivery is deliberately not the API's job. Serving tens of terabytes\nthrough a metadata service would have been the wrong shape, so files are\nmirrored to an AWS S3 bucket on the partner's side and pulled from there.\n\n## The mirror\n\nThe second half of the project, and the part that runs unattended.\n\nA Python service using the AWS SDK pushes archive files into the partner's S3\nbucket, scheduled with cron to run at weekends when there is capacity for it.\n**Over 26.7 TB has been transferred.**\n\nTwo things keep it from becoming a one-off migration that quietly rots:\n\n- **New archives enrol themselves.** Rather than maintaining a list, the job\n  reads a database field marking an archive as designated for transfer, and\n  picks up anything new on its next run. Adding an archive to the mirror is a\n  data change, not a code change.\n- **A daily reconciliation job checks the mirror against the archive** and\n  reports any archive whose files are missing on the far side, alongside log\n  checks on the transfer itself.\n\nThat second job is the one that matters. A copy you never verify is not a\nmirror, it is an assumption — and at 26.7 TB, nobody is going to notice a gap by\nlooking.\n\n## Outcome\n\nLive and in use. The partner's VRE presents researchers with a desktop\nenvironment holding the files they selected, ready for scientific work.\n\nWeekly meetings with the partner team have run since June 2025. Beyond the\nimplementation, a lot of my contribution has been advising on how the front end\nshould present archaeological data types, and shaping endpoints so that\npresentation is straightforward on their side — decisions that are much cheaper\nto get right in the API than to work around in a client."
     },
     {
       "title": "Metrics Dashboard",
@@ -808,13 +856,34 @@
       "body": "## Problem\n\nMy fiancée was looking for specific shoes and bags for our wedding, second-hand,\nat a price worth having. Those listings appear and sell within minutes, and the\nonly way to catch one is to be looking at the exact moment it goes up — which\nmeans either refreshing a search all day or not getting them.\n\nThe requirement was narrow and real: tell us when something matching a saved\nsearch appears, quickly enough to act, and do not tell us the same thing twice.\n\n## Approach\n\nA polling watcher with a notification pipeline behind it.\n\n**The constraint shaped the design.** Requests route through rotating proxies on\na plan with a hard 3GB monthly allowance, so bandwidth is the budget the whole\nthing is built around. That rules out the obvious approach of pulling full pages\non a tight loop. Instead the client fetches as little as it can get away with per\ncheck, which is the difference between a tool that runs all month and one that\nexhausts its quota in a week.\n\n**PostgreSQL is what makes it usable rather than annoying.** Every listing seen\nis recorded, so a notification only fires for something genuinely new. Without\nthat, a watcher on a busy search is just a machine repeating itself until you\nmute it.\n\n**Discord is the notification surface**, chosen because it is where we already\nwere, and because it renders price and image inline — so a listing can be judged\nfrom the notification without opening anything.\n\nThe target sits behind commercial bot protection, so a naive client gets nothing\nback. Working within that shaped request pacing and how the client presents\nitself.\n\n## Outcome\n\nIt runs, it stays inside its bandwidth allowance, and it found what it was built\nto find.\n\nThe transferable part is the constraint. Most scheduled jobs are written as\nthough bandwidth, rate limits and duplicate work are free, and they are not —\nthe same thinking applies directly to the reconciliation job on the archive's S3\nmirror, which also has to check a lot without doing a lot."
     },
     {
+      "title": "WordPress Dependency Pipeline",
+      "slug": "wordpress-dependency-pipeline",
+      "year": 2026,
+      "role": "Sole developer",
+      "status": "live",
+      "featured": false,
+      "order": 11,
+      "summary": "A patched security hole turned into a pipeline that keeps a Composer-managed WordPress current on its own — auto-merging what is safe, escalating what is not, and cutting update noise by around 80%.",
+      "stack": [
+        "WordPress",
+        "Bedrock",
+        "Composer",
+        "GitHub Actions",
+        "Dependabot",
+        "Slack"
+      ],
+      "repo": null,
+      "url": null,
+      "body": "## Problem\n\nA WordPress instance was exposed to a known shell-upload vulnerability. Patching\nit took an afternoon; the actual problem took longer to admit, which is that the\nsite would drift out of date again and nobody would notice until the next\nadvisory.\n\nWordPress dependency updates fail in a particular way. Turn automation on\nnaively and you get a wall of pull requests nobody reads, so they get ignored,\nso you are back where you started with extra noise. Leave it manual and it\ndepends on somebody remembering.\n\n## Approach\n\nThe site is Bedrock — a Composer-managed WordPress — so its dependencies are\ntractable rather than a folder full of plugins. That made a real pipeline\npossible using Dependabot and GitHub Actions.\n\n**Grouping, because noise is the failure mode.** Semantic package grouping and\nrule-based limits consolidate minor and patch updates for plugins and core into\nfar fewer pull requests. That cut PR volume and automated build minutes by\nroughly 80% — a number that matters less as a saving than as the reason anybody\nstill looks at the ones that remain.\n\n**Auto-merge with guardrails.** Custom GitHub Actions workflows validate,\nsquash and merge safe patch and minor updates without a human. Anything that\ncould break is not eligible, so the automation is trusted to be boring.\n\n**Escalation, not silence.** A custom Slack app receives major version alerts,\nso breaking core and plugin releases go to a person for manual review before\nthey reach production. The pipeline is explicitly not allowed to decide the\nrisky cases.\n\n## Outcome\n\nThe site keeps itself current for the routine majority of updates, and asks for\na human on the ones that warrant it.\n\nThe part I would keep is the noise reduction. An automation that produces more\nalerts than anyone reads is worse than no automation, because it converts a\nknown gap into a false sense of coverage. Grouping the updates is what made the\nrest of it worth having."
+    },
+    {
       "title": "Elliott Young Design",
       "slug": "elliott-young-design",
       "year": 2024,
       "role": "Design collaboration and build — my first commissioned work",
       "status": "live",
       "featured": false,
-      "order": 10,
+      "order": 12,
       "summary": "My first paid commission: two React sites for a CIAT-registered architectural technology practice, built so the renders sell the work and the owner never has to maintain a server.",
       "stack": [
         "React",
@@ -837,7 +906,7 @@
       "role": "Sole developer",
       "status": "live",
       "featured": false,
-      "order": 11,
+      "order": 13,
       "summary": "A portfolio you browse as a Linux filesystem — employment history lives in /var/log/career and is searchable with grep.",
       "stack": [
         "React",

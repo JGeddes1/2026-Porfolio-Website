@@ -6,7 +6,7 @@ role: Co-developer and technical contact
 status: live
 featured: true
 order: 1
-summary: A bearer-authenticated API and a 20 TB S3 mirror that let an external research partner search a national archaeology archive and pull collections into their own virtual research environment.
+summary: A bearer-authenticated API and a 26.7 TB S3 mirror that let an external research partner search a national archaeology archive and pull collections into their own virtual research environment.
 stack: [PHP, Symfony, API Platform, Docker, SQLite, Python, AWS S3, cron]
 repo:
 url:
@@ -61,7 +61,7 @@ The second half of the project, and the part that runs unattended.
 
 A Python service using the AWS SDK pushes archive files into the partner's S3
 bucket, scheduled with cron to run at weekends when there is capacity for it.
-**Over 20 TB has been transferred.**
+**Over 26.7 TB has been transferred.**
 
 Two things keep it from becoming a one-off migration that quietly rots:
 
@@ -74,7 +74,7 @@ Two things keep it from becoming a one-off migration that quietly rots:
   checks on the transfer itself.
 
 That second job is the one that matters. A copy you never verify is not a
-mirror, it is an assumption — and at 20 TB, nobody is going to notice a gap by
+mirror, it is an assumption — and at 26.7 TB, nobody is going to notice a gap by
 looking.
 
 ## Outcome
