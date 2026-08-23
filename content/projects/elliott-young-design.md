@@ -2,11 +2,11 @@
 title: Elliott Young Design
 slug: elliott-young-design
 year: 2024
-role: Developer
+role: Design collaboration and build — my first commissioned work
 status: live
 featured: false
 order: 10
-summary: Two React sites built for a designer — a personal portfolio with 3D work, then a business site with maps and image galleries — both deployed to GitHub Pages with no backend to maintain.
+summary: My first paid commission: two React sites for a CIAT-registered architectural technology practice, built so the renders sell the work and the owner never has to maintain a server.
 stack: [React, Vite, React Router, Three.js, Framer Motion, Leaflet, EmailJS, GitHub Pages]
 repo: https://github.com/elliottyoungdesign/EYD
 url: https://elliottyoungdesign.github.io/EYD/
@@ -14,43 +14,56 @@ url: https://elliottyoungdesign.github.io/EYD/
 
 ## Problem
 
-A designer needs a website, and the requirements are the ones that make design
-work hard rather than the ones that make it interesting: the visual result is
-the product, the client knows what looks right without necessarily knowing how
-to ask for it, and there is no budget for anything with a monthly bill attached.
+Elliott Young Design is an architectural technology practice in the North East
+of England, registered with the Chartered Institute of Architectural
+Technologists. The work is remodelling and extending homes, produced in AutoCAD
+with 3D modelling and rendering — which means the practice sells on images, and
+a website that does not do the images justice actively costs work.
 
-Two jobs, in sequence — a personal portfolio first, then a site for the business.
+Two jobs in sequence: a personal portfolio first, then the practice site.
+
+The constraints were the ones that make small commissions hard. No budget for
+anything with a monthly bill. A client who knows exactly what looks right
+without necessarily having the vocabulary to specify it. And an owner who is an
+architectural technologist, not a sysadmin, and should never have to think about
+the site's infrastructure again.
 
 ## Approach
 
-Both are React applications built with Vite, routed client-side, and deployed
-as static files to GitHub Pages. That last constraint drove most of the rest:
-**no server means no server to maintain, no hosting bill, and nothing for a
-non-technical owner to keep patched.**
+Both are React applications built with Vite, routed client-side, and deployed as
+static files to GitHub Pages. **No server means no hosting bill, nothing to
+patch, and nothing that breaks quietly two years later** — the right answer for a
+site whose owner should be drawing buildings rather than applying security
+updates.
 
-**The portfolio** leans on motion and dimension, because that is what a design
-portfolio is selling. Three.js through `react-three/fiber` and `drei` handles
-the 3D, with `framer-motion` for transitions and a vertical timeline for the
-career section.
+The rest followed from what the practice is selling:
 
-**The business site** has different problems to solve. `react-leaflet` puts the
-business on a map, two image-zoom libraries let visitors inspect design work
-closely without leaving the page, and scroll-triggered animation carries the
-narrative down the page.
+- **Image zoom** on the practice site, so a visitor can inspect a render or a
+  finished extension closely without leaving the page. For a business whose
+  product is visual detail, "click to see it properly" is a functional
+  requirement, not a flourish.
+- **Three.js**, through `react-three/fiber` and `drei`, on the portfolio — fitting
+  for someone whose day job is 3D modelling.
+- **A Leaflet map**, because a residential practice is a local business and
+  people want to know whether it covers where they live.
+- **Motion** via `framer-motion` and scroll-triggered animation, used to pace the
+  work down the page rather than to decorate it.
+- **EmailJS** for the contact forms, so enquiries reach an inbox without standing
+  up a server, a database, or a form handler needing maintenance.
 
-**Contact forms without a backend.** Both use EmailJS, so enquiries reach an
-inbox without standing up a server, a database, or a form handler that needs
-securing. For a site with no other dynamic behaviour, adding infrastructure just
-to send an email would have been the wrong trade.
+I worked out the design with Elliott in conversation rather than from a brief —
+talking through what he wanted, proposing how it could work, and then building
+it — and implemented the result.
 
 ## Outcome
 
-Both are live and owned by the client rather than by me — static files on free
-hosting, with nothing that expires, needs renewing, or breaks quietly when a
-dependency stops being maintained.
+Both sites are live, and they belong to the client: static files on free
+hosting, with nothing to renew and no dependency that fails silently.
 
-The useful part of this work was not technical. Building to someone else's taste
-means getting requirements out of a person who thinks visually rather than in
-specifications, and accepting that "it doesn't feel right yet" is real feedback
-that has to be turned into a change. That is a different skill from the work I
-do on infrastructure, and a better one to have practised than not.
+This was my first commissioned work, and the part worth keeping was not
+technical. Everything else in this portfolio is work I scoped myself, where I
+decided what finished looked like. Here somebody else did, and getting there
+meant pulling requirements out of a person who thinks visually, then treating
+"it doesn't feel right yet" as real feedback to be turned into a specific
+change. That is a genuinely different skill from the infrastructure work, and
+better practised on a friend's business than on a stranger's.
