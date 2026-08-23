@@ -53,9 +53,9 @@
     {
       "name": "git",
       "category": "tooling",
-      "level": 65,
+      "level": 70,
       "lastUsed": "2026-08-20",
-      "blurb": "Version control and collaborative work, including documentation sites"
+      "blurb": "Branching, pull requests and reviewing colleagues' code — and the CI that runs off it"
     },
     {
       "name": "windows",
@@ -181,7 +181,7 @@
       "category": "tooling",
       "level": 50,
       "lastUsed": "2026-08-20",
-      "blurb": "Continuous deployment to a VPS, driven from push"
+      "blurb": "Continuous deployment to a VPS, and dependency pipelines with auto-merge guardrails"
     },
     {
       "name": "caddy",

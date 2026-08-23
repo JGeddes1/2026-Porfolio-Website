@@ -142,6 +142,12 @@
             "msg": "found it in the Lucee exception logs: de-nested the query loops, preloaded thumbnails from the database ahead of the query, raised the heap ceiling from 512MB to 3GB, and confirmed with a heap dump in Eclipse MAT that it was on-heap pressure rather than a leak"
           },
           {
+            "ts": "2025-10-07T13:20:00",
+            "level": "INFO",
+            "event": "resolved",
+            "msg": "unblocked a colleague's GitHub auto-deployment — directory permissions and group membership on the deploy account"
+          },
+          {
             "ts": "2025-10-14T09:30:00",
             "level": "WARN",
             "event": "incident",
@@ -190,6 +196,12 @@
             "msg": "sole ownership of the remote desktop server — accounts, software updates and capacity planning"
           },
           {
+            "ts": "2026-02-02T15:05:00",
+            "level": "OK",
+            "event": "shipped",
+            "msg": "first pull request raised and merged on my own, against a codebase I did not write"
+          },
+          {
             "ts": "2026-02-02T16:30:00",
             "level": "OK",
             "event": "hardened",
@@ -230,6 +242,12 @@
             "level": "INFO",
             "event": "automated",
             "msg": "Google Apps Script and Qualtrics tooling built for research teams collecting survey data"
+          },
+          {
+            "ts": "2026-06-24T11:30:00",
+            "level": "INFO",
+            "event": "reviewed",
+            "msg": "reviewing colleagues' pull requests as a routine part of the team's workflow, not just raising my own"
           },
           {
             "ts": "2026-07-21T10:20:00",
@@ -334,6 +352,12 @@
             "level": "INFO",
             "event": "migrated",
             "msg": "VLE support documentation rebuilt in MkDocs, maintained through git and GitHub"
+          },
+          {
+            "ts": "2023-11-20T14:00:00",
+            "level": "INFO",
+            "event": "reviewed",
+            "msg": "shared and reviewed code through GitHub with the Digital Education Team — first professional experience of working that way"
           },
           {
             "ts": "2024-01-15T11:05:00",
@@ -479,9 +503,9 @@
     {
       "name": "git",
       "category": "tooling",
-      "level": 65,
+      "level": 70,
       "lastUsed": "2026-08-20",
-      "blurb": "Version control and collaborative work, including documentation sites"
+      "blurb": "Branching, pull requests and reviewing colleagues' code — and the CI that runs off it"
     },
     {
       "name": "windows",
@@ -607,7 +631,7 @@
       "category": "tooling",
       "level": 50,
       "lastUsed": "2026-08-20",
-      "blurb": "Continuous deployment to a VPS, driven from push"
+      "blurb": "Continuous deployment to a VPS, and dependency pipelines with auto-merge guardrails"
     },
     {
       "name": "caddy",
