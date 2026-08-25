@@ -62,7 +62,7 @@ export default function Boot({ onDone, onGui }: Props) {
   useEffect(() => { scrollRef.current?.scrollIntoView({ block: 'end' }) }, [shown])
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden bg-bg">
+    <div className="force-dark fixed inset-0 z-50 overflow-hidden bg-bg">
       <div className="h-full overflow-y-auto px-4 py-6 font-mono text-sm leading-relaxed sm:px-6">
         <div className="mx-auto max-w-4xl">
           {bootScript.slice(0, shown).map((entry, i) => (

@@ -1,9 +1,22 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0B0E14" />
+    <!--
+      Resolve the theme before first paint. Doing this in React would flash the
+      wrong palette between HTML arriving and hydration.
+    -->
+    <script>
+      try {
+        var t = localStorage.getItem('portfolio.theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
     <title>Jamie Geddes — Systems Administrator / Programmer</title>
     <meta name="description" content="Portfolio of a systems administrator and programmer. Browse the career log, skills and projects as a Linux shell session — or use the standard site." />
     <meta property="og:type" content="website" />

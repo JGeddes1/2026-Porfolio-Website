@@ -50,7 +50,7 @@ export default function TerminalMount() {
 
   return (
     <div
-      className={`fixed inset-0 z-40 overflow-y-auto bg-bg font-mono text-fg ${closing ? 'animate-[screenClose_420ms_ease-in_forwards]' : ''}`}
+      className={`force-dark fixed inset-0 z-40 overflow-y-auto bg-bg font-mono text-fg ${closing ? 'animate-[screenClose_420ms_ease-in_forwards]' : ''}`}
     >
       {booting && (
         <Boot

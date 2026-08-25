@@ -49,6 +49,47 @@
   to { opacity: 1; transform: none; }
 }
 
+/*
+ * Light theme — DESIGN.md §8. Applied only when the visitor asks for it, or
+ * when their system prefers light and they have expressed no preference.
+ *
+ * The terminal is deliberately excluded: a shell with a matrix boot sequence
+ * is a dark artefact, and a light one reads as broken rather than themed. It
+ * pins itself with .force-dark below.
+ */
+:root[data-theme="light"] {
+  --color-bg: #f6f7f9;
+  --color-bg-panel: #ffffff;
+  --color-bg-raised: #e9edf2;
+  --color-fg: #141a24;
+  --color-fg-dim: #4a5666;
+  --color-fg-faint: #606c7d;
+  --color-accent: #0f7a43;
+  --color-accent-2: #2352c4;
+  --color-warn: #8a5a00;
+  --color-error: #b3243c;
+  --color-ok: #0f7a43;
+  color-scheme: light;
+}
+
+/* The terminal keeps the dark palette whatever the page theme is. */
+.force-dark {
+  --color-bg: #0b0e14;
+  --color-bg-panel: #121721;
+  --color-bg-raised: #1a2130;
+  --color-fg: #c8d3e0;
+  --color-fg-dim: #95a0af;
+  --color-fg-faint: #828893;
+  --color-accent: #4ade80;
+  --color-accent-2: #7aa2f7;
+  --color-warn: #e5c07b;
+  --color-error: #f07188;
+  --color-ok: #4ade80;
+  color-scheme: dark;
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+}
+
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }

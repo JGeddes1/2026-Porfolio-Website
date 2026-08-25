@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { NavLink, Link } from 'react-router'
 import { setMode } from '../../lib/mode'
 import { profile } from '../../lib/content'
+import ThemeToggle from './ThemeToggle'
 
 const links = [
   { to: '/about', label: 'About' },
@@ -38,6 +39,7 @@ export default function Nav() {
               {l.label}
             </NavLink>
           ))}
+          <ThemeToggle />
           <button
             onClick={toTerminal}
             title="Browse this site as a terminal"
@@ -71,10 +73,11 @@ export default function Nav() {
                 </NavLink>
               </li>
             ))}
-            <li>
+            <li className="flex items-center gap-4 pt-1">
               <button onClick={toTerminal} className="font-mono text-xs text-fg-dim">
                 {'>_'} terminal mode
               </button>
+              <ThemeToggle />
             </li>
           </ul>
         </div>

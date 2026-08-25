@@ -238,6 +238,9 @@ Adding a job = editing one JSON file. Both modes update. No duplicated content, 
 Shipped with two extra guards: total reveal is capped near 500ms so a large `tree` never holds the reader hostage, and any keypress or click finishes the reveal immediately. The visitor's own echoed input is never animated — only output is.
 
 **GUI mode look:** same palette, spacious grid, large type, project cards with hover states, career timeline rail, skill bars styled as `df -h` gauges. Terminal DNA without the terminal.
+
+**Light theme** (added 2026-08-25): GUI mode only. An explicit choice wins; otherwise the system preference is followed, and dark is the fallback since the site is dark by identity. Resolved by an inline script in `<head>` before first paint — doing it in React would flash the wrong palette between HTML arriving and hydration.
+The **terminal is deliberately excluded** and pins itself with `.force-dark`. A shell with a matrix boot sequence is a dark artefact; a light one reads as broken rather than themed. Every light pair clears WCAG AA — the accent had to move from `#4ade80` to `#0f7a43`, since the terminal green is 1.7:1 on white.
 Shipped at P5: Inter for prose, JetBrains Mono retained for every label, path, timestamp and log line — so the two modes read as one system. Section headings are filesystem paths (`/srv/projects`, `/var/log/career`), which is what ties the GUI back to the shell without imitating it.
 Project bodies render through a ~90-line markdown subset renderer rather than a library: the content is ours and uses a known subset, so a full parser would be ~30KB of dependency to render text we control.
 `startx` no longer cuts — the terminal collapses to a scanline and blinks out like a CRT losing signal, 420ms, skipped under reduced-motion.
