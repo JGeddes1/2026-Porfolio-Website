@@ -44,6 +44,6 @@ recurring interruption from technical staff and gets stakeholders answers
 without a queue.
 
 It currently runs inside the network only, because it is not yet hardened for
-external exposure. Authentication is the work in progress — OAuth2 with
+external exposure. Authentication is the work in progress — OAuth2 potentiality is being explored with
 Shibboleth, so it can use existing institutional identity rather than growing a
 user store of its own.

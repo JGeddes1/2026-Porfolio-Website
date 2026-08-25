@@ -32,9 +32,7 @@ the site's infrastructure again.
 
 Both are React applications built with Vite, routed client-side, and deployed as
 static files to GitHub Pages. **No server means no hosting bill, nothing to
-patch, and nothing that breaks quietly two years later** — the right answer for a
-site whose owner should be drawing buildings rather than applying security
-updates.
+patch, and nothing that breaks quietly two years later** — This was after discussions about how they wanted to host it, and costs for each option.
 
 The rest followed from what the practice is selling:
 

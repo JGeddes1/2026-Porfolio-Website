@@ -15,7 +15,7 @@ url:
 ## Problem
 
 Preparing a deposit for long-term archiving involves a lot of checking that a
-person is bad at and a computer is good at. Attribute fields have to match the
+person can easily miss when large archives come in. Attribute fields have to match the
 supplied metadata. Filenames have to meet the archive's standards. GIS material
 has to reach a preservation format, with images for the website.
 
@@ -55,6 +55,6 @@ knowledge of it, which is a documentation and handover problem rather than a
 technical one, and a mistake I would not repeat: shipping a tool is not the same
 as embedding it.
 
-This is also the work that changed my career. It was built during a Digital
+This is also the work that helped to change my career. It was built during a Digital
 Archives Assistant role — nominally data entry — and showing that the team's
-repetitive work could be automated is what led to the System Officer post.
+repetitive work could be automated is what helped to land me in to the System Officer post.

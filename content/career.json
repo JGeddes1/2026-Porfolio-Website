@@ -251,13 +251,13 @@
           "ts": "2026-08-03T09:40:00",
           "level": "WARN",
           "event": "incident",
-          "msg": "WordPress instance exposed to a known shell-upload vulnerability"
+          "msg": "WordPress instance hit by a wp2shell shell-upload vulnerability — sole responder on call that day"
         },
         {
           "ts": "2026-08-03T14:15:00",
           "level": "OK",
           "event": "hardened",
-          "msg": "patched, then Dependabot and GitHub Actions put in front of it so the next one is caught before I am"
+          "msg": "patched and verified the same day, then put Dependabot and GitHub Actions in front of it so the next one is caught before it needs someone on call"
         }
       ]
     },

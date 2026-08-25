@@ -44,7 +44,7 @@ across sources rather than trusting any of them.
 From there:
 
 - **Price history.** Prices are stored as a time series rather than overwritten,
-  so each product carries a chart of every vendor's price over the last 60 days.
+  so each product carries a chart of every vendor's price over the last 60-120 days.
   Seeing that a shoe just dropped £15 is more useful than seeing what it costs.
 - **Faceted search.** Filters on price range, brand, vendor, style, skill level,
   gender and size, with sortable columns and pagination over the result set.
@@ -89,9 +89,6 @@ straight to **boulderingbeta.co.uk**. Physical collateral for a website sounds
 like a category error until you remember where climbers actually are: standing
 at a wall, about to notice their shoes are worn through.
 
-It is also the reason the shutdown below was a judgement rather than a
-withdrawal. The thing had a domain, an identity and a route to real people. What
-it could not have was a business model.
 
 ## Outcome
 

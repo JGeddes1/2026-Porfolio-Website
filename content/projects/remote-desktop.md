@@ -16,7 +16,7 @@ url:
 
 Archive work means moving large files — converting them, and copying between the
 organisation's NFS filestores. Staff working from home were doing this over the
-VPN, so every transfer left the network, came back in, and crossed several
+VPN, so every transfer had extra packet size to transfer with the IPSec protocol that left the network, came back in, and crossed several
 switches and routers on the way. File conversions and downloads that are routine
 in the office were taking long enough to interfere with the working day.
 
@@ -50,5 +50,4 @@ drive was saturating on disk I/O; several users writing large files to one
 volume had made the disk the ceiling. Adding a second physical drive and
 splitting users across the two removed the contention.
 
-That distinction is the part worth keeping: the symptom looked like an
-underpowered machine, and the cause was one busy spindle.
+

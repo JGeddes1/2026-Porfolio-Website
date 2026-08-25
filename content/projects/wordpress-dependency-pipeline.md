@@ -6,7 +6,7 @@ role: Sole developer
 status: live
 featured: false
 order: 11
-summary: A patched security hole turned into a pipeline that keeps a Composer-managed WordPress current on its own — auto-merging what is safe, escalating what is not, and cutting update noise by around 80%.
+summary: A live wp2shell vulnerability I handled alone on call, turned into a pipeline that keeps a Composer-managed WordPress current on its own — auto-merging what is safe, escalating what is not, and cutting update noise by around 80%.
 stack: [WordPress, Bedrock, Composer, GitHub Actions, Dependabot, Slack]
 repo:
 url:
@@ -14,10 +14,15 @@ url:
 
 ## Problem
 
-A WordPress instance was exposed to a known shell-upload vulnerability. Patching
-it took an afternoon; the actual problem took longer to admit, which is that the
-site would drift out of date again and nobody would notice until the next
-advisory.
+A WordPress instance was hit by wp2shell, a shell-upload vulnerability that
+lets an attacker drop executable code onto the server through the upload path.
+I was the only person on call that day, so triage, patching and verification
+were mine end to end.
+
+Patching it took an afternoon. The actual problem took longer to admit, which
+is that the site would drift out of date again and nobody would notice until
+the next advisory — and the next one might land on a day when nobody was
+available at all.
 
 WordPress dependency updates fail in a particular way. Turn automation on
 naively and you get a wall of pull requests nobody reads, so they get ignored,
@@ -49,6 +54,11 @@ risky cases.
 
 The site keeps itself current for the routine majority of updates, and asks for
 a human on the ones that warrant it.
+
+The point of building it was not the incident, which was resolved the same day.
+It was that being the only person available made the fragility obvious: a site
+whose security depends on somebody noticing an advisory is one holiday away
+from being unpatched.
 
 The part I would keep is the noise reduction. An automation that produces more
 alerts than anyone reads is worse than no automation, because it converts a

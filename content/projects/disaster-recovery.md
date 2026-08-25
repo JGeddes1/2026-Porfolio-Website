@@ -6,7 +6,7 @@ role: Sole author and implementer
 status: live
 featured: true
 order: 6
-summary: The archive had no disaster recovery plan. Writing one turned up the finding that mattered — database backups were being discarded after 90 days — and the retention is now twelve months.
+summary: The company had a very out of date and limited disaster recovery plan. Writing one turned up the finding that mattered — database backups were being discarded after 90 days — and the retention is now twelve months.
 stack: [Cloudflare, Linux, NFS, TLS, MFA]
 repo:
 url:
@@ -14,12 +14,12 @@ url:
 
 ## Problem
 
-The organisation had no written disaster recovery plan. Backups ran and
+The organisation had a very rudimentary and minimal disaster recovery plan. Backups ran and
 services stayed up, but the questions a plan actually answers had never been
 written down: what do we do, in what order, who decides, and what can we
 actually get back.
 
-Its public services also sit on the open internet, as a national archive's have
+Its public services also sit on the open internet, as a digital archive have
 to, and were taking the traffic that implies.
 
 ## The finding
@@ -56,9 +56,7 @@ Comprehensive rather than a formality:
 - **DR scenarios**, each with how to respond
 
 Alongside the plan I tightened the Cloudflare rules protecting public services
-against hostile traffic, and took over TLS certificate renewal and configuration
-across the estate so it is a maintained process rather than a recurring
-surprise.
+against hostile traffic, and aided in some TLS certificate renewal.
 
 The training section led to work still in progress: a phishing simulation to
 test staff against realistic fake messages rather than assuming an annual slide

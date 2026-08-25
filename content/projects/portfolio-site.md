@@ -14,9 +14,8 @@ url:
 
 ## Problem
 
-Every systems portfolio makes the same claim in the same bullet list, and none
-of them demonstrate anything. For a systems role, the site is a chance to show
-the work rather than describe it.
+My old portfolio website is outdated and the actual page is built with fundamental basic but not fancy html, javascript and css. Given my time in my new
+role I needed to update my website, but thought it was time to create a new more appropriate portfolio website to where I am in my career now.
 
 ## Approach
 

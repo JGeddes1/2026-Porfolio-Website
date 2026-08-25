@@ -16,16 +16,16 @@ url:
 
 When I moved into the System Officer role, database backups across all three
 engines the organisation runs — Oracle, PostgreSQL and MySQL — were a manual
-routine. Somebody had to remember, and somebody had to do it.
+routine. Somebody had to remember, and somebody had to do it, taking up out of hours work for a colleague.
 
 Manual backups fail in a specific way. They do not stop working loudly; they get
 skipped on a busy week, then a busier one, and the gap is only found at the
-point where it matters most. For a national archive, the backup is not a
+point where it matters most. For a national digital archive, the backup is not a
 convenience.
 
 ## Approach
 
-Scripted the lot, one job per engine, scheduled with cron.
+Scripted the lot with python, scheduled with cron.
 
 Dumps are compressed and written to NFS storage, into a directory structure the
 scripts build themselves — year and month folders created automatically as they
@@ -40,9 +40,9 @@ steps, because nobody finds out it stopped.
 
 Backups land in more than one place. Alongside the primary NFS copy there is an
 offsite NFS server in another country and a copy on the university campus, with
-tape behind that. Past roughly eighteen months, tape is the only remaining copy.
+tape behind that. Past 3 months, the automated backups are the only remaining copy.
 
-Retention currently prunes beyond five years, which is due a review against the
+Retention currently prunes beyond 12 months, which is due a review against the
 formal retention policy rather than left at a number that seemed reasonable.
 
 ## Outcome
@@ -50,7 +50,4 @@ formal retention policy rather than left at a number that seemed reasonable.
 No manual step remains. Backups happen because the schedule says so, and if one
 fails, Slack says so.
 
-**A restore has been performed from these backups and completed cleanly.** That
-matters more than any other sentence on this page: an untested backup is a
-hope, not a recovery plan, and most backup systems have never actually been
-asked the question.
+**A restore has been performed from these backups and completed cleanly.** 

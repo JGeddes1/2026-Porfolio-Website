@@ -6,7 +6,7 @@ role: Co-developer and technical contact
 status: live
 featured: true
 order: 1
-summary: A bearer-authenticated API and a 26.7 TB S3 mirror that let an external research partner search a national archaeology archive and pull collections into their own virtual research environment.
+summary: A bearer-authenticated API and a ever growing 26.7 TB S3 mirror that let an external research partner search a national archaeology archive and pull collections into their own virtual research environment.
 stack: [PHP, Symfony, API Platform, Docker, SQLite, Python, AWS S3, cron]
 repo:
 url:
@@ -14,8 +14,8 @@ url:
 
 ## Problem
 
-The STFC Hartree Centre needed programmatic access to Archaeology Data Service
-holdings for a virtual research environment they were building, as part of HSDS
+A partner needed programmatic access to Archaeology Data Service
+holdings for a virtual research environment they were building, as part of HSDS projects deliverables
 — which ADS operates within, so this is partner work rather than an outside
 request. Researchers
 using that VRE need to find a collection, see what is in it, and load the actual
@@ -28,7 +28,7 @@ record of what left.
 
 ## Approach
 
-Built with one other senior developer, who did the larger share of the work. I
+Built with one other senior developer, who guided me and shared the work. I
 own it as the technical contact for the API and for questions about ADS data.
 
 The service is API Platform on Symfony, containerised with Docker in both

@@ -51,7 +51,3 @@ itself.
 It runs, it stays inside its bandwidth allowance, and it found what it was built
 to find.
 
-The transferable part is the constraint. Most scheduled jobs are written as
-though bandwidth, rate limits and duplicate work are free, and they are not —
-the same thinking applies directly to the reconciliation job on the archive's S3
-mirror, which also has to check a lot without doing a lot.
