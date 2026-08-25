@@ -29,6 +29,11 @@ jobs:
 
       - run: npm ci
 
+      # fs.json and content.json are generated from /content and gitignored,
+      # so a fresh checkout has neither. typecheck and test both import them
+      # directly, so content must exist before either can run.
+      - run: npm run content
+
       # Types and the shell test suite gate the deploy. A broken build should
       # fail here rather than reach the site.
       - run: npm run typecheck
