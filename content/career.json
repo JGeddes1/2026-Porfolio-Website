@@ -251,7 +251,7 @@
           "ts": "2026-08-03T09:40:00",
           "level": "WARN",
           "event": "incident",
-          "msg": "WordPress instance hit by a wp2shell shell-upload vulnerability — sole responder on call that day"
+          "msg": "WordPress instance exposed to wp2shell — two chained flaws allowing code injection with no login and no user interaction; sole responder on call that day"
         },
         {
           "ts": "2026-08-03T14:15:00",

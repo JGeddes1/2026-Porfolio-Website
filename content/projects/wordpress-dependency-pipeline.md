@@ -6,7 +6,7 @@ role: Sole developer
 status: live
 featured: false
 order: 11
-summary: A live wp2shell vulnerability I handled alone on call, turned into a pipeline that keeps a Composer-managed WordPress current on its own — auto-merging what is safe, escalating what is not, and cutting update noise by around 80%.
+summary: An unauthenticated remote code injection exposure I handled alone on call, turned into a pipeline that keeps a Composer-managed WordPress current on its own — auto-merging what is safe, escalating what is not, and cutting update noise by around 80%.
 stack: [WordPress, Bedrock, Composer, GitHub Actions, Dependabot, Slack]
 repo:
 url:
@@ -14,8 +14,12 @@ url:
 
 ## Problem
 
-A WordPress instance was hit by wp2shell, a shell-upload vulnerability that
-lets an attacker drop executable code onto the server through the upload path.
+A WordPress instance was exposed to wp2shell: two chained flaws, patched
+upstream in July 2026, that allowed malicious code to be injected **without a
+login and without any user interaction**. A successful exploit does not just
+deface a site — it hands over broad privileges and whatever the installation
+can reach, including database credentials, tokens and API keys.
+
 I was the only person on call that day, so triage, patching and verification
 were mine end to end.
 
