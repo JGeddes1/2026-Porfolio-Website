@@ -47,6 +47,13 @@
           "dateSource": "inferred"
         },
         {
+          "ts": "2025-04-17T09:20:00",
+          "level": "INFO",
+          "event": "onboarded",
+          "msg": "approval to investigate phishing simulation testing, off the back of the disaster recovery work",
+          "dateSource": "tracker"
+        },
+        {
           "ts": "2025-04-22T15:20:00",
           "level": "OK",
           "event": "shipped",
@@ -163,7 +170,28 @@
           "level": "INFO",
           "event": "hardened",
           "msg": "TLS certificate renewal and configuration taken over across public-facing services",
-          "dateSource": "estimated"
+          "dateSource": "stated"
+        },
+        {
+          "ts": "2025-08-26T09:45:00",
+          "level": "INFO",
+          "event": "migrated",
+          "msg": "staff estate moved to Windows 11 ahead of the Windows 10 end-of-support deadline",
+          "dateSource": "stated"
+        },
+        {
+          "ts": "2025-09-22T10:30:00",
+          "level": "OK",
+          "event": "onboarded",
+          "msg": "first staff enrolled onto the remote desktop after a testing period",
+          "dateSource": "stated"
+        },
+        {
+          "ts": "2025-10-06T09:50:00",
+          "level": "INFO",
+          "event": "adopted",
+          "msg": "sole ownership of the remote desktop server — accounts, software updates and capacity planning",
+          "dateSource": "stated"
         },
         {
           "ts": "2025-10-07T13:20:00",
@@ -180,25 +208,11 @@
           "dateSource": "tracker"
         },
         {
-          "ts": "2025-12-09T11:15:00",
-          "level": "WARN",
-          "event": "incident",
-          "msg": "remote desktop crawling under concurrent transfers — the ceiling was scratch disk I/O saturation, not CPU",
-          "dateSource": "estimated"
-        },
-        {
-          "ts": "2025-12-16T15:40:00",
-          "level": "OK",
-          "event": "resolved",
-          "msg": "second physical drive added and users split across both; original sizing had come from watching real laptop workloads in Task Manager",
-          "dateSource": "estimated"
-        },
-        {
-          "ts": "2026-01-15T09:50:00",
+          "ts": "2026-01-13T11:30:00",
           "level": "INFO",
-          "event": "adopted",
-          "msg": "sole ownership of the remote desktop server — accounts, software updates and capacity planning",
-          "dateSource": "estimated"
+          "event": "reviewed",
+          "msg": "reviewing colleagues' pull requests as a routine part of the team's workflow, not just raising my own",
+          "dateSource": "stated"
         },
         {
           "ts": "2026-01-20T13:25:00",
@@ -229,17 +243,24 @@
           "dateSource": "estimated"
         },
         {
+          "ts": "2026-03-05T11:15:00",
+          "level": "WARN",
+          "event": "incident",
+          "msg": "remote desktop crawling under concurrent transfers — the ceiling was scratch disk I/O saturation, not CPU",
+          "dateSource": "stated"
+        },
+        {
+          "ts": "2026-03-12T15:40:00",
+          "level": "OK",
+          "event": "resolved",
+          "msg": "second physical drive added and users split across both; original sizing had come from watching real laptop workloads in Task Manager",
+          "dateSource": "stated"
+        },
+        {
           "ts": "2026-03-17T11:00:00",
           "level": "OK",
           "event": "tested",
           "msg": "restore performed from an automated backup and verified clean",
-          "dateSource": "estimated"
-        },
-        {
-          "ts": "2026-04-22T09:45:00",
-          "level": "INFO",
-          "event": "migrated",
-          "msg": "staff estate moved to Windows 11 ahead of the Windows 10 end-of-support deadline",
           "dateSource": "estimated"
         },
         {
@@ -250,38 +271,10 @@
           "dateSource": "stated"
         },
         {
-          "ts": "2026-05-19T14:05:00",
-          "level": "INFO",
-          "event": "shipped",
-          "msg": "Tabby SFTP plugin built to an accessibility requirement — dark-mode transfer client with copy/paste and edit-in-place saving straight back to the server",
-          "dateSource": "estimated"
-        },
-        {
           "ts": "2026-06-08T15:10:00",
           "level": "INFO",
           "event": "automated",
           "msg": "Google Apps Script and Qualtrics tooling built for research teams collecting survey data",
-          "dateSource": "estimated"
-        },
-        {
-          "ts": "2026-06-24T11:30:00",
-          "level": "INFO",
-          "event": "reviewed",
-          "msg": "reviewing colleagues' pull requests as a routine part of the team's workflow, not just raising my own",
-          "dateSource": "estimated"
-        },
-        {
-          "ts": "2026-07-08T14:20:00",
-          "level": "INFO",
-          "event": "tested",
-          "msg": "phishing simulation being stood up to test staff against realistic messages rather than assume the training landed",
-          "dateSource": "estimated"
-        },
-        {
-          "ts": "2026-07-21T10:20:00",
-          "level": "INFO",
-          "event": "shipped",
-          "msg": "Tabby server health plugin polling top for CPU, memory load and uptime at the terminal",
           "dateSource": "estimated"
         },
         {
@@ -304,6 +297,27 @@
           "event": "hardened",
           "msg": "patched, then worked the incident: unauthorised administrator accounts found and removed, all admin credentials rotated, logs swept for further indicators",
           "dateSource": "tracker"
+        },
+        {
+          "ts": "2026-08-11T14:05:00",
+          "level": "INFO",
+          "event": "shipped",
+          "msg": "Tabby SFTP plugin built to an accessibility requirement — dark-mode transfer client with copy/paste and edit-in-place saving straight back to the server",
+          "dateSource": "stated"
+        },
+        {
+          "ts": "2026-08-18T10:20:00",
+          "level": "INFO",
+          "event": "shipped",
+          "msg": "Tabby server health plugin polling top for CPU, memory load and uptime at the terminal",
+          "dateSource": "stated"
+        },
+        {
+          "ts": "2026-08-19T14:20:00",
+          "level": "INFO",
+          "event": "tested",
+          "msg": "phishing simulation close to deployment — begun alongside the disaster recovery plan, to test staff against realistic messages rather than assume the training landed",
+          "dateSource": "stated"
         }
       ]
     },
