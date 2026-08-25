@@ -7,6 +7,7 @@ import { tourSteps } from '../src/terminal/tour'
 import { getNode, loadFs } from '../src/terminal/fs'
 import { toText, type CommandContext } from '../src/terminal/output'
 import fsData from '../src/content/fs.json'
+import content from '../src/content/content.json'
 
 const fs = loadFs(fsData)
 let cwd = fs.home
@@ -81,7 +82,7 @@ check('pipe cat into grep', `cat ${firstLog} | grep INFO`, o => o.includes('INFO
 check('three-stage pipe', `cat ${firstLog} | grep INFO | wc`, o => Number(o) >= 1)
 check('quoted args hold together', 'echo "one two"', o => o === 'one two')
 check('whoami', 'whoami', o => o.includes('Jamie Geddes'))
-check('contact reads conf', 'contact', o => o.includes('jamiegeddes32@gmail.com'))
+check('contact reads conf', 'contact', o => o.includes(content.profile.contact.email))
 check('neofetch', 'neofetch', o => o.includes('Kernel') && o.includes('Shell'))
 check('neofetch label column aligns', 'neofetch', o => {
   const cols = o.split('\n').map(l => l.indexOf(' : '))
@@ -120,6 +121,9 @@ check('wget offers the cv', 'wget resume.pdf', o => o.includes('200 OK'))
 // --- man ------------------------------------------------------------------
 check('certifications mount', 'ls /opt/certifications', o => o.includes('az-900') && o.includes('mta-html5'))
 check('education mounts', 'ls /opt/education', o => o.includes('bsc-computer-science'))
+check('talks mount', 'ls /opt/talks', o => o.includes('caa-amsterdam-2023'))
+check('talk file reads', 'cat /opt/talks/ai-in-archaeology-2026.txt', o =>
+  o.includes('Panellist') && o.includes('training data'))
 check('degree file reads', 'cat /opt/education/bsc-computer-science.txt', o =>
   o.includes('York St John') && o.includes('2:1') && o.includes('Cyber Security'))
 check('msc lists its dissertation', 'cat /opt/education/msc-digital-archaeology.txt', o =>

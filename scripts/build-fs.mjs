@@ -138,6 +138,7 @@ const career = JSON.parse(await readFile(path.join(CONTENT, 'career.json'), 'utf
 const skillsDoc = JSON.parse(await readFile(path.join(CONTENT, 'skills.json'), 'utf8'))
 const certsDoc = JSON.parse(await readFile(path.join(CONTENT, 'certifications.json'), 'utf8'))
 const eduDoc = JSON.parse(await readFile(path.join(CONTENT, 'education.json'), 'utf8'))
+const talksDoc = JSON.parse(await readFile(path.join(CONTENT, 'talks.json'), 'utf8'))
 
 const projectFiles = (await readdir(path.join(CONTENT, 'projects'))).filter(f => f.endsWith('.md'))
 const projects = []
@@ -228,6 +229,24 @@ const eduFiles = (eduDoc.education ?? []).map(entry => {
   })
 })
 
+const talkFiles = (talksDoc.talks ?? []).map(talk => {
+  const body = [
+    `# ${talk.title}`,
+    `event    : ${talk.event}`,
+    `role     : ${talk.role}`,
+    `date     : ${formatEarned({ earned: talk.date, precision: talk.precision })}`,
+    talk.location ? `location : ${talk.location}` : null,
+    '',
+    ...wrapText(talk.summary, 76),
+    '',
+  ].filter(l => l !== null).join('\n')
+
+  return file(`${talk.slug}.txt`, body, {
+    mtime: talk.date ?? today(),
+    meta: { kind: 'talk', slug: talk.slug },
+  })
+})
+
 const contactConf = [
   '# /etc/contact.conf',
   `email    = ${profile.contact.email}`,
@@ -266,6 +285,7 @@ const fs = dir('/', [
   dir('opt', [
     dir('certifications', certFiles),
     dir('education', eduFiles),
+    dir('talks', talkFiles),
   ]),
 ])
 
@@ -294,6 +314,9 @@ const resume = {
   certifications: (certsDoc.certifications ?? []).map(c => ({
     name: c.name, code: c.code ?? null, issuer: c.issuer, earned: c.earned, url: c.url ?? null,
   })),
+  talks: (talksDoc.talks ?? []).map(t => ({
+    title: t.title, event: t.event, role: t.role, date: t.date, location: t.location ?? null,
+  })),
   education: (eduDoc.education ?? []).map(e => ({
     qualification: e.qualification, subject: e.subject, institution: e.institution,
     awarded: e.end, grade: e.grade ?? null,
@@ -314,10 +337,11 @@ await writeFile(path.join(OUT, 'content.json'), JSON.stringify({
   profile, career, skills: skillsDoc.skills, projects,
   certifications: certsDoc.certifications ?? [],
   education: eduDoc.education ?? [],
+  talks: talksDoc.talks ?? [],
 }, null, 2))
 
 const count = (n) => n.type === 'dir' ? 1 + (n.children ?? []).reduce((a, c) => a + count(c), 0) : 1
 console.log(`fs.json      ${count(fs)} nodes`)
 console.log(`content.json ${projects.length} projects, ${career.jobs.length} jobs, ${skillsDoc.skills.length} skills`)
 console.log(`resume.json  ${(JSON.stringify(resume).length / 1024).toFixed(1)} KB at /api/resume.json`)
-console.log(`             ${certFiles.length} certifications, ${eduFiles.length} education entries`)
+console.log(`             ${certFiles.length} certifications, ${eduFiles.length} education, ${talkFiles.length} talks`)

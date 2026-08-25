@@ -1,4 +1,4 @@
-import { certifications, education, profile, skillsByCategory } from '../../lib/content'
+import { certifications, education, formatKnownDate, profile, skillsByCategory, talks } from '../../lib/content'
 import SectionHeading from '../components/SectionHeading'
 
 const categoryLabel: Record<string, string> = {
@@ -22,6 +22,29 @@ export default function About() {
           ))}
         </div>
       </section>
+
+      {talks.length > 0 && (
+        <section>
+          <SectionHeading path="/opt/talks">Talks and conferences</SectionHeading>
+          <ol className="space-y-6">
+            {talks.map(talk => (
+              <li key={talk.slug} className="border-l-2 border-fg-faint/30 pl-5">
+                <div className="flex flex-wrap items-baseline gap-x-3">
+                  <h3 className="font-medium text-fg">{talk.title}</h3>
+                  <span className="ml-auto font-mono text-xs text-fg-faint">
+                    {formatKnownDate(talk.date, talk.precision)}
+                  </span>
+                </div>
+                <p className="mt-1 text-sm text-accent">{talk.event}</p>
+                <p className="mt-1 font-mono text-xs text-fg-faint">
+                  {talk.role}{talk.location ? ` · ${talk.location}` : ''}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-fg-dim">{talk.summary}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       {education.length > 0 && (
         <section>

@@ -96,6 +96,17 @@ export interface Education {
   dissertation?: { title: string, summary: string }
 }
 
+export interface Talk {
+  slug: string
+  title: string
+  event: string
+  role: string
+  date: string
+  precision?: 'year' | 'month' | 'day'
+  location: string | null
+  summary: string
+}
+
 export interface Content {
   profile: Profile
   career: { jobs: Job[] }
@@ -103,4 +114,5 @@ export interface Content {
   projects: Project[]
   certifications: Certification[]
   education: Education[]
+  talks: Talk[]
 }

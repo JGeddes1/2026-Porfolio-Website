@@ -3,13 +3,13 @@ title: Bouldering Beta
 slug: bouldering-beta
 year: 2025
 role: Sole developer, from scrape to TLS
-status: retired
+status: live
 featured: true
 order: 4
-summary: A climbing shoe price comparison site — scraping five retailers, matching their listings to one product, tracking prices over time, and serving it through a faceted search. Shut down deliberately once the economics proved unworkable.
+summary: A live climbing shoe price comparison site — scraping five retailers, matching their listings to one product, tracking prices over time, and serving it through a faceted search on infrastructure I own end to end.
 stack: [React, Vite, Tailwind, Express, PostgreSQL, Docker, GitHub Actions, Caddy, Cloudflare, Linux]
 repo:
-url:
+url: https://boulderingbeta.co.uk
 images:
   - src: /media/projects/bouldering-beta/01-product.png
     alt: Product page showing a Scarpa Vapour V with prices from five vendors and a 60-day price history chart
@@ -95,15 +95,19 @@ it could not have was a business model.
 
 ## Outcome
 
-It worked, and I shut it down.
+Live at [boulderingbeta.co.uk](https://boulderingbeta.co.uk).
 
-The only route to revenue was affiliate marketing, and the affiliate programmes
-for the brands worth comparing would not accept a site without traffic numbers I
-did not have. That is a chicken-and-egg barrier rather than a problem to solve
-harder: running costs were real and accumulating, the path to covering them was
-gated on scale I had no cheap way to reach, and continuing would have been
-sentiment rather than judgement.
+It has not run continuously. I took it down once, and the reason is worth
+stating plainly: the only route to revenue was affiliate marketing, and the
+affiliate programmes for the brands worth comparing would not accept a site
+without traffic numbers I did not have. Running costs were real and
+accumulating, and continuing purely on optimism would have been sentiment
+rather than judgement.
 
-Killing it was the right call, and the infrastructure work carried straight into
-my day job — the Docker, deployment and TLS habits here are the same ones now
-keeping an archive online.
+It is back up because the thing works and I would rather it existed than not —
+which is a different decision from expecting it to pay for itself, and I am
+clear about which one I am making.
+
+The infrastructure work carried straight into my day job either way. The
+Docker, deployment and TLS habits here are the same ones now keeping an
+archive online.

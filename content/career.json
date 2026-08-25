@@ -212,6 +212,12 @@
           "msg": "staff estate moved to Windows 11 ahead of the Windows 10 end-of-support deadline"
         },
         {
+          "ts": "2026-05-14T10:00:00",
+          "level": "INFO",
+          "event": "presented",
+          "msg": "panellist and speaker at an AI in archaeology conference — where AI is worth using in the field, and why training data and its biases decide the answer"
+        },
+        {
           "ts": "2026-05-19T14:05:00",
           "level": "INFO",
           "event": "shipped",
@@ -275,6 +281,12 @@
           "msg": "role=\"Digital Archives Assistant\" org=\"Archaeology Data Service\""
         },
         {
+          "ts": "2024-06-11T10:15:00",
+          "level": "INFO",
+          "event": "onboarded",
+          "msg": "OASIS helpdesk support, answering tickets and writing up the common queries as a blog post"
+        },
+        {
           "ts": "2024-07-15T11:20:00",
           "level": "WARN",
           "event": "incident",
@@ -285,6 +297,12 @@
           "level": "OK",
           "event": "automated",
           "msg": "built a set of Python executables collapsing those steps into a single run"
+        },
+        {
+          "ts": "2024-10-08T13:40:00",
+          "level": "INFO",
+          "event": "catalogued",
+          "msg": "HS2 GIS archiving"
         },
         {
           "ts": "2024-11-19T10:30:00",
@@ -394,6 +412,18 @@
           "level": "INFO",
           "event": "catalogued",
           "msg": "collection records maintained at volume, accuracy checked against deposited material"
+        },
+        {
+          "ts": "2022-10-05T09:30:00",
+          "level": "INFO",
+          "event": "presented",
+          "msg": "represented the organisation at 3D modelling and XML ontologies workshops in Pisa"
+        },
+        {
+          "ts": "2023-04-03T14:00:00",
+          "level": "INFO",
+          "event": "presented",
+          "msg": "wrote and delivered a paper at CAA Amsterdam on HS2 and UNPATH'D Waters against FAIR principles"
         }
       ]
     },

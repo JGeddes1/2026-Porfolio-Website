@@ -116,6 +116,21 @@ for (const cert of certs) {
   }
 }
 
+// --- talks -----------------------------------------------------------------
+const talks = JSON.parse(await readFile(path.join(CONTENT, 'talks.json'), 'utf8')).talks ?? []
+
+for (const talk of talks) {
+  const where = `talks.json[${talk.slug}]`
+  for (const key of ['title', 'event', 'role', 'summary']) {
+    if (!talk[key] || isTodo(talk[key])) block(where, `${key} is missing or TODO`)
+  }
+  if (!isDate(talk.date)) block(where, 'date is not valid')
+  else if (!['year', 'month', 'day'].includes(talk.precision ?? 'day')) {
+    block(where, `precision must be year, month or day (got "${talk.precision}")`)
+  }
+  if (!talk.location) warn(where, 'no location recorded')
+}
+
 // --- education -------------------------------------------------------------
 const education = JSON.parse(await readFile(path.join(CONTENT, 'education.json'), 'utf8')).education ?? []
 

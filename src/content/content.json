@@ -12,7 +12,7 @@
     },
     "about": "I am a systems officer at the Archaeology Data Service in York, where I look after the servers behind a national digital archive. That covers the unglamorous half of infrastructure — patching, TLS, backups, disaster recovery, edge rules — and the half I enjoy more, which is finding the manual routine nobody has questioned in years and replacing it with something that runs on its own.\n\nI came into IT sideways. I read Computer Science at York St John, then took a masters in digital archaeology, and the combination made me harder to place than either would have been alone — so I took an archives role and used it to prove I could write the tooling the team needed. The Python tools I built for archiving digital assets are what turned a data-entry job into a systems one.\n\nBefore that I spent a year in the University of York's Digital Education Team, taking academic departments through the migration to Blackboard Ultra. Running workshops and drop-ins for staff who did not choose the change taught me more about explaining technical decisions than any amount of documentation would have. That work was recognised with a Making the Difference award.\n\nDigital preservation turns out to be good training for infrastructure work, and the detour through archaeology stopped being a detour somewhere around the point I was automating an archive's backups. Both disciplines ask the same question: will this still be here, and still be readable, long after the person who set it up has gone.",
     "contact": {
-      "email": "jamiegeddes32@gmail.com",
+      "email": "jgeddes513@gmail.com",
       "github": "https://github.com/JGeddes1",
       "linkedin": "https://linkedin.com/in/jamie-geddes1",
       "website": ""
@@ -238,6 +238,12 @@
             "msg": "staff estate moved to Windows 11 ahead of the Windows 10 end-of-support deadline"
           },
           {
+            "ts": "2026-05-14T10:00:00",
+            "level": "INFO",
+            "event": "presented",
+            "msg": "panellist and speaker at an AI in archaeology conference — where AI is worth using in the field, and why training data and its biases decide the answer"
+          },
+          {
             "ts": "2026-05-19T14:05:00",
             "level": "INFO",
             "event": "shipped",
@@ -301,6 +307,12 @@
             "msg": "role=\"Digital Archives Assistant\" org=\"Archaeology Data Service\""
           },
           {
+            "ts": "2024-06-11T10:15:00",
+            "level": "INFO",
+            "event": "onboarded",
+            "msg": "OASIS helpdesk support, answering tickets and writing up the common queries as a blog post"
+          },
+          {
             "ts": "2024-07-15T11:20:00",
             "level": "WARN",
             "event": "incident",
@@ -311,6 +323,12 @@
             "level": "OK",
             "event": "automated",
             "msg": "built a set of Python executables collapsing those steps into a single run"
+          },
+          {
+            "ts": "2024-10-08T13:40:00",
+            "level": "INFO",
+            "event": "catalogued",
+            "msg": "HS2 GIS archiving"
           },
           {
             "ts": "2024-11-19T10:30:00",
@@ -420,6 +438,18 @@
             "level": "INFO",
             "event": "catalogued",
             "msg": "collection records maintained at volume, accuracy checked against deposited material"
+          },
+          {
+            "ts": "2022-10-05T09:30:00",
+            "level": "INFO",
+            "event": "presented",
+            "msg": "represented the organisation at 3D modelling and XML ontologies workshops in Pisa"
+          },
+          {
+            "ts": "2023-04-03T14:00:00",
+            "level": "INFO",
+            "event": "presented",
+            "msg": "wrote and delivered a paper at CAA Amsterdam on HS2 and UNPATH'D Waters against FAIR principles"
           }
         ]
       },
@@ -730,10 +760,10 @@
       "slug": "bouldering-beta",
       "year": 2025,
       "role": "Sole developer, from scrape to TLS",
-      "status": "retired",
+      "status": "live",
       "featured": true,
       "order": 4,
-      "summary": "A climbing shoe price comparison site — scraping five retailers, matching their listings to one product, tracking prices over time, and serving it through a faceted search. Shut down deliberately once the economics proved unworkable.",
+      "summary": "A live climbing shoe price comparison site — scraping five retailers, matching their listings to one product, tracking prices over time, and serving it through a faceted search on infrastructure I own end to end.",
       "stack": [
         "React",
         "Vite",
@@ -747,7 +777,7 @@
         "Linux"
       ],
       "repo": null,
-      "url": null,
+      "url": "https://boulderingbeta.co.uk",
       "images": [
         {
           "src": "/media/projects/bouldering-beta/01-product.png",
@@ -774,7 +804,7 @@
           "alt": "Printed Bouldering Beta business card with QR code and strapline"
         }
       ],
-      "body": "## Problem\n\nClimbing shoes are sold across a lot of retailers at prices that move\nconstantly, and finding the cheapest pair of a specific model means opening a\ndozen tabs. The information exists; it is just scattered, and it is stale the\nmoment you write it down.\n\n## Approach\n\n**The hard part was not scraping — it was agreement.** Five retailers list the\nsame shoe under different names, split across gender variants, in different\nsize systems. Ellis Brigham's \"Vapour V — Men\" and BananaFingers' \"Vapour V —\nUnisex\" are the same product to a buyer and different rows to a database.\nGetting to one canonical shoe with five prices attached meant matching listings\nacross sources rather than trusting any of them.\n\nFrom there:\n\n- **Price history.** Prices are stored as a time series rather than overwritten,\n  so each product carries a chart of every vendor's price over the last 60 days.\n  Seeing that a shoe just dropped £15 is more useful than seeing what it costs.\n- **Faceted search.** Filters on price range, brand, vendor, style, skill level,\n  gender and size, with sortable columns and pagination over the result set.\n- **Fuzzy search.** Typing \"kronos\" finds the Evolv Kronos. This meant reading\n  properly about string matching and ranking rather than reaching for `LIKE '%'`\n  and hoping.\n- **Size availability.** Sizes are collected per listing and normalised across\n  EU and UK systems, so the filters only offer sizes that someone actually has\n  in stock.\n\nReact, Vite and Tailwind on the front, an Express API in the middle, PostgreSQL\nunderneath.\n\n## The infrastructure\n\nWhich is what I actually got out of the project:\n\n- **Docker** for the whole stack, so the thing that ran locally was the thing\n  that ran in production\n- **GitHub Actions** deploying automatically on push, driving an `up.sh` script\n  on the server — my first proper continuous deployment rather than copying\n  files\n- **A VPS I provisioned and hardened myself**, rather than a platform that hides\n  the server from you\n- **A real domain bought through Cloudflare**, with DNS I had to understand\n  rather than click through\n- **HTTPS via Caddy**, which handles certificate issue and renewal\n\nThat list is why this project matters more than the site did. Working through it\nmeant owning every layer between a git push and a stranger loading a page over\nTLS.\n\n## Getting it in front of people\n\nA comparison site nobody has heard of has a marketing problem before it has a\ntechnical one, so I treated that as part of the build rather than something to\nworry about later.\n\nI designed the identity — the climbing shoe mark, the orange and charcoal\npalette — and had posters and business cards printed, both carrying a QR code\nstraight to **boulderingbeta.co.uk**. Physical collateral for a website sounds\nlike a category error until you remember where climbers actually are: standing\nat a wall, about to notice their shoes are worn through.\n\nIt is also the reason the shutdown below was a judgement rather than a\nwithdrawal. The thing had a domain, an identity and a route to real people. What\nit could not have was a business model.\n\n## Outcome\n\nIt worked, and I shut it down.\n\nThe only route to revenue was affiliate marketing, and the affiliate programmes\nfor the brands worth comparing would not accept a site without traffic numbers I\ndid not have. That is a chicken-and-egg barrier rather than a problem to solve\nharder: running costs were real and accumulating, the path to covering them was\ngated on scale I had no cheap way to reach, and continuing would have been\nsentiment rather than judgement.\n\nKilling it was the right call, and the infrastructure work carried straight into\nmy day job — the Docker, deployment and TLS habits here are the same ones now\nkeeping an archive online."
+      "body": "## Problem\n\nClimbing shoes are sold across a lot of retailers at prices that move\nconstantly, and finding the cheapest pair of a specific model means opening a\ndozen tabs. The information exists; it is just scattered, and it is stale the\nmoment you write it down.\n\n## Approach\n\n**The hard part was not scraping — it was agreement.** Five retailers list the\nsame shoe under different names, split across gender variants, in different\nsize systems. Ellis Brigham's \"Vapour V — Men\" and BananaFingers' \"Vapour V —\nUnisex\" are the same product to a buyer and different rows to a database.\nGetting to one canonical shoe with five prices attached meant matching listings\nacross sources rather than trusting any of them.\n\nFrom there:\n\n- **Price history.** Prices are stored as a time series rather than overwritten,\n  so each product carries a chart of every vendor's price over the last 60 days.\n  Seeing that a shoe just dropped £15 is more useful than seeing what it costs.\n- **Faceted search.** Filters on price range, brand, vendor, style, skill level,\n  gender and size, with sortable columns and pagination over the result set.\n- **Fuzzy search.** Typing \"kronos\" finds the Evolv Kronos. This meant reading\n  properly about string matching and ranking rather than reaching for `LIKE '%'`\n  and hoping.\n- **Size availability.** Sizes are collected per listing and normalised across\n  EU and UK systems, so the filters only offer sizes that someone actually has\n  in stock.\n\nReact, Vite and Tailwind on the front, an Express API in the middle, PostgreSQL\nunderneath.\n\n## The infrastructure\n\nWhich is what I actually got out of the project:\n\n- **Docker** for the whole stack, so the thing that ran locally was the thing\n  that ran in production\n- **GitHub Actions** deploying automatically on push, driving an `up.sh` script\n  on the server — my first proper continuous deployment rather than copying\n  files\n- **A VPS I provisioned and hardened myself**, rather than a platform that hides\n  the server from you\n- **A real domain bought through Cloudflare**, with DNS I had to understand\n  rather than click through\n- **HTTPS via Caddy**, which handles certificate issue and renewal\n\nThat list is why this project matters more than the site did. Working through it\nmeant owning every layer between a git push and a stranger loading a page over\nTLS.\n\n## Getting it in front of people\n\nA comparison site nobody has heard of has a marketing problem before it has a\ntechnical one, so I treated that as part of the build rather than something to\nworry about later.\n\nI designed the identity — the climbing shoe mark, the orange and charcoal\npalette — and had posters and business cards printed, both carrying a QR code\nstraight to **boulderingbeta.co.uk**. Physical collateral for a website sounds\nlike a category error until you remember where climbers actually are: standing\nat a wall, about to notice their shoes are worn through.\n\nIt is also the reason the shutdown below was a judgement rather than a\nwithdrawal. The thing had a domain, an identity and a route to real people. What\nit could not have was a business model.\n\n## Outcome\n\nLive at [boulderingbeta.co.uk](https://boulderingbeta.co.uk).\n\nIt has not run continuously. I took it down once, and the reason is worth\nstating plainly: the only route to revenue was affiliate marketing, and the\naffiliate programmes for the brands worth comparing would not accept a site\nwithout traffic numbers I did not have. Running costs were real and\naccumulating, and continuing purely on optimism would have been sentiment\nrather than judgement.\n\nIt is back up because the thing works and I would rather it existed than not —\nwhich is a different decision from expecting it to pay for itself, and I am\nclear about which one I am making.\n\nThe infrastructure work carried straight into my day job either way. The\nDocker, deployment and TLS habits here are the same ones now keeping an\narchive online."
     },
     {
       "title": "Database Backup Automation",
@@ -1087,6 +1117,38 @@
         "Advanced Web Development",
         "Major Project"
       ]
+    }
+  ],
+  "talks": [
+    {
+      "slug": "ai-in-archaeology-2026",
+      "title": "AI in archaeology: training data, bias and effective use",
+      "event": "AI in Archaeology conference",
+      "role": "Panellist and speaker",
+      "date": "2026-05-01",
+      "precision": "month",
+      "location": null,
+      "summary": "Gave a presentation and sat on the panel, covering how the organisation currently uses AI and where it could be used well. The discussion kept returning to training data — that the output is only as good as what goes in, and that archaeological data carries its own biases which get amplified rather than corrected by a model trained carelessly."
+    },
+    {
+      "slug": "caa-amsterdam-2023",
+      "title": "HS2 and UNPATH'D Waters, with respect to FAIR principles",
+      "event": "CAA (Computer Applications and Quantitative Methods in Archaeology), Amsterdam",
+      "role": "Author and speaker",
+      "date": "2023-01-01",
+      "precision": "year",
+      "location": "Amsterdam, Netherlands",
+      "summary": "Wrote and delivered a paper in person on two major archive projects and how they measure against FAIR principles — findable, accessible, interoperable, reusable."
+    },
+    {
+      "slug": "pisa-workshops-2022",
+      "title": "3D modelling and XML ontologies workshops",
+      "event": "Workshops, Pisa",
+      "role": "Attended, representing the Archaeology Data Service",
+      "date": "2022-01-01",
+      "precision": "year",
+      "location": "Pisa, Italy",
+      "summary": "Represented the organisation at workshops on 3D modelling and XML ontologies for cultural heritage data."
     }
   ]
 }

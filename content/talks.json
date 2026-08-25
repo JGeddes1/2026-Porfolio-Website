@@ -1,0 +1,35 @@
+{
+  "$comment": "Talks and conferences render as files in /opt/talks and as a section on the GUI About page. Newest first.",
+  "talks": [
+    {
+      "slug": "ai-in-archaeology-2026",
+      "title": "AI in archaeology: training data, bias and effective use",
+      "event": "AI in Archaeology conference",
+      "role": "Panellist and speaker",
+      "date": "2026-05-01",
+      "precision": "month",
+      "location": null,
+      "summary": "Gave a presentation and sat on the panel, covering how the organisation currently uses AI and where it could be used well. The discussion kept returning to training data — that the output is only as good as what goes in, and that archaeological data carries its own biases which get amplified rather than corrected by a model trained carelessly."
+    },
+    {
+      "slug": "caa-amsterdam-2023",
+      "title": "HS2 and UNPATH'D Waters, with respect to FAIR principles",
+      "event": "CAA (Computer Applications and Quantitative Methods in Archaeology), Amsterdam",
+      "role": "Author and speaker",
+      "date": "2023-01-01",
+      "precision": "year",
+      "location": "Amsterdam, Netherlands",
+      "summary": "Wrote and delivered a paper in person on two major archive projects and how they measure against FAIR principles — findable, accessible, interoperable, reusable."
+    },
+    {
+      "slug": "pisa-workshops-2022",
+      "title": "3D modelling and XML ontologies workshops",
+      "event": "Workshops, Pisa",
+      "role": "Attended, representing the Archaeology Data Service",
+      "date": "2022-01-01",
+      "precision": "year",
+      "location": "Pisa, Italy",
+      "summary": "Represented the organisation at workshops on 3D modelling and XML ontologies for cultural heritage data."
+    }
+  ]
+}

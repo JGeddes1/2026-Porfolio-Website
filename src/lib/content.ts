@@ -14,6 +14,17 @@ export const skills = content.skills
 export const projects = [...content.projects].sort((a, b) => a.order - b.order)
 export const certifications = content.certifications ?? []
 export const education = content.education ?? []
+export const talks = content.talks ?? []
+
+/** Render a date only as precisely as it is actually known. */
+export function formatKnownDate(value: string, precision?: 'year' | 'month' | 'day'): string {
+  const date = new Date(value)
+  if (precision === 'year') return String(date.getUTCFullYear())
+  if (precision === 'month') {
+    return date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+  }
+  return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+}
 export const featured = projects.filter(p => p.featured)
 
 /** Most recent log lines across every job, newest first. */
