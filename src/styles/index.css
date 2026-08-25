@@ -13,8 +13,11 @@
   --color-bg-panel: #121721;
   --color-bg-raised: #1a2130;
   --color-fg: #c8d3e0;
-  --color-fg-dim: #6b7a90;
-  --color-fg-faint: #3d4757;
+  /* WCAG AA at 4.5:1 on every surface these sit on. The originals were
+     #6b7a90 (4.43:1 — just under, and it carries most of the body prose) and
+     #3d4757 (2.06:1 — unreadable). Hierarchy fg > fg-dim > fg-faint kept. */
+  --color-fg-dim: #95a0af;
+  --color-fg-faint: #828893;
   --color-accent: #4ade80;
   --color-accent-2: #7aa2f7;
   --color-warn: #e5c07b;

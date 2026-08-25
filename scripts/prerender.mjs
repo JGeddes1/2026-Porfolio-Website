@@ -80,6 +80,14 @@ for (const url of staticPaths) {
     url === '/' ? `<script type="application/ld+json">${JSON.stringify(personLd)}</script>` : '',
   ].filter(Boolean).join('\n    ')
 
+  // Social platforms do not resolve relative og:image paths.
+  if (SITE) {
+    html = html.replace(
+      /<meta property="og:image" content="[^"]*" \/>/,
+      `<meta property="og:image" content="${SITE}/media/og-card.png" />`,
+    )
+  }
+
   if (head) html = html.replace('</head>', `    ${head}\n  </head>`)
 
   const outPath = url === '/'

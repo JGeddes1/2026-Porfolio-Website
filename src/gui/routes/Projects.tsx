@@ -15,7 +15,7 @@ export default function Projects() {
 
       <ul className="grid gap-4 sm:grid-cols-2">
         {projects.map(project => (
-          <li key={project.slug}><ProjectCard project={project} /></li>
+          <li key={project.slug}><ProjectCard project={project} headingLevel={2} /></li>
         ))}
       </ul>
     </div>

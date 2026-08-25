@@ -8,13 +8,14 @@
     "dev": "npm run content && vite",
     "build:client": "vite build",
     "build:server": "vite build --ssr src/entry-server.tsx --outDir dist/server",
-    "build": "npm run content && node scripts/check-content.mjs && npm run build:client && npm run build:server && node scripts/prerender.mjs",
+    "build": "npm run content && npm run og && node scripts/check-content.mjs && npm run build:client && npm run build:server && node scripts/prerender.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "tsx scripts/smoke.ts",
     "content:check": "node scripts/check-content.mjs",
     "content:check:strict": "node scripts/check-content.mjs --strict",
-    "image": "node scripts/optimise-image.mjs"
+    "image": "node scripts/optimise-image.mjs",
+    "og": "node scripts/build-og-card.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",

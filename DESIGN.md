@@ -301,6 +301,7 @@ public/media/           # project images (user-supplied)
 ```
 
 **Budget:** LCP < 1.5s, JS < 150KB gzipped, Lighthouse >= 95 on GUI routes.
+**Final: initial JS 99.3 KB gzip**, after splitting the terminal into a 38.5 KB chunk that only loads in `tty` mode. Contrast audited to WCAG AA on every surface; `fg-dim` and `fg-faint` were both below the threshold and were raised.
 Measured after P7 plus content: **JS ~118 KB gzip, CSS 6.0 KB gzip.** The full Tier 2/3 command set cost 4.4 KB; the rest of the growth is written content. Shell 5.3 KB; boot/matrix/CRT 2.5 KB; the rest is content, which now dominates.
 **Watch item:** `content.json` ships in full on first load. Past ~130 KB, split project bodies out so they load per route.
 Font note: import `@fontsource/jetbrains-mono/latin-*.css`, never the unprefixed files — those pull Cyrillic/Greek/Vietnamese subsets and cost 20 KB gzip of dead `@font-face`.
@@ -344,7 +345,8 @@ Net: the site ships with **zero generated media**. Everything is code or real wo
 - **P5 — GUI mode:** DONE 2026-08-22. static routes, cards, timeline, `startx` transition, mobile default.
 - **P6 — onboarding:** DONE 2026-08-22. hint bar, `tour`, first-visit overlay, idle nudge.
 - **P7 — Tier 2/3 commands, easter eggs, `grep` demo.** DONE 2026-08-22.
-- **P8 — perf, a11y audit, SEO meta, analytics, domain, ship.**
+- **P8 — perf, a11y, SEO, ship.** DONE 2026-08-25 apart from the DNS switch-on, which is Jamie's to do.
+  Analytics deliberately dropped — optional for a personal site, and self-hosting Plausible means another service to run.
 
 ---
 
@@ -360,7 +362,7 @@ Net: the site ships with **zero generated media**. Everything is code or real wo
 | 6 | ~~Idle matrix screensaver~~ | **DONE: 90s, ambient variant** |
 | 7 | ~~Project count + slugs~~ | **DONE: eleven, real slugs** |
 | 8 | ~~Domain name~~ | **jamiegeddes.uk.** A custom domain means `base` stays `/`, so the repo name no longer affects the URL. |
-| 9 | Analytics (Plausible / none) | Plausible, self-host |
+| 9 | ~~Analytics~~ | **Dropped. Not worth a service to run for a personal site.** |
 | 10 | Blog / `/var/log/thoughts`? | Phase 2, post-launch |
 | 11 | ~~Backup retention: did we extend it?~~ | **CONFIRMED from the DR plan: old data was discarded after 90 days; most databases are now agreed at twelve months. On the site.** |
 | 12 | ~~Free project slot~~ | **FILLED: Bouldering Beta and Marketplace Watcher** |

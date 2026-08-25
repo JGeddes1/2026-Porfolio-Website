@@ -4,6 +4,8 @@ import { Link } from 'react-router'
 export default function NotFound() {
   return (
     <div className="space-y-8">
+      <h1 className="text-3xl font-semibold tracking-tight">Page not found</h1>
+
       <div className="overflow-x-auto rounded-lg border border-error/30 bg-bg-panel p-4">
         <pre className="min-w-max font-mono text-xs leading-relaxed text-error">
 {`[  0.000000] Kernel panic - not syncing: no such file or directory

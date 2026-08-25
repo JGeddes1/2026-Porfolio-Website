@@ -1,16 +1,24 @@
 import { Link } from 'react-router'
 import type { Project } from '../../types'
 
-export default function ProjectCard({ project }: { project: Project }) {
+interface Props {
+  project: Project
+  /** Match the surrounding document outline; 3 under a section, 2 under an h1. */
+  headingLevel?: 2 | 3
+}
+
+export default function ProjectCard({ project, headingLevel = 3 }: Props) {
+  const Heading = headingLevel === 2 ? 'h2' : 'h3'
+
   return (
     <Link
       to={`/projects/${project.slug}`}
       className="group flex h-full flex-col rounded-lg border border-fg-faint/25 bg-bg-panel/50 p-6 transition-colors hover:border-accent/50 hover:bg-bg-panel"
     >
       <div className="flex items-baseline gap-3">
-        <h3 className="font-medium text-fg transition-colors group-hover:text-accent">
+        <Heading className="font-medium text-fg transition-colors group-hover:text-accent">
           {project.title}
-        </h3>
+        </Heading>
         <span className="ml-auto font-mono text-xs text-fg-faint">{project.year}</span>
       </div>
 
