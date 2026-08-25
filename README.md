@@ -75,3 +75,25 @@ camera recorded. Default max width is 1800px. Use `.jpg` for photographs and
 Reference the result from the project's `images:` frontmatter. `content:check`
 fails on any image referenced but not present, so a broken screenshot cannot
 ship.
+
+## Deploying
+
+Pushing to `main` builds and publishes to GitHub Pages via
+`.github/workflows/deploy.yml`. The workflow gates on typecheck, the shell test
+suite and `content:check:strict`, so placeholder content or a failing test stops
+the deploy rather than reaching the site.
+
+The site is served at https://jamiegeddes.uk. `public/CNAME` carries the domain;
+GitHub Pages reads it on every deploy.
+
+**One-time setup in the repository:**
+
+1. Settings → Pages → Build and deployment → Source: **GitHub Actions**
+2. Settings → Pages → Custom domain: `jamiegeddes.uk`, then tick **Enforce HTTPS**
+   once the certificate is issued
+3. At the registrar, point the domain at GitHub Pages:
+   - `A` records for the apex: `185.199.108.153`, `185.199.109.153`,
+     `185.199.110.153`, `185.199.111.153`
+   - `AAAA` records: `2606:50c0:8000::153`, `2606:50c0:8001::153`,
+     `2606:50c0:8002::153`, `2606:50c0:8003::153`
+   - `CNAME` for `www` → `JGeddes1.github.io`

@@ -359,12 +359,12 @@ Net: the site ships with **zero generated media**. Everything is code or real wo
 | 5 | ~~CRT curvature~~ | **Cut. Scanlines + vignette shipped, toggled by `crt on\|off`** |
 | 6 | ~~Idle matrix screensaver~~ | **DONE: 90s, ambient variant** |
 | 7 | ~~Project count + slugs~~ | **DONE: eleven, real slugs** |
-| 8 | Domain name | TBD |
+| 8 | ~~Domain name~~ | **jamiegeddes.uk.** A custom domain means `base` stays `/`, so the repo name no longer affects the URL. |
 | 9 | Analytics (Plausible / none) | Plausible, self-host |
 | 10 | Blog / `/var/log/thoughts`? | Phase 2, post-launch |
 | 11 | ~~Backup retention: did we extend it?~~ | **CONFIRMED from the DR plan: old data was discarded after 90 days; most databases are now agreed at twelve months. On the site.** |
 | 12 | ~~Free project slot~~ | **FILLED: Bouldering Beta and Marketplace Watcher** |
-| 13 | **Repo name — blocks deploy.** `JGeddes1.github.io` (root, no `base`) vs a project repo (subpath, needs `base`; current folder name contains the "Porfolio" typo) | Recommend the user site |
+| 13 | ~~Repo name~~ | **Moot: the custom domain serves from the root whatever the repo is called.** |
 | 14 | Language the Marketplace Watcher is written in | Jamie to confirm |
 | 15 | Publish a CV at `public/media/resume.pdf`? Current copy predates the System Officer role and carries personal contact details | Held in `private/` |
 
