@@ -10,6 +10,11 @@ summary: A terminal panel showing CPU, memory load and uptime, so checking a ser
 stack: [TypeScript, Tabby, Linux]
 repo:
 url:
+images:
+  - src: /media/projects/tabby-server-health/01-widget.png
+    alt: The collapsed widget showing CPU, memory and load average at a glance
+  - src: /media/projects/tabby-server-health/02-expanded.png
+    alt: The expanded panel adding CPU split, I/O wait, steal, swap, disk and uptime
 ---
 
 ## Problem

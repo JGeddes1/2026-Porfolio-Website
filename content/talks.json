@@ -3,13 +3,15 @@
   "talks": [
     {
       "slug": "ai-in-archaeology-2026",
-      "title": "AI in archaeology: training data, bias and effective use",
-      "event": "AI in Archaeology conference",
+      "title": "AI in archaeology: training data, bias and where human expertise stays",
+      "event": "Archaeological Data, AI and Human Expertise — MAIA Stakeholder Workshop",
       "role": "Panellist and speaker",
       "date": "2026-05-01",
       "precision": "month",
-      "location": null,
-      "summary": "Gave a presentation and sat on the panel, covering how the organisation currently uses AI and where it could be used well. The discussion kept returning to training data — that the output is only as good as what goes in, and that archaeological data carries its own biases which get amplified rather than corrected by a model trained carelessly."
+      "location": "Lisbon, Portugal",
+      "summary": "Gave a presentation and took part in the roundtable at an EU-funded stakeholder workshop bringing together researchers, heritage professionals and data specialists. I spoke to how the organisation currently uses AI and where it could be used well.\n\nThe discussion kept returning to the same point: AI is only as good as the data behind it. Archaeological data carries its own biases, and a model trained carelessly amplifies them rather than correcting them. Alongside that, the session covered dataset construction and standardisation, shared infrastructure, the skills gap across the heritage sector, licensing and IP, and where human archaeological judgement has to stay in the loop.",
+      "organiser": "MAIA COST Action (CA23141), funded by the European Union",
+      "url": "https://maiacost.eu/archaeological-data-ai-and-human-expertise/"
     },
     {
       "slug": "caa-amsterdam-2023",
@@ -19,7 +21,9 @@
       "date": "2023-01-01",
       "precision": "year",
       "location": "Amsterdam, Netherlands",
-      "summary": "Wrote and delivered a paper in person on two major archive projects and how they measure against FAIR principles — findable, accessible, interoperable, reusable."
+      "summary": "Wrote and delivered a paper in person on two major archive projects and how they measure against FAIR principles — findable, accessible, interoperable, reusable.",
+      "url": null,
+      "organiser": null
     },
     {
       "slug": "pisa-workshops-2022",
@@ -29,7 +33,9 @@
       "date": "2022-01-01",
       "precision": "year",
       "location": "Pisa, Italy",
-      "summary": "Represented the organisation at workshops on 3D modelling and XML ontologies for cultural heritage data."
+      "summary": "Represented the organisation at workshops on 3D modelling and XML ontologies for cultural heritage data.",
+      "url": null,
+      "organiser": null
     }
   ]
 }

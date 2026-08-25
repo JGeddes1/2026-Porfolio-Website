@@ -259,7 +259,7 @@
             "ts": "2026-05-14T10:00:00",
             "level": "INFO",
             "event": "presented",
-            "msg": "panellist and speaker at an AI in archaeology conference — where AI is worth using in the field, and why training data and its biases decide the answer"
+            "msg": "presented and joined the roundtable at the MAIA COST Action stakeholder workshop in Lisbon — AI in archaeology, and why training data quality decides whether it helps"
           },
           {
             "ts": "2026-06-08T15:10:00",
@@ -902,6 +902,12 @@
       ],
       "repo": null,
       "url": null,
+      "images": [
+        {
+          "src": "/media/projects/tabby-sftp-plugin/01-browser.png",
+          "alt": "The plugin's two-pane SFTP browser in dark mode, local files left and remote right, with filter, filetype, permissions, size and modified columns"
+        }
+      ],
       "body": "## Problem\n\nA colleague needed a dark interface to work comfortably — an accessibility\nrequirement, not a preference. The usual SFTP clients do not accommodate it:\nneither FileZilla nor WinSCP ships a dark mode.\n\nThey also each have half of what the work needed. FileZilla has the two-pane\nlayout people are used to. WinSCP has copy and paste. Neither handles the case\nthat comes up constantly: opening a remote file, editing it, and saving it back\nwithout a manual re-upload.\n\n## Approach\n\nTabby is a terminal application with a plugin system, and it is themeable — so\nthe accessibility requirement was solved by the host application, leaving me to\nbuild the client itself.\n\nThe plugin is a full SFTP browser written in TypeScript, built to what the user\nactually asked for:\n\n- The two-pane FileZilla-style layout they already knew\n- Copy and paste, taken from WinSCP's behaviour rather than reinvented\n- **Open in editor with save-through** — edit a remote file locally, save, and\n  the change goes back to the server with no re-upload step\n\n## Outcome\n\nIn internal use. It may be released publicly later.\n\nThe requirement that drove it is worth restating, because it is easy to file as\na cosmetic request: someone could not do their job with the available tools, and\nthe fix was a few days of work rather than a workaround they would have carried\nindefinitely."
     },
     {
@@ -920,6 +926,16 @@
       ],
       "repo": null,
       "url": null,
+      "images": [
+        {
+          "src": "/media/projects/tabby-server-health/01-widget.png",
+          "alt": "The collapsed widget showing CPU, memory and load average at a glance"
+        },
+        {
+          "src": "/media/projects/tabby-server-health/02-expanded.png",
+          "alt": "The expanded panel adding CPU split, I/O wait, steal, swap, disk and uptime"
+        }
+      ],
       "body": "## Problem\n\nChecking whether a server is healthy usually means running `top`, reading it,\nand quitting out — which takes over the terminal you were already working in.\nDoing that repeatedly while watching a machine under load is a small, constant\ninterruption.\n\n## Approach\n\nA Tabby plugin that polls `top` every few seconds and surfaces the parts worth\nglancing at: CPU, memory load and uptime.\n\nDeliberately a reader rather than an agent. It shells out to a tool that is\nalready on every machine, so there is nothing to install on the servers being\nwatched and nothing new to keep patched.\n\nWritten in TypeScript, for my own use.\n\n## Outcome\n\nPersonal tooling, used day to day. The pairing with the SFTP plugin is not an\naccident — once you have written one Tabby plugin, the terminal becomes a\nreasonable place to put small tools that would otherwise be another window."
     },
     {
@@ -1049,7 +1065,8 @@
       "expires": null,
       "url": null,
       "blurb": "Introductory Python, taken while moving from the masters into archive work.",
-      "precision": "month"
+      "precision": "month",
+      "image": "/media/certificates/QA_TTNTC_Python_Cert_NOV2020-1.png"
     },
     {
       "slug": "mta-html-css",
@@ -1140,13 +1157,15 @@
   "talks": [
     {
       "slug": "ai-in-archaeology-2026",
-      "title": "AI in archaeology: training data, bias and effective use",
-      "event": "AI in Archaeology conference",
+      "title": "AI in archaeology: training data, bias and where human expertise stays",
+      "event": "Archaeological Data, AI and Human Expertise — MAIA Stakeholder Workshop",
       "role": "Panellist and speaker",
       "date": "2026-05-01",
       "precision": "month",
-      "location": null,
-      "summary": "Gave a presentation and sat on the panel, covering how the organisation currently uses AI and where it could be used well. The discussion kept returning to training data — that the output is only as good as what goes in, and that archaeological data carries its own biases which get amplified rather than corrected by a model trained carelessly."
+      "location": "Lisbon, Portugal",
+      "summary": "Gave a presentation and took part in the roundtable at an EU-funded stakeholder workshop bringing together researchers, heritage professionals and data specialists. I spoke to how the organisation currently uses AI and where it could be used well.\n\nThe discussion kept returning to the same point: AI is only as good as the data behind it. Archaeological data carries its own biases, and a model trained carelessly amplifies them rather than correcting them. Alongside that, the session covered dataset construction and standardisation, shared infrastructure, the skills gap across the heritage sector, licensing and IP, and where human archaeological judgement has to stay in the loop.",
+      "organiser": "MAIA COST Action (CA23141), funded by the European Union",
+      "url": "https://maiacost.eu/archaeological-data-ai-and-human-expertise/"
     },
     {
       "slug": "caa-amsterdam-2023",
@@ -1156,7 +1175,9 @@
       "date": "2023-01-01",
       "precision": "year",
       "location": "Amsterdam, Netherlands",
-      "summary": "Wrote and delivered a paper in person on two major archive projects and how they measure against FAIR principles — findable, accessible, interoperable, reusable."
+      "summary": "Wrote and delivered a paper in person on two major archive projects and how they measure against FAIR principles — findable, accessible, interoperable, reusable.",
+      "url": null,
+      "organiser": null
     },
     {
       "slug": "pisa-workshops-2022",
@@ -1166,7 +1187,9 @@
       "date": "2022-01-01",
       "precision": "year",
       "location": "Pisa, Italy",
-      "summary": "Represented the organisation at workshops on 3D modelling and XML ontologies for cultural heritage data."
+      "summary": "Represented the organisation at workshops on 3D modelling and XML ontologies for cultural heritage data.",
+      "url": null,
+      "organiser": null
     }
   ]
 }

@@ -79,6 +79,7 @@ export interface Certification {
   expires: string | null
   url: string | null
   credentialId?: string
+  image?: string
   blurb: string
 }
 
@@ -104,6 +105,8 @@ export interface Talk {
   date: string
   precision?: 'year' | 'month' | 'day'
   location: string | null
+  organiser?: string | null
+  url?: string | null
   summary: string
 }
 

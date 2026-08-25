@@ -196,6 +196,7 @@ const certFiles = (certsDoc.certifications ?? []).map(cert => {
     `expires : ${cert.expires ?? 'does not expire'}`,
     cert.url ? `verify  : ${cert.url}` : null,
     cert.credentialId ? `id      : ${cert.credentialId}` : null,
+    cert.image ? `scan    : ${cert.image}` : null,
     '',
     cert.blurb ?? '',
     '',
@@ -236,6 +237,8 @@ const talkFiles = (talksDoc.talks ?? []).map(talk => {
     `role     : ${talk.role}`,
     `date     : ${formatEarned({ earned: talk.date, precision: talk.precision })}`,
     talk.location ? `location : ${talk.location}` : null,
+    talk.organiser ? `host     : ${talk.organiser}` : null,
+    talk.url ? `link     : ${talk.url}` : null,
     '',
     ...wrapText(talk.summary, 76),
     '',
@@ -316,7 +319,8 @@ const resume = {
     name: c.name, code: c.code ?? null, issuer: c.issuer, earned: c.earned, url: c.url ?? null,
   })),
   talks: (talksDoc.talks ?? []).map(t => ({
-    title: t.title, event: t.event, role: t.role, date: t.date, location: t.location ?? null,
+    title: t.title, event: t.event, role: t.role, date: t.date,
+    location: t.location ?? null, organiser: t.organiser ?? null, url: t.url ?? null,
   })),
   education: (eduDoc.education ?? []).map(e => ({
     qualification: e.qualification, subject: e.subject, institution: e.institution,

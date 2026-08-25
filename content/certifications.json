@@ -44,7 +44,8 @@
       "expires": null,
       "url": null,
       "blurb": "Introductory Python, taken while moving from the masters into archive work.",
-      "precision": "month"
+      "precision": "month",
+      "image": "/media/certificates/QA_TTNTC_Python_Cert_NOV2020-1.png"
     },
     {
       "slug": "mta-html-css",

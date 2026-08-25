@@ -10,6 +10,9 @@ summary: A colleague could not use the standard SFTP clients because none of the
 stack: [TypeScript, Tabby, SFTP]
 repo:
 url:
+images:
+  - src: /media/projects/tabby-sftp-plugin/01-browser.png
+    alt: The plugin's two-pane SFTP browser in dark mode, local files left and remote right, with filter, filetype, permissions, size and modified columns
 ---
 
 ## Problem

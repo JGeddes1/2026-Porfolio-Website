@@ -121,7 +121,7 @@ for (const cert of certs) {
   if (cert.expires && !isDate(cert.expires)) block(where, 'expires must be a date or null')
   if (cert.expires && new Date(cert.expires) < new Date()) warn(where, 'this certification has expired')
   if (cert.url && !/^https:\/\//.test(cert.url)) warn(where, 'verification URL should be https')
-  if (!cert.url && !cert.credentialId) {
+  if (!cert.url && !cert.credentialId && !cert.image) {
     warn(where, 'no verification URL or credential ID — a credential nobody can check is worth less')
   }
 }

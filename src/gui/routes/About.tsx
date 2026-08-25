@@ -39,7 +39,20 @@ export default function About() {
                 <p className="mt-1 font-mono text-xs text-fg-faint">
                   {talk.role}{talk.location ? ` · ${talk.location}` : ''}
                 </p>
-                <p className="mt-3 text-sm leading-relaxed text-fg-dim">{talk.summary}</p>
+                {talk.organiser && (
+                  <p className="mt-1 text-xs text-fg-faint">{talk.organiser}</p>
+                )}
+                <div className="mt-3 space-y-3">
+                  {talk.summary.split('\n\n').map((para, i) => (
+                    <p key={i} className="text-sm leading-relaxed text-fg-dim">{para}</p>
+                  ))}
+                </div>
+                {talk.url && (
+                  <a href={talk.url} target="_blank" rel="noopener noreferrer"
+                     className="mt-3 inline-block text-sm text-accent-2 underline underline-offset-2 hover:text-accent">
+                    Write-up of the event →
+                  </a>
+                )}
               </li>
             ))}
           </ol>
@@ -130,6 +143,12 @@ export default function About() {
                 </div>
                 <p className="mt-2 text-sm text-fg-dim">{cert.blurb}</p>
                 <p className="mt-1 font-mono text-xs text-fg-faint">{cert.issuer}</p>
+                {cert.image && (
+                  <a href={cert.image} target="_blank" rel="noopener noreferrer"
+                     className="mt-3 inline-block text-sm text-accent-2 underline underline-offset-2 hover:text-accent">
+                    View certificate →
+                  </a>
+                )}
                 {!cert.url && cert.credentialId && (
                   <p className="mt-2 break-all font-mono text-[11px] text-fg-faint">
                     id {cert.credentialId}
