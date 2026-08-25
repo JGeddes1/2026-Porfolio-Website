@@ -3,15 +3,14 @@ export type Theme = 'dark' | 'light'
 const KEY = 'portfolio.theme'
 
 /**
- * Theme resolution — an explicit choice wins, otherwise follow the system.
- * The site is dark by identity, so the system is only consulted when it asks
- * for light specifically.
+ * Theme resolution — dark unless the visitor has explicitly chosen light via
+ * the toggle. The site does not follow the OS preference: it is dark by
+ * identity, not by default-until-told-otherwise.
  */
 export function resolveTheme(): Theme {
   if (typeof window === 'undefined') return 'dark'
   const stored = window.localStorage.getItem(KEY)
-  if (stored === 'dark' || stored === 'light') return stored
-  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+  return stored === 'light' ? 'light' : 'dark'
 }
 
 export function applyTheme(theme: Theme) {
