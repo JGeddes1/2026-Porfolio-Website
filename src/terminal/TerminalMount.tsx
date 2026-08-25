@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { defaultMode, hasBooted, markBooted, setMode, type Mode } from '../lib/mode'
+import { hasBooted, markBooted, setMode, type Mode } from '../lib/mode'
 import { loadFs } from './fs'
 import Boot from './Boot'
 import Shell from './Shell'
@@ -13,16 +13,15 @@ const fs = loadFs(fsData)
  * (DESIGN.md §2).
  */
 export default function TerminalMount() {
-  const [mode, setModeState] = useState<Mode>('gui')
+  // The gate has already established this should be the terminal.
+  const [mode, setModeState] = useState<Mode>('tty')
   const [booting, setBooting] = useState(false)
   const [ready, setReady] = useState(false)
   const [closing, setClosing] = useState(false)
 
   useEffect(() => {
-    const next = defaultMode()
-    setModeState(next)
-    if (next === 'tty' && !hasBooted()) setBooting(true)
-    else if (next === 'tty') setReady(true)
+    if (!hasBooted()) setBooting(true)
+    else setReady(true)
   }, [])
 
   useEffect(() => {

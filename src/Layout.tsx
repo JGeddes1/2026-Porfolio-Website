@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import ClientOnly from './gui/components/ClientOnly'
-import TerminalMount from './terminal/TerminalMount'
+import TerminalGate from './terminal/TerminalGate'
 import Nav from './gui/components/Nav'
 import Footer from './gui/components/Footer'
 
@@ -29,7 +29,7 @@ export default function Layout() {
         <Footer />
       </div>
 
-      <ClientOnly>{() => <TerminalMount />}</ClientOnly>
+      <ClientOnly>{() => <TerminalGate />}</ClientOnly>
     </>
   )
 }
