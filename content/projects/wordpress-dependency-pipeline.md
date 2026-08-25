@@ -6,7 +6,7 @@ role: Sole developer
 status: live
 featured: false
 order: 11
-summary: An unauthenticated remote code injection exposure I handled alone on call, turned into a pipeline that keeps a Composer-managed WordPress current on its own — auto-merging what is safe, escalating what is not, and cutting update noise by around 80%.
+summary: A live WordPress compromise I worked alone on call, turned into a pipeline that keeps the site current on its own — auto-merging what is safe, escalating what is not, and cutting update noise by around 80%.
 stack: [WordPress, Bedrock, Composer, GitHub Actions, Dependabot, Slack]
 repo:
 url:
@@ -20,13 +20,19 @@ login and without any user interaction**. A successful exploit does not just
 deface a site — it hands over broad privileges and whatever the installation
 can reach, including database credentials, tokens and API keys.
 
-I was the only person on call that day, so triage, patching and verification
-were mine end to end.
+I was the only person on call that day, so the response was mine end to end.
 
-Patching it took an afternoon. The actual problem took longer to admit, which
-is that the site would drift out of date again and nobody would notice until
-the next advisory — and the next one might land on a day when nobody was
-available at all.
+It was not theoretical. Alongside patching, the log sweep turned up
+**unauthorised administrator accounts** — someone had already acted on the
+exposure. So the work was an incident response rather than a precautionary
+update: remove the accounts, rotate every administrator credential, and go back
+through the logs looking for anything else that had been done while they had
+access.
+
+Patching took an afternoon. The uncomfortable part took longer to admit: the
+site would drift out of date again, nobody would notice until the next
+advisory, and the next one might land on a day when nobody was available at
+all.
 
 WordPress dependency updates fail in a particular way. Turn automation on
 naively and you get a wall of pull requests nobody reads, so they get ignored,
@@ -58,13 +64,3 @@ risky cases.
 
 The site keeps itself current for the routine majority of updates, and asks for
 a human on the ones that warrant it.
-
-The point of building it was not the incident, which was resolved the same day.
-It was that being the only person available made the fragility obvious: a site
-whose security depends on somebody noticing an advisory is one holiday away
-from being unpatched.
-
-The part I would keep is the noise reduction. An automation that produces more
-alerts than anyone reads is worse than no automation, because it converts a
-known gap into a false sense of coverage. Grouping the updates is what made the
-rest of it worth having.

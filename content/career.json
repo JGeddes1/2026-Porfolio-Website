@@ -254,10 +254,16 @@
           "msg": "WordPress instance exposed to wp2shell — two chained flaws allowing code injection with no login and no user interaction; sole responder on call that day"
         },
         {
+          "ts": "2026-08-03T11:20:00",
+          "level": "ERROR",
+          "event": "incident",
+          "msg": "unauthorised administrator accounts present — the exposure had been acted on, not just theoretical"
+        },
+        {
           "ts": "2026-08-03T14:15:00",
           "level": "OK",
           "event": "hardened",
-          "msg": "patched and verified the same day, then put Dependabot and GitHub Actions in front of it so the next one is caught before it needs someone on call"
+          "msg": "patched, then worked the incident: unauthorised administrator accounts found and removed, all admin credentials rotated, logs swept for further indicators"
         }
       ]
     },
