@@ -309,6 +309,7 @@ const resume = {
     highlights: job.logLines
       .filter(l => l.event !== 'hired' && l.event !== 'promoted')
       .map(l => ({ date: l.ts.slice(0, 10), level: l.level, event: l.event, detail: l.msg })),
+    // dateSource is authoring metadata and is deliberately not published.
   })),
   skills: skillsDoc.skills.map(s => ({ name: s.name, category: s.category, level: s.level, lastUsed: s.lastUsed })),
   certifications: (certsDoc.certifications ?? []).map(c => ({
@@ -333,8 +334,17 @@ await writeFile(path.join(ROOT, 'public', 'api', 'resume.json'), JSON.stringify(
 
 await mkdir(OUT, { recursive: true })
 await writeFile(path.join(OUT, 'fs.json'), JSON.stringify({ root: fs, home: `/home/${handle}`, user: handle, host }, null, 2))
+// Strip authoring metadata before it ships to the browser.
+const publicCareer = {
+  ...career,
+  jobs: career.jobs.map(job => ({
+    ...job,
+    logLines: job.logLines.map(({ dateSource, ...line }) => line),
+  })),
+}
+
 await writeFile(path.join(OUT, 'content.json'), JSON.stringify({
-  profile, career, skills: skillsDoc.skills, projects,
+  profile, career: publicCareer, skills: skillsDoc.skills, projects,
   certifications: certsDoc.certifications ?? [],
   education: eduDoc.education ?? [],
   talks: talksDoc.talks ?? [],

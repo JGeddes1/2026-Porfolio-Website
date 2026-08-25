@@ -76,6 +76,16 @@ for (const job of career.jobs ?? []) {
   }
 }
 
+// Report how much of the timeline is evidenced rather than estimated.
+for (const job of career.jobs ?? []) {
+  const lines = job.logLines ?? []
+  const estimated = lines.filter(l => (l.dateSource ?? 'estimated') === 'estimated').length
+  if (lines.length > 0 && estimated / lines.length > 0.5) {
+    warn(`career.json[${job.slug}]`,
+      `${estimated} of ${lines.length} dates are estimated rather than evidenced — fine for a stylised log, worth knowing before quoting one in an interview`)
+  }
+}
+
 const slugs = (career.jobs ?? []).map(j => j.slug)
 if (new Set(slugs).size !== slugs.length) block('career.json', 'duplicate job slugs')
 

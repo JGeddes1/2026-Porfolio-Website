@@ -29,241 +29,281 @@
           "ts": "2025-03-31T09:00:00",
           "level": "INFO",
           "event": "promoted",
-          "msg": "role=\"System Officer\" org=\"Archaeology Data Service\""
+          "msg": "role=\"System Officer\" org=\"Archaeology Data Service\"",
+          "dateSource": "stated"
         },
         {
           "ts": "2025-04-04T10:30:00",
           "level": "WARN",
           "event": "incident",
-          "msg": "every stakeholder metrics request answered by writing SQL by hand, worst at financial year end"
+          "msg": "every stakeholder metrics request answered by writing SQL by hand, worst at financial year end",
+          "dateSource": "estimated"
         },
         {
           "ts": "2025-04-16T11:40:00",
           "level": "WARN",
           "event": "incident",
-          "msg": "disaster recovery planning found old data was not maintained beyond 90 days"
+          "msg": "disaster recovery planning found old data was not maintained beyond 90 days",
+          "dateSource": "inferred"
         },
         {
           "ts": "2025-04-22T15:20:00",
           "level": "OK",
           "event": "shipped",
-          "msg": "metrics dashboard on Node, Express and React — joins, date-range rollups and Matomo stats behind self-service endpoints"
+          "msg": "metrics dashboard on Node, Express and React — joins, date-range rollups and Matomo stats behind self-service endpoints",
+          "dateSource": "tracker"
         },
         {
           "ts": "2025-05-09T09:30:00",
           "level": "WARN",
           "event": "incident",
-          "msg": "remote staff pulling NFS filestore transfers back down the VPN and across several hops — archive conversions and downloads were crawling"
+          "msg": "remote staff pulling NFS filestore transfers back down the VPN and across several hops — archive conversions and downloads were crawling",
+          "dateSource": "tracker"
         },
         {
           "ts": "2025-05-09T14:30:00",
           "level": "WARN",
           "event": "incident",
-          "msg": "distributed denial of service against a public archive service"
+          "msg": "distributed denial of service against a public archive service",
+          "dateSource": "tracker"
         },
         {
           "ts": "2025-05-09T18:00:00",
           "level": "OK",
           "event": "resolved",
-          "msg": "mitigated at the Cloudflare edge with challenge rules; SNORT evaluated as a longer-term detection layer"
+          "msg": "mitigated at the Cloudflare edge with challenge rules; SNORT evaluated as a longer-term detection layer",
+          "dateSource": "tracker"
         },
         {
           "ts": "2025-05-16T10:10:00",
           "level": "OK",
           "event": "resolved",
-          "msg": "archive search server recovered after an outage, then monitored through the following days"
+          "msg": "archive search server recovered after an outage, then monitored through the following days",
+          "dateSource": "tracker"
         },
         {
           "ts": "2025-05-16T15:45:00",
           "level": "INFO",
           "event": "automated",
-          "msg": "fuzzy matching script reconciling a rock art image archive against its records, after exact filesize and reference matching proved too brittle"
+          "msg": "fuzzy matching script reconciling a rock art image archive against its records, after exact filesize and reference matching proved too brittle",
+          "dateSource": "tracker"
         },
         {
           "ts": "2025-06-02T10:15:00",
           "level": "WARN",
           "event": "incident",
-          "msg": "database backups for every Oracle, PostgreSQL and MySQL instance were being run by hand"
+          "msg": "database backups for every Oracle, PostgreSQL and MySQL instance were being run by hand",
+          "dateSource": "estimated"
         },
         {
           "ts": "2025-06-09T16:20:00",
           "level": "OK",
           "event": "automated",
-          "msg": "scripted backups across all three engines — no manual step left in the routine"
+          "msg": "scripted backups across all three engines — no manual step left in the routine",
+          "dateSource": "tracker"
         },
         {
           "ts": "2025-06-11T10:00:00",
           "level": "INFO",
           "event": "shipped",
-          "msg": "API Platform service exposing collection, object and representation metadata to STFC Hartree, bearer authenticated and IP restricted"
+          "msg": "API Platform service exposing collection, object and representation metadata to STFC Hartree, bearer authenticated and IP restricted",
+          "dateSource": "tracker"
         },
         {
           "ts": "2025-06-20T12:05:00",
           "level": "OK",
           "event": "automated",
-          "msg": "every backup job wired to its own Slack webhook and bot, plus a log file — a silent failure is no longer possible"
+          "msg": "every backup job wired to its own Slack webhook and bot, plus a log file — a silent failure is no longer possible",
+          "dateSource": "estimated"
         },
         {
           "ts": "2025-06-30T11:30:00",
           "level": "INFO",
           "event": "liaised",
-          "msg": "technical contact for the partner API and for questions about ADS data; weekly meetings with the partner team"
+          "msg": "technical contact for the partner API and for questions about ADS data; weekly meetings with the partner team",
+          "dateSource": "estimated"
         },
         {
           "ts": "2025-07-04T16:00:00",
           "level": "INFO",
           "event": "hardened",
-          "msg": "disaster recovery plan written — DR team and escalation path, business impact analysis with RTO and RPO per system, dependency mapping, risk controls and response scenarios"
+          "msg": "disaster recovery plan written — DR team and escalation path, business impact analysis with RTO and RPO per system, dependency mapping, risk controls and response scenarios",
+          "dateSource": "tracker"
         },
         {
           "ts": "2025-07-08T08:05:00",
           "level": "WARN",
           "event": "incident",
-          "msg": "web server crashing under normal traffic — a ColdFusion search tool was filling the Java heap on every request"
+          "msg": "web server crashing under normal traffic — a ColdFusion search tool was filling the Java heap on every request",
+          "dateSource": "inferred"
         },
         {
           "ts": "2025-07-10T17:30:00",
           "level": "OK",
           "event": "resolved",
-          "msg": "found it in the Lucee exception logs: de-nested the query loops, preloaded thumbnails from the database ahead of the query, raised the heap ceiling from 512MB to 3GB, and confirmed with a heap dump in Eclipse MAT that it was on-heap pressure rather than a leak"
+          "msg": "found it in the Lucee exception logs: de-nested the query loops, preloaded thumbnails from the database ahead of the query, raised the heap ceiling from 512MB to 3GB, and confirmed with a heap dump in Eclipse MAT that it was on-heap pressure rather than a leak",
+          "dateSource": "inferred"
         },
         {
           "ts": "2025-07-18T10:45:00",
           "level": "OK",
           "event": "resolved",
-          "msg": "retention raised and agreed: most databases now kept twelve months before deletion, up from 90 days"
+          "msg": "retention raised and agreed: most databases now kept twelve months before deletion, up from 90 days",
+          "dateSource": "estimated"
+        },
+        {
+          "ts": "2025-07-25T14:00:00",
+          "level": "OK",
+          "event": "resolved",
+          "msg": "specified and rolled out a Windows Server remote desktop with university ITS; transfers now run local to the filestore, ~15 staff phased on in stages",
+          "dateSource": "inferred"
         },
         {
           "ts": "2025-08-05T11:40:00",
           "level": "INFO",
           "event": "hardened",
-          "msg": "TLS certificate renewal and configuration taken over across public-facing services"
-        },
-        {
-          "ts": "2025-08-12T16:50:00",
-          "level": "OK",
-          "event": "resolved",
-          "msg": "specified and rolled out a Windows Server remote desktop with university ITS; transfers now run local to the filestore, ~15 staff phased on in stages"
+          "msg": "TLS certificate renewal and configuration taken over across public-facing services",
+          "dateSource": "estimated"
         },
         {
           "ts": "2025-10-07T13:20:00",
           "level": "INFO",
           "event": "resolved",
-          "msg": "unblocked a colleague's GitHub auto-deployment — directory permissions and group membership on the deploy account"
+          "msg": "unblocked a colleague's GitHub auto-deployment — directory permissions and group membership on the deploy account",
+          "dateSource": "estimated"
         },
         {
           "ts": "2025-12-08T11:20:00",
           "level": "INFO",
           "event": "automated",
-          "msg": "Google Apps Script issuing grant review packs to reviewers, and an image backup that copies only what is new"
+          "msg": "Google Apps Script issuing grant review packs to reviewers, and an image backup that copies only what is new",
+          "dateSource": "tracker"
         },
         {
           "ts": "2025-12-09T11:15:00",
           "level": "WARN",
           "event": "incident",
-          "msg": "remote desktop crawling under concurrent transfers — the ceiling was scratch disk I/O saturation, not CPU"
+          "msg": "remote desktop crawling under concurrent transfers — the ceiling was scratch disk I/O saturation, not CPU",
+          "dateSource": "estimated"
         },
         {
           "ts": "2025-12-16T15:40:00",
           "level": "OK",
           "event": "resolved",
-          "msg": "second physical drive added and users split across both; original sizing had come from watching real laptop workloads in Task Manager"
+          "msg": "second physical drive added and users split across both; original sizing had come from watching real laptop workloads in Task Manager",
+          "dateSource": "estimated"
         },
         {
           "ts": "2026-01-15T09:50:00",
           "level": "INFO",
           "event": "adopted",
-          "msg": "sole ownership of the remote desktop server — accounts, software updates and capacity planning"
+          "msg": "sole ownership of the remote desktop server — accounts, software updates and capacity planning",
+          "dateSource": "estimated"
+        },
+        {
+          "ts": "2026-01-20T13:25:00",
+          "level": "INFO",
+          "event": "shipped",
+          "msg": "Python and bash pipeline mirroring archive files to partner S3 storage, cron-scheduled at weekends — 26.7 TB transferred, routed by whether a collection is heritage science",
+          "dateSource": "inferred"
         },
         {
           "ts": "2026-02-02T15:05:00",
           "level": "OK",
           "event": "shipped",
-          "msg": "first pull request raised and merged on my own, against a codebase I did not write"
+          "msg": "first pull request raised and merged on my own, against a codebase I did not write",
+          "dateSource": "tracker"
         },
         {
           "ts": "2026-02-02T16:30:00",
           "level": "OK",
           "event": "hardened",
-          "msg": "ClamAV scanning scheduled on cron across the estate"
-        },
-        {
-          "ts": "2026-02-10T13:25:00",
-          "level": "INFO",
-          "event": "shipped",
-          "msg": "Python and bash pipeline mirroring archive files to partner S3 storage, cron-scheduled at weekends — 26.7 TB transferred, routed by whether a collection is heritage science"
+          "msg": "ClamAV scanning scheduled on cron across the estate",
+          "dateSource": "tracker"
         },
         {
           "ts": "2026-02-24T09:15:00",
           "level": "OK",
           "event": "automated",
-          "msg": "daily reconciliation job comparing the S3 mirror against the archive and reporting any missing files"
+          "msg": "daily reconciliation job comparing the S3 mirror against the archive and reporting any missing files",
+          "dateSource": "estimated"
         },
         {
           "ts": "2026-03-17T11:00:00",
           "level": "OK",
           "event": "tested",
-          "msg": "restore performed from an automated backup and verified clean"
+          "msg": "restore performed from an automated backup and verified clean",
+          "dateSource": "estimated"
         },
         {
           "ts": "2026-04-22T09:45:00",
           "level": "INFO",
           "event": "migrated",
-          "msg": "staff estate moved to Windows 11 ahead of the Windows 10 end-of-support deadline"
+          "msg": "staff estate moved to Windows 11 ahead of the Windows 10 end-of-support deadline",
+          "dateSource": "estimated"
         },
         {
           "ts": "2026-05-14T10:00:00",
           "level": "INFO",
           "event": "presented",
-          "msg": "panellist and speaker at an AI in archaeology conference — where AI is worth using in the field, and why training data and its biases decide the answer"
+          "msg": "panellist and speaker at an AI in archaeology conference — where AI is worth using in the field, and why training data and its biases decide the answer",
+          "dateSource": "stated"
         },
         {
           "ts": "2026-05-19T14:05:00",
           "level": "INFO",
           "event": "shipped",
-          "msg": "Tabby SFTP plugin built to an accessibility requirement — dark-mode transfer client with copy/paste and edit-in-place saving straight back to the server"
+          "msg": "Tabby SFTP plugin built to an accessibility requirement — dark-mode transfer client with copy/paste and edit-in-place saving straight back to the server",
+          "dateSource": "estimated"
         },
         {
           "ts": "2026-06-08T15:10:00",
           "level": "INFO",
           "event": "automated",
-          "msg": "Google Apps Script and Qualtrics tooling built for research teams collecting survey data"
+          "msg": "Google Apps Script and Qualtrics tooling built for research teams collecting survey data",
+          "dateSource": "estimated"
         },
         {
           "ts": "2026-06-24T11:30:00",
           "level": "INFO",
           "event": "reviewed",
-          "msg": "reviewing colleagues' pull requests as a routine part of the team's workflow, not just raising my own"
+          "msg": "reviewing colleagues' pull requests as a routine part of the team's workflow, not just raising my own",
+          "dateSource": "estimated"
         },
         {
           "ts": "2026-07-08T14:20:00",
           "level": "INFO",
           "event": "tested",
-          "msg": "phishing simulation being stood up to test staff against realistic messages rather than assume the training landed"
+          "msg": "phishing simulation being stood up to test staff against realistic messages rather than assume the training landed",
+          "dateSource": "estimated"
         },
         {
           "ts": "2026-07-21T10:20:00",
           "level": "INFO",
           "event": "shipped",
-          "msg": "Tabby server health plugin polling top for CPU, memory load and uptime at the terminal"
+          "msg": "Tabby server health plugin polling top for CPU, memory load and uptime at the terminal",
+          "dateSource": "estimated"
         },
         {
           "ts": "2026-08-03T09:40:00",
           "level": "WARN",
           "event": "incident",
-          "msg": "WordPress instance exposed to wp2shell — two chained flaws allowing code injection with no login and no user interaction; sole responder on call that day"
+          "msg": "WordPress instance exposed to wp2shell — two chained flaws allowing code injection with no login and no user interaction; sole responder on call that day",
+          "dateSource": "tracker"
         },
         {
           "ts": "2026-08-03T11:20:00",
           "level": "ERROR",
           "event": "incident",
-          "msg": "unauthorised administrator accounts present — the exposure had been acted on, not just theoretical"
+          "msg": "unauthorised administrator accounts present — the exposure had been acted on, not just theoretical",
+          "dateSource": "tracker"
         },
         {
           "ts": "2026-08-03T14:15:00",
           "level": "OK",
           "event": "hardened",
-          "msg": "patched, then worked the incident: unauthorised administrator accounts found and removed, all admin credentials rotated, logs swept for further indicators"
+          "msg": "patched, then worked the incident: unauthorised administrator accounts found and removed, all admin credentials rotated, logs swept for further indicators",
+          "dateSource": "tracker"
         }
       ]
     },
