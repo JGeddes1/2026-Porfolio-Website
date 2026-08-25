@@ -8,6 +8,7 @@
  */
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises'
 import path from 'node:path'
+import sharp from 'sharp'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const CONTENT = path.join(ROOT, 'content')
@@ -148,6 +149,26 @@ for (const f of projectFiles) {
   projects.push({ ...data, slug: data.slug ?? path.basename(f, '.md'), body })
 }
 projects.sort((a, b) => (a.order ?? 999) - (b.order ?? 999))
+
+/**
+ * Read each referenced image's intrinsic size at build time.
+ *
+ * Two reasons: width and height attributes stop the page reflowing as images
+ * load, and knowing the natural width lets the renderer cap display size so a
+ * small UI capture is never upscaled into a blurry mess.
+ */
+for (const project of projects) {
+  for (const image of project.images ?? []) {
+    const file = path.join(ROOT, 'public', image.src.replace(/^\//, ''))
+    try {
+      const meta = await sharp(file).metadata()
+      image.width = meta.width
+      image.height = meta.height
+    } catch {
+      // check-content already blocks on a missing image; do not fail the build twice.
+    }
+  }
+}
 
 const { handle, host } = profile
 

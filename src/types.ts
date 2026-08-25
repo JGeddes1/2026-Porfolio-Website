@@ -30,7 +30,7 @@ export interface Project {
   stack: string[]
   repo: string | null
   url: string | null
-  images: { src: string, alt: string }[] | null
+  images: { src: string, alt: string, width?: number, height?: number }[] | null
   body: string
 }
 

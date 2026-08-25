@@ -799,27 +799,39 @@
       "images": [
         {
           "src": "/media/projects/bouldering-beta/01-product.png",
-          "alt": "Product page showing a Scarpa Vapour V with prices from five vendors and a 60-day price history chart"
+          "alt": "Product page showing a Scarpa Vapour V with prices from five vendors and a 60-day price history chart",
+          "width": 1900,
+          "height": 808
         },
         {
           "src": "/media/projects/bouldering-beta/02-search.png",
-          "alt": "Gear table with faceted filters for price, brand, vendor and style, and a sortable results table"
+          "alt": "Gear table with faceted filters for price, brand, vendor and style, and a sortable results table",
+          "width": 1887,
+          "height": 804
         },
         {
           "src": "/media/projects/bouldering-beta/03-fuzzy.png",
-          "alt": "Fuzzy search matching the query \"kronos\" to the Evolv Kronos"
+          "alt": "Fuzzy search matching the query \"kronos\" to the Evolv Kronos",
+          "width": 1900,
+          "height": 808
         },
         {
           "src": "/media/projects/bouldering-beta/04-sizes.png",
-          "alt": "EU and UK size filters showing only sizes actually in stock"
+          "alt": "EU and UK size filters showing only sizes actually in stock",
+          "width": 1900,
+          "height": 808
         },
         {
           "src": "/media/projects/bouldering-beta/05-poster.jpg",
-          "alt": "Printed Bouldering Beta poster with climbing wall artwork, feature list and a QR code"
+          "alt": "Printed Bouldering Beta poster with climbing wall artwork, feature list and a QR code",
+          "width": 1800,
+          "height": 1350
         },
         {
           "src": "/media/projects/bouldering-beta/06-card.jpg",
-          "alt": "Printed Bouldering Beta business card with QR code and strapline"
+          "alt": "Printed Bouldering Beta business card with QR code and strapline",
+          "width": 1400,
+          "height": 1050
         }
       ],
       "body": "## Problem\n\nClimbing shoes are sold across a lot of retailers at prices that move\nconstantly, and finding the cheapest pair of a specific model means opening a\ndozen tabs. The information exists; it is just scattered, and it is stale the\nmoment you write it down.\n\n## Approach\n\n**The hard part was not scraping — it was agreement.** Five retailers list the\nsame shoe under different names, split across gender variants, in different\nsize systems. Ellis Brigham's \"Vapour V — Men\" and BananaFingers' \"Vapour V —\nUnisex\" are the same product to a buyer and different rows to a database.\nGetting to one canonical shoe with five prices attached meant matching listings\nacross sources rather than trusting any of them.\n\nFrom there:\n\n- **Price history.** Prices are stored as a time series rather than overwritten,\n  so each product carries a chart of every vendor's price over the last 60-120 days.\n  Seeing that a shoe just dropped £15 is more useful than seeing what it costs.\n- **Faceted search.** Filters on price range, brand, vendor, style, skill level,\n  gender and size, with sortable columns and pagination over the result set.\n- **Fuzzy search.** Typing \"kronos\" finds the Evolv Kronos. This meant reading\n  properly about string matching and ranking rather than reaching for `LIKE '%'`\n  and hoping.\n- **Size availability.** Sizes are collected per listing and normalised across\n  EU and UK systems, so the filters only offer sizes that someone actually has\n  in stock.\n\nReact, Vite and Tailwind on the front, an Express API in the middle, PostgreSQL\nunderneath.\n\n## The infrastructure\n\nWhich is what I actually got out of the project:\n\n- **Docker** for the whole stack, so the thing that ran locally was the thing\n  that ran in production\n- **GitHub Actions** deploying automatically on push, driving an `up.sh` script\n  on the server — my first proper continuous deployment rather than copying\n  files\n- **A VPS I provisioned and hardened myself**, rather than a platform that hides\n  the server from you\n- **A real domain bought through Cloudflare**, with DNS I had to understand\n  rather than click through\n- **HTTPS via Caddy**, which handles certificate issue and renewal\n\nThat list is why this project matters more than the site did. Working through it\nmeant owning every layer between a git push and a stranger loading a page over\nTLS.\n\n## Getting it in front of people\n\nA comparison site nobody has heard of has a marketing problem before it has a\ntechnical one, so I treated that as part of the build rather than something to\nworry about later.\n\nI designed the identity — the climbing shoe mark, the orange and charcoal\npalette — and had posters and business cards printed, both carrying a QR code\nstraight to **boulderingbeta.co.uk**. Physical collateral for a website sounds\nlike a category error until you remember where climbers actually are: standing\nat a wall, about to notice their shoes are worn through.\n\n\n## Outcome\n\nLive at [boulderingbeta.co.uk](https://boulderingbeta.co.uk).\n\nIt has not run continuously. I took it down once, and the reason is worth\nstating plainly: the only route to revenue was affiliate marketing, and the\naffiliate programmes for the brands worth comparing would not accept a site\nwithout traffic numbers I did not have. Running costs were real and\naccumulating, and continuing purely on optimism would have been sentiment\nrather than judgement.\n\nIt is back up because the thing works and I would rather it existed than not —\nwhich is a different decision from expecting it to pay for itself, and I am\nclear about which one I am making.\n\nThe infrastructure work carried straight into my day job either way. The\nDocker, deployment and TLS habits here are the same ones now keeping an\narchive online."
@@ -905,7 +917,9 @@
       "images": [
         {
           "src": "/media/projects/tabby-sftp-plugin/01-browser.png",
-          "alt": "The plugin's two-pane SFTP browser in dark mode, local files left and remote right, with filter, filetype, permissions, size and modified columns"
+          "alt": "The plugin's two-pane SFTP browser in dark mode, local files left and remote right, with filter, filetype, permissions, size and modified columns",
+          "width": 1800,
+          "height": 1001
         }
       ],
       "body": "## Problem\n\nA colleague needed a dark interface to work comfortably — an accessibility\nrequirement, not a preference. The usual SFTP clients do not accommodate it:\nneither FileZilla nor WinSCP ships a dark mode.\n\nThey also each have half of what the work needed. FileZilla has the two-pane\nlayout people are used to. WinSCP has copy and paste. Neither handles the case\nthat comes up constantly: opening a remote file, editing it, and saving it back\nwithout a manual re-upload.\n\n## Approach\n\nTabby is a terminal application with a plugin system, and it is themeable — so\nthe accessibility requirement was solved by the host application, leaving me to\nbuild the client itself.\n\nThe plugin is a full SFTP browser written in TypeScript, built to what the user\nactually asked for:\n\n- The two-pane FileZilla-style layout they already knew\n- Copy and paste, taken from WinSCP's behaviour rather than reinvented\n- **Open in editor with save-through** — edit a remote file locally, save, and\n  the change goes back to the server with no re-upload step\n\n## Outcome\n\nIn internal use. It may be released publicly later.\n\nThe requirement that drove it is worth restating, because it is easy to file as\na cosmetic request: someone could not do their job with the available tools, and\nthe fix was a few days of work rather than a workaround they would have carried\nindefinitely."
@@ -929,11 +943,15 @@
       "images": [
         {
           "src": "/media/projects/tabby-server-health/01-widget.png",
-          "alt": "The collapsed widget showing CPU, memory and load average at a glance"
+          "alt": "The collapsed widget showing CPU, memory and load average at a glance",
+          "width": 173,
+          "height": 133
         },
         {
           "src": "/media/projects/tabby-server-health/02-expanded.png",
-          "alt": "The expanded panel adding CPU split, I/O wait, steal, swap, disk and uptime"
+          "alt": "The expanded panel adding CPU split, I/O wait, steal, swap, disk and uptime",
+          "width": 163,
+          "height": 438
         }
       ],
       "body": "## Problem\n\nChecking whether a server is healthy usually means running `top`, reading it,\nand quitting out — which takes over the terminal you were already working in.\nDoing that repeatedly while watching a machine under load is a small, constant\ninterruption.\n\n## Approach\n\nA Tabby plugin that polls `top` every few seconds and surfaces the parts worth\nglancing at: CPU, memory load and uptime.\n\nDeliberately a reader rather than an agent. It shells out to a tool that is\nalready on every machine, so there is nothing to install on the servers being\nwatched and nothing new to keep patched.\n\nWritten in TypeScript, for my own use.\n\n## Outcome\n\nPersonal tooling, used day to day. The pairing with the SFTP plugin is not an\naccident — once you have written one Tabby plugin, the terminal becomes a\nreasonable place to put small tools that would otherwise be another window."

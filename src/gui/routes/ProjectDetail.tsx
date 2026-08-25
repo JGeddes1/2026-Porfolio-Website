@@ -19,6 +19,12 @@ export default function ProjectDetail() {
   const previous = projects[index - 1]
   const next = projects[index + 1]
 
+  // Small UI captures sit together on a row; full screenshots stack. Rendering
+  // a 173px panel at full column width is what made them blurry.
+  const images = project.images ?? []
+  const small = images.filter(i => (i.width ?? 9999) < 480)
+  const large = images.filter(i => (i.width ?? 9999) >= 480)
+
   return (
     <article className="space-y-12">
       <header>
@@ -65,19 +71,46 @@ export default function ProjectDetail() {
         <Markdown>{project.body}</Markdown>
       </div>
 
-      {project.images && project.images.length > 0 && (
-        <ul className="space-y-6">
-          {project.images.map(image => (
+      {small.length > 0 && (
+        <ul className="flex flex-wrap items-start gap-6">
+          {small.map(image => (
             <li key={image.src}>
               <figure>
                 <img
                   src={image.src}
                   alt={image.alt}
+                  width={image.width}
+                  height={image.height}
                   loading="lazy"
                   decoding="async"
-                  className="w-full rounded-lg border border-fg-faint/25 saturate-[0.85] transition hover:saturate-100"
+                  className="h-auto rounded-lg border border-fg-faint/25"
                 />
-                <figcaption className="mt-2 font-mono text-xs text-fg-faint">{image.alt}</figcaption>
+                <figcaption className="mt-2 max-w-[16rem] font-mono text-xs leading-relaxed text-fg-faint">
+                  {image.alt}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {large.length > 0 && (
+        <ul className="space-y-8">
+          {large.map(image => (
+            <li key={image.src}>
+              <figure>
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  width={image.width}
+                  height={image.height}
+                  loading="lazy"
+                  decoding="async"
+                  /* Never scale past the file's own resolution. */
+                  style={image.width ? { maxWidth: `${image.width}px` } : undefined}
+                  className="h-auto w-full rounded-lg border border-fg-faint/25 saturate-[0.9] transition hover:saturate-100"
+                />
+                <figcaption className="mt-2 max-w-prose font-mono text-xs text-fg-faint">{image.alt}</figcaption>
               </figure>
             </li>
           ))}
