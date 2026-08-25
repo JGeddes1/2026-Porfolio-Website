@@ -316,7 +316,7 @@
           "ts": "2026-08-19T14:20:00",
           "level": "INFO",
           "event": "tested",
-          "msg": "phishing simulation close to deployment — begun alongside the disaster recovery plan, to test staff against realistic messages rather than assume the training landed",
+          "msg": "phishing simulation close to deployment",
           "dateSource": "stated"
         }
       ]
