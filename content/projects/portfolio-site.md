@@ -48,18 +48,10 @@ React, TypeScript, Vite and Tailwind, built to static files.
 
 The [2024 portfolio](https://jgeddes1.github.io/Porfolio-Website-2024/) is still
 up, and worth leaving up. It was a conventional single-page site: sections for
-skills and projects, a contact form, a dark theme.
+skills and projects, and a contact form.
 
-Nothing was wrong with it. It just did not demonstrate anything — it described
-work rather than showing any, and any of it could have been written by someone
-who had not done the job. The difference between the two sites is not visual
-polish; it is that this one is the work. The career log is a real filesystem you
-can `grep`. The commands actually execute. The content pipeline validates itself
-and fails the build on placeholder text.
+Nothing was wrong with it. It just was not up to date and felt like I could build something a lot better with my new skills these days.
 
-Two years apart, and the change I would point to is not that I learned React
-better. It is that I stopped writing a site about the work and built one out of
-it.
 
 ## Outcome
 

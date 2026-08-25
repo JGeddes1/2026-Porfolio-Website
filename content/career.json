@@ -5,7 +5,7 @@
       "slug": "2025-current",
       "org": "Archaeology Data Service",
       "role": "System Officer",
-      "start": "2025-05-01",
+      "start": "2025-03-31",
       "end": null,
       "summary": "Responsible for the VPS estate behind a national archaeology archive: patching, TLS, backups, disaster recovery and edge security. Also the person who works out why something is slow and moves it somewhere sensible. Most of what was manual when I arrived now runs on its own.",
       "stack": [
@@ -26,10 +26,34 @@
       ],
       "logLines": [
         {
-          "ts": "2025-05-01T09:00:00",
+          "ts": "2025-03-31T09:00:00",
           "level": "INFO",
           "event": "promoted",
           "msg": "role=\"System Officer\" org=\"Archaeology Data Service\""
+        },
+        {
+          "ts": "2025-04-04T10:30:00",
+          "level": "WARN",
+          "event": "incident",
+          "msg": "every stakeholder metrics request answered by writing SQL by hand, worst at financial year end"
+        },
+        {
+          "ts": "2025-04-16T11:40:00",
+          "level": "WARN",
+          "event": "incident",
+          "msg": "disaster recovery planning found old data was not maintained beyond 90 days"
+        },
+        {
+          "ts": "2025-04-22T15:20:00",
+          "level": "OK",
+          "event": "shipped",
+          "msg": "metrics dashboard on Node, Express and React — joins, date-range rollups and Matomo stats behind self-service endpoints"
+        },
+        {
+          "ts": "2025-05-09T09:30:00",
+          "level": "WARN",
+          "event": "incident",
+          "msg": "remote staff pulling NFS filestore transfers back down the VPN and across several hops — archive conversions and downloads were crawling"
         },
         {
           "ts": "2025-05-09T14:30:00",
@@ -50,28 +74,34 @@
           "msg": "archive search server recovered after an outage, then monitored through the following days"
         },
         {
-          "ts": "2025-05-27T13:40:00",
-          "level": "WARN",
-          "event": "incident",
-          "msg": "every stakeholder metrics request answered by writing SQL by hand, worst at financial year end"
-        },
-        {
-          "ts": "2025-06-11T10:15:00",
-          "level": "WARN",
-          "event": "incident",
-          "msg": "database backups for every Oracle, PostgreSQL and MySQL instance were being run by hand"
-        },
-        {
-          "ts": "2025-06-12T15:45:00",
+          "ts": "2025-05-16T15:45:00",
           "level": "INFO",
           "event": "automated",
           "msg": "fuzzy matching script reconciling a rock art image archive against its records, after exact filesize and reference matching proved too brittle"
         },
         {
-          "ts": "2025-06-23T10:00:00",
+          "ts": "2025-06-02T10:15:00",
+          "level": "WARN",
+          "event": "incident",
+          "msg": "database backups for every Oracle, PostgreSQL and MySQL instance were being run by hand"
+        },
+        {
+          "ts": "2025-06-09T16:20:00",
+          "level": "OK",
+          "event": "automated",
+          "msg": "scripted backups across all three engines — no manual step left in the routine"
+        },
+        {
+          "ts": "2025-06-11T10:00:00",
           "level": "INFO",
           "event": "shipped",
           "msg": "API Platform service exposing collection, object and representation metadata to STFC Hartree, bearer authenticated and IP restricted"
+        },
+        {
+          "ts": "2025-06-20T12:05:00",
+          "level": "OK",
+          "event": "automated",
+          "msg": "every backup job wired to its own Slack webhook and bot, plus a log file — a silent failure is no longer possible"
         },
         {
           "ts": "2025-06-30T11:30:00",
@@ -80,16 +110,28 @@
           "msg": "technical contact for the partner API and for questions about ADS data; weekly meetings with the partner team"
         },
         {
-          "ts": "2025-07-03T16:20:00",
-          "level": "OK",
-          "event": "automated",
-          "msg": "scripted backups across all three engines — no manual step left in the routine"
+          "ts": "2025-07-04T16:00:00",
+          "level": "INFO",
+          "event": "hardened",
+          "msg": "disaster recovery plan written — DR team and escalation path, business impact analysis with RTO and RPO per system, dependency mapping, risk controls and response scenarios"
         },
         {
-          "ts": "2025-07-10T12:05:00",
+          "ts": "2025-07-08T08:05:00",
+          "level": "WARN",
+          "event": "incident",
+          "msg": "web server crashing under normal traffic — a ColdFusion search tool was filling the Java heap on every request"
+        },
+        {
+          "ts": "2025-07-10T17:30:00",
           "level": "OK",
-          "event": "automated",
-          "msg": "every backup job wired to its own Slack webhook and bot, plus a log file — a silent failure is no longer possible"
+          "event": "resolved",
+          "msg": "found it in the Lucee exception logs: de-nested the query loops, preloaded thumbnails from the database ahead of the query, raised the heap ceiling from 512MB to 3GB, and confirmed with a heap dump in Eclipse MAT that it was on-heap pressure rather than a leak"
+        },
+        {
+          "ts": "2025-07-18T10:45:00",
+          "level": "OK",
+          "event": "resolved",
+          "msg": "retention raised and agreed: most databases now kept twelve months before deletion, up from 90 days"
         },
         {
           "ts": "2025-08-05T11:40:00",
@@ -98,58 +140,16 @@
           "msg": "TLS certificate renewal and configuration taken over across public-facing services"
         },
         {
-          "ts": "2025-08-19T16:10:00",
-          "level": "OK",
-          "event": "shipped",
-          "msg": "metrics dashboard on Node, Express and React — joins, date-range rollups and Matomo stats behind self-service endpoints"
-        },
-        {
-          "ts": "2025-09-16T08:05:00",
-          "level": "WARN",
-          "event": "incident",
-          "msg": "web server crashing under normal traffic — a ColdFusion search tool was filling the Java heap on every request"
-        },
-        {
-          "ts": "2025-09-19T17:30:00",
+          "ts": "2025-08-12T16:50:00",
           "level": "OK",
           "event": "resolved",
-          "msg": "found it in the Lucee exception logs: de-nested the query loops, preloaded thumbnails from the database ahead of the query, raised the heap ceiling from 512MB to 3GB, and confirmed with a heap dump in Eclipse MAT that it was on-heap pressure rather than a leak"
+          "msg": "specified and rolled out a Windows Server remote desktop with university ITS; transfers now run local to the filestore, ~15 staff phased on in stages"
         },
         {
           "ts": "2025-10-07T13:20:00",
           "level": "INFO",
           "event": "resolved",
           "msg": "unblocked a colleague's GitHub auto-deployment — directory permissions and group membership on the deploy account"
-        },
-        {
-          "ts": "2025-10-14T09:30:00",
-          "level": "WARN",
-          "event": "incident",
-          "msg": "remote staff pulling NFS filestore transfers back down the VPN and across several hops — archive conversions and downloads were crawling"
-        },
-        {
-          "ts": "2025-10-28T16:50:00",
-          "level": "OK",
-          "event": "resolved",
-          "msg": "specified and rolled out a Windows Server remote desktop with university ITS; transfers now run local to the filestore, ~15 staff phased on in stages"
-        },
-        {
-          "ts": "2025-10-30T15:25:00",
-          "level": "WARN",
-          "event": "incident",
-          "msg": "disaster recovery planning found old data was not maintained beyond 90 days"
-        },
-        {
-          "ts": "2025-11-04T14:00:00",
-          "level": "INFO",
-          "event": "hardened",
-          "msg": "disaster recovery plan written — DR team and escalation path, business impact analysis with RTO and RPO per system, dependency mapping, risk controls and response scenarios"
-        },
-        {
-          "ts": "2025-11-18T10:45:00",
-          "level": "OK",
-          "event": "resolved",
-          "msg": "retention raised and agreed: most databases now kept twelve months before deletion, up from 90 days"
         },
         {
           "ts": "2025-12-08T11:20:00",
@@ -272,7 +272,7 @@
       "org": "Archaeology Data Service",
       "role": "Digital Archives Assistant",
       "start": "2024-04-01",
-      "end": "2025-05-01",
+      "end": "2025-03-31",
       "summary": "Archive ingest and preservation work, increasingly automated. Building tooling in this role is what led to the System Officer post.",
       "stack": [
         "Python",
