@@ -9,7 +9,7 @@ order: 13
 summary: A portfolio you browse as a Linux filesystem — employment history lives in /var/log/career and is searchable with grep.
 stack: [React, TypeScript, Vite, Tailwind, Node.js]
 repo: https://github.com/JGeddes1
-url:
+url: https://jamiegeddes.uk
 ---
 
 ## Problem
@@ -43,6 +43,23 @@ filesystem for the terminal and structured data for the GUI. A validator fails
 the build on placeholder text, invalid dates and broken image references.
 
 React, TypeScript, Vite and Tailwind, built to static files.
+
+## The one before this
+
+The [2024 portfolio](https://jgeddes1.github.io/Porfolio-Website-2024/) is still
+up, and worth leaving up. It was a conventional single-page site: sections for
+skills and projects, a contact form, a dark theme.
+
+Nothing was wrong with it. It just did not demonstrate anything — it described
+work rather than showing any, and any of it could have been written by someone
+who had not done the job. The difference between the two sites is not visual
+polish; it is that this one is the work. The career log is a real filesystem you
+can `grep`. The commands actually execute. The content pipeline validates itself
+and fails the build on placeholder text.
+
+Two years apart, and the change I would point to is not that I learned React
+better. It is that I stopped writing a site about the work and built one out of
+it.
 
 ## Outcome
 
